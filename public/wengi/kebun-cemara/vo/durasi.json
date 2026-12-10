@@ -1,0 +1,586 @@
+{
+ "2": {
+  "tokoh": "NARATOR",
+  "dur": 14.0,
+  "dari": 0.0,
+  "sampai": 14.0,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "3": {
+  "tokoh": "NARATOR",
+  "dur": 5.6,
+  "dari": 15.192,
+  "sampai": 20.794,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "4": {
+  "tokoh": "NARATOR",
+  "dur": 5.57,
+  "dari": 22.013,
+  "sampai": 27.578,
+  "lufs": -19.4,
+  "puncak": -2.8
+ },
+ "5": {
+  "tokoh": "BAYU",
+  "dur": 3.4,
+  "dari": 0.0,
+  "sampai": 3.397,
+  "lufs": -17.4,
+  "puncak": -1.5
+ },
+ "6": {
+  "tokoh": "NARATOR",
+  "dur": 6.71,
+  "dari": 28.0,
+  "sampai": 34.705,
+  "lufs": -19.9,
+  "puncak": -1.5
+ },
+ "7": {
+  "tokoh": "BAYU",
+  "dur": 6.08,
+  "dari": 4.854,
+  "sampai": 10.931,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "8": {
+  "tokoh": "MBAH DARMO",
+  "dur": 3.02,
+  "dari": 0.0,
+  "sampai": 3.019,
+  "lufs": -18.4,
+  "puncak": -1.6
+ },
+ "9": {
+  "tokoh": "BAYU",
+  "dur": 4.76,
+  "dari": 11.56,
+  "sampai": 16.322,
+  "lufs": -17.2,
+  "puncak": -1.5
+ },
+ "9a": {
+  "tokoh": "MBAH DARMO",
+  "dur": 3.07,
+  "dari": 4.973,
+  "sampai": 8.046,
+  "lufs": -17.7,
+  "puncak": -1.5
+ },
+ "9b": {
+  "tokoh": "NARATOR",
+  "dur": 3.58,
+  "dari": 35.464,
+  "sampai": 39.048,
+  "lufs": -19.4,
+  "puncak": -3.2
+ },
+ "10": {
+  "tokoh": "NARATOR",
+  "dur": 6.09,
+  "dari": 39.797,
+  "sampai": 45.889,
+  "lufs": -19.3,
+  "puncak": -2.3
+ },
+ "11": {
+  "tokoh": "NARATOR",
+  "dur": 7.59,
+  "dari": 46.549,
+  "sampai": 54.139,
+  "lufs": -18.2,
+  "puncak": -1.5
+ },
+ "12": {
+  "tokoh": "PENAGIH",
+  "dur": 2.67,
+  "dari": 0.0,
+  "sampai": 2.67,
+  "lufs": -19.0,
+  "puncak": -2.8
+ },
+ "13": {
+  "tokoh": "BAYU",
+  "dur": 2.84,
+  "dari": 17.04,
+  "sampai": 19.885,
+  "lufs": -19.6,
+  "puncak": -1.5
+ },
+ "13a": {
+  "tokoh": "PENAGIH",
+  "dur": 2.36,
+  "dari": 3.5,
+  "sampai": 5.862,
+  "lufs": -19.0,
+  "puncak": -5.0
+ },
+ "13b": {
+  "tokoh": "BAYU",
+  "dur": 3.05,
+  "dari": 21.012,
+  "sampai": 24.064,
+  "lufs": -18.4,
+  "puncak": -1.5
+ },
+ "14": {
+  "tokoh": "NARATOR",
+  "dur": 7.08,
+  "dari": 54.785,
+  "sampai": 61.87,
+  "lufs": -19.3,
+  "puncak": -1.5
+ },
+ "14a": {
+  "tokoh": "NARATOR",
+  "dur": 3.51,
+  "dari": 62.415,
+  "sampai": 65.925,
+  "lufs": -18.7,
+  "puncak": -3.0
+ },
+ "15": {
+  "tokoh": "PAK HARJO",
+  "dur": 4.23,
+  "dari": 0.0,
+  "sampai": 4.225,
+  "lufs": -17.8,
+  "puncak": -2.8
+ },
+ "16": {
+  "tokoh": "MBAH DARMO",
+  "dur": 4.45,
+  "dari": 8.98,
+  "sampai": 13.43,
+  "lufs": -19.6,
+  "puncak": -1.5
+ },
+ "17": {
+  "tokoh": "PAK HARJO",
+  "dur": 4.2,
+  "dari": 5.561,
+  "sampai": 9.763,
+  "lufs": -17.0,
+  "puncak": -1.5
+ },
+ "17a": {
+  "tokoh": "PAK HARJO",
+  "dur": 5.73,
+  "dari": 10.92,
+  "sampai": 16.655,
+  "lufs": -18.8,
+  "puncak": -1.5
+ },
+ "17b": {
+  "tokoh": "BAYU",
+  "dur": 0.9,
+  "dari": 24.94,
+  "sampai": 25.842,
+  "lufs": -19.9,
+  "puncak": -1.5
+ },
+ "18": {
+  "tokoh": "NARATOR",
+  "dur": 5.51,
+  "dari": 66.606,
+  "sampai": 72.118,
+  "lufs": -19.6,
+  "puncak": -1.5
+ },
+ "19": {
+  "tokoh": "MBAH DARMO",
+  "dur": 2.94,
+  "dari": 14.596,
+  "sampai": 17.539,
+  "lufs": -21.0,
+  "puncak": -1.5
+ },
+ "19a": {
+  "tokoh": "PAK HARJO",
+  "dur": 1.87,
+  "dari": 18.02,
+  "sampai": 19.893,
+  "lufs": -19.0,
+  "puncak": -3.8
+ },
+ "19b": {
+  "tokoh": "MBAH DARMO",
+  "dur": 6.02,
+  "dari": 18.63,
+  "sampai": 24.65,
+  "lufs": -18.0,
+  "puncak": -1.5
+ },
+ "19c": {
+  "tokoh": "PAK HARJO",
+  "dur": 0.76,
+  "dari": 21.664,
+  "sampai": 22.428,
+  "lufs": -19.0,
+  "puncak": -2.5
+ },
+ "20": {
+  "tokoh": "NARATOR",
+  "dur": 5.47,
+  "dari": 72.64,
+  "sampai": 78.107,
+  "lufs": -19.0,
+  "puncak": -3.9
+ },
+ "21": {
+  "tokoh": "NARATOR",
+  "dur": 5.59,
+  "dari": 78.666,
+  "sampai": 84.257,
+  "lufs": -19.3,
+  "puncak": -1.5
+ },
+ "22": {
+  "tokoh": "NARATOR",
+  "dur": 4.17,
+  "dari": 84.891,
+  "sampai": 89.057,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "23": {
+  "tokoh": "MBAH DARMO",
+  "dur": 1.31,
+  "dari": 25.599,
+  "sampai": 26.91,
+  "lufs": -19.0,
+  "puncak": -2.6
+ },
+ "24": {
+  "tokoh": "NARATOR",
+  "dur": 8.13,
+  "dari": 89.52,
+  "sampai": 97.654,
+  "lufs": -19.5,
+  "puncak": -2.1
+ },
+ "25": {
+  "tokoh": "NARATOR",
+  "dur": 4.54,
+  "dari": 98.245,
+  "sampai": 102.785,
+  "lufs": -19.5,
+  "puncak": -1.5
+ },
+ "26": {
+  "tokoh": "PENAGIH",
+  "dur": 2.52,
+  "dari": 6.731,
+  "sampai": 9.25,
+  "lufs": -19.0,
+  "puncak": -5.1
+ },
+ "27": {
+  "tokoh": "PENAGIH",
+  "dur": 2.96,
+  "dari": 10.187,
+  "sampai": 13.145,
+  "lufs": -19.0,
+  "puncak": -3.6
+ },
+ "27a": {
+  "tokoh": "BAYU",
+  "dur": 2.66,
+  "dari": 26.54,
+  "sampai": 29.203,
+  "lufs": -19.0,
+  "puncak": -1.7
+ },
+ "28": {
+  "tokoh": "PENAGIH",
+  "dur": 2.84,
+  "dari": 13.76,
+  "sampai": 16.597,
+  "lufs": -19.0,
+  "puncak": -4.3
+ },
+ "28a": {
+  "tokoh": "BAYU",
+  "dur": 2.84,
+  "dari": 30.095,
+  "sampai": 32.935,
+  "lufs": -19.0,
+  "puncak": -1.6
+ },
+ "28b": {
+  "tokoh": "PENAGIH",
+  "dur": 1.64,
+  "dari": 17.22,
+  "sampai": 18.861,
+  "lufs": -19.0,
+  "puncak": -3.7
+ },
+ "29": {
+  "tokoh": "NARATOR",
+  "dur": 10.85,
+  "dari": 103.269,
+  "sampai": 114.121,
+  "lufs": -19.8,
+  "puncak": -1.5
+ },
+ "30": {
+  "tokoh": "MBAH DARMO",
+  "dur": 2.11,
+  "dari": 27.799,
+  "sampai": 29.904,
+  "lufs": -20.4,
+  "puncak": -1.5
+ },
+ "31": {
+  "tokoh": "BAYU",
+  "dur": 0.97,
+  "dari": 33.52,
+  "sampai": 34.489,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "31a": {
+  "tokoh": "MBAH DARMO",
+  "dur": 0.68,
+  "dari": 31.04,
+  "sampai": 31.72,
+  "lufs": -20.3,
+  "puncak": -1.5
+ },
+ "31b": {
+  "tokoh": "BAYU",
+  "dur": 2.8,
+  "dari": 35.12,
+  "sampai": 37.921,
+  "lufs": -19.0,
+  "puncak": -2.8
+ },
+ "32": {
+  "tokoh": "MBAH DARMO",
+  "dur": 9.37,
+  "dari": 34.57,
+  "sampai": 43.938,
+  "lufs": -19.3,
+  "puncak": -1.5
+ },
+ "33": {
+  "tokoh": "NARATOR",
+  "dur": 7.12,
+  "dari": 114.6,
+  "sampai": 121.724,
+  "lufs": -18.5,
+  "puncak": -1.5
+ },
+ "34": {
+  "tokoh": "WAWAN",
+  "dur": 5.1,
+  "dari": 0.0,
+  "sampai": 5.096,
+  "lufs": -18.0,
+  "puncak": -1.4
+ },
+ "34a": {
+  "tokoh": "WAWAN",
+  "dur": 3.08,
+  "dari": 6.718,
+  "sampai": 9.793,
+  "lufs": -18.6,
+  "puncak": -1.5
+ },
+ "34b": {
+  "tokoh": "NARATOR",
+  "dur": 14.3,
+  "dari": 122.252,
+  "sampai": 136.549,
+  "lufs": -19.1,
+  "puncak": -1.4
+ },
+ "35": {
+  "tokoh": "NARATOR",
+  "dur": 6.03,
+  "dari": 136.915,
+  "sampai": 142.945,
+  "lufs": -19.6,
+  "puncak": -1.5
+ },
+ "35a": {
+  "tokoh": "NARATOR",
+  "dur": 10.97,
+  "dari": 143.56,
+  "sampai": 154.528,
+  "lufs": -19.4,
+  "puncak": -1.5
+ },
+ "35b": {
+  "tokoh": "NARATOR",
+  "dur": 6.35,
+  "dari": 155.032,
+  "sampai": 161.385,
+  "lufs": -20.0,
+  "puncak": -1.5
+ },
+ "35c": {
+  "tokoh": "PENAGIH",
+  "dur": 1.52,
+  "dari": 19.46,
+  "sampai": 20.98,
+  "lufs": -19.0,
+  "puncak": -2.8
+ },
+ "36": {
+  "tokoh": "BAYU",
+  "dur": 1.72,
+  "dari": 39.676,
+  "sampai": 41.394,
+  "lufs": -20.0,
+  "puncak": -1.5
+ },
+ "36a": {
+  "tokoh": "NARATOR",
+  "dur": 5.73,
+  "dari": 161.934,
+  "sampai": 167.666,
+  "lufs": -18.2,
+  "puncak": -1.5
+ },
+ "36b": {
+  "tokoh": "MBAH DARMO",
+  "dur": 2.34,
+  "dari": 45.24,
+  "sampai": 47.584,
+  "lufs": -19.5,
+  "puncak": -1.5
+ },
+ "36d": {
+  "tokoh": "MBAH DARMO",
+  "dur": 2.58,
+  "dari": 48.85,
+  "sampai": 51.434,
+  "lufs": -19.9,
+  "puncak": -1.5
+ },
+ "36e": {
+  "tokoh": "NARATOR",
+  "dur": 6.96,
+  "dari": 168.195,
+  "sampai": 175.153,
+  "lufs": -18.2,
+  "puncak": -1.5
+ },
+ "36f": {
+  "tokoh": "BAYU",
+  "dur": 1.34,
+  "dari": 42.32,
+  "sampai": 43.66,
+  "lufs": -25.6,
+  "puncak": -1.5
+ },
+ "37": {
+  "tokoh": "PAK HARJO",
+  "dur": 2.14,
+  "dari": 23.83,
+  "sampai": 25.966,
+  "lufs": -19.6,
+  "puncak": -1.5
+ },
+ "38": {
+  "tokoh": "BAYU",
+  "dur": 2.54,
+  "dari": 44.42,
+  "sampai": 46.965,
+  "lufs": -19.0,
+  "puncak": -2.7
+ },
+ "39": {
+  "tokoh": "BAYU",
+  "dur": 9.59,
+  "dari": 47.62,
+  "sampai": 57.205,
+  "lufs": -18.9,
+  "puncak": -1.5
+ },
+ "40": {
+  "tokoh": "WAWAN",
+  "dur": 2.11,
+  "dari": 11.532,
+  "sampai": 13.643,
+  "lufs": -19.0,
+  "puncak": -5.1
+ },
+ "41": {
+  "tokoh": "BAYU",
+  "dur": 0.84,
+  "dari": 57.84,
+  "sampai": 58.683,
+  "lufs": -20.9,
+  "puncak": -1.5
+ },
+ "41a": {
+  "tokoh": "WAWAN",
+  "dur": 1.47,
+  "dari": 15.388,
+  "sampai": 16.86,
+  "lufs": -19.0,
+  "puncak": -4.8
+ },
+ "41b": {
+  "tokoh": "BAYU",
+  "dur": 1.75,
+  "dari": 59.06,
+  "sampai": 60.81,
+  "lufs": -19.0,
+  "puncak": -1.8
+ },
+ "42": {
+  "tokoh": "NARATOR",
+  "dur": 4.91,
+  "dari": 175.613,
+  "sampai": 180.519,
+  "lufs": -17.6,
+  "puncak": -1.5
+ },
+ "42a": {
+  "tokoh": "MBAH DARMO",
+  "dur": 4.74,
+  "dari": 51.488,
+  "sampai": 56.23,
+  "lufs": -17.9,
+  "puncak": -1.5
+ },
+ "43": {
+  "tokoh": "NARATOR",
+  "dur": 4.88,
+  "dari": 181.083,
+  "sampai": 185.959,
+  "lufs": -18.2,
+  "puncak": -1.5
+ },
+ "44": {
+  "tokoh": "NARATOR",
+  "dur": 5.27,
+  "dari": 185.959,
+  "sampai": 191.229,
+  "lufs": -19.2,
+  "puncak": -2.2
+ },
+ "45": {
+  "tokoh": "PAK HARJO",
+  "dur": 10.14,
+  "dari": 27.39,
+  "sampai": 37.53,
+  "lufs": -18.4,
+  "puncak": -1.5
+ },
+ "46": {
+  "tokoh": "NARATOR",
+  "dur": 1.05,
+  "dari": 191.648,
+  "sampai": 192.7,
+  "lufs": -19.0,
+  "puncak": -2.2
+ }
+}

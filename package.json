@@ -1,0 +1,22 @@
+{
+  "name": "wengi-story",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WENGI STORY: film horor Nusantara (Remotion)",
+  "scripts": {
+    "dev": "remotion studio src/index.ts --port=3002",
+    "render": "remotion render src/index.ts",
+    "lint": "tsc"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,1055 @@
+{
+ "1": {
+  "tokoh": "TARNO",
+  "dur": 7.27,
+  "dari": 0.0,
+  "sampai": 7.19,
+  "asli": -20.9,
+  "lufs": -19.1,
+  "puncak": -1.4
+ },
+ "2": {
+  "tokoh": "TARNO",
+  "dur": 0.55,
+  "dari": 10.07,
+  "sampai": 10.51,
+  "asli": -24.2,
+  "lufs": -19.0,
+  "puncak": -3.0
+ },
+ "5": {
+  "tokoh": "NARATOR",
+  "dur": 3.56,
+  "dari": 7.56,
+  "sampai": 11.01,
+  "asli": -18.4,
+  "lufs": -19.0,
+  "puncak": -2.3
+ },
+ "6": {
+  "tokoh": "RAKA",
+  "dur": 3.07,
+  "dari": 0.0,
+  "sampai": 2.99,
+  "asli": -16.4,
+  "lufs": -18.9,
+  "puncak": -2.2
+ },
+ "7": {
+  "tokoh": "NARATOR",
+  "dur": 2.01,
+  "dari": 12.0,
+  "sampai": 13.9,
+  "asli": -21.0,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "8": {
+  "tokoh": "NARATOR",
+  "dur": 8.31,
+  "dari": 15.04,
+  "sampai": 23.24,
+  "asli": -18.7,
+  "lufs": -19.0,
+  "puncak": -1.7
+ },
+ "9": {
+  "tokoh": "TARNO",
+  "dur": 4.56,
+  "dari": 12.73,
+  "sampai": 17.18,
+  "asli": -22.0,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "10": {
+  "tokoh": "RAKA",
+  "dur": 0.9,
+  "dari": 4.05,
+  "sampai": 4.84,
+  "asli": -16.6,
+  "lufs": -19.0,
+  "puncak": -3.6
+ },
+ "11": {
+  "tokoh": "TARNO",
+  "dur": 3.59,
+  "dari": 18.52,
+  "sampai": 22.0,
+  "asli": -21.1,
+  "lufs": -19.1,
+  "puncak": -1.4
+ },
+ "12": {
+  "tokoh": "DIMAS",
+  "dur": 3.4,
+  "dari": 0.0,
+  "sampai": 3.32,
+  "asli": -21.1,
+  "lufs": -19.0,
+  "puncak": -1.6
+ },
+ "13": {
+  "tokoh": "NADIA",
+  "dur": 2.3,
+  "dari": 0.02,
+  "sampai": 2.22,
+  "asli": -12.2,
+  "lufs": -19.0,
+  "puncak": -8.2
+ },
+ "14": {
+  "tokoh": "SARI",
+  "dur": 3.51,
+  "dari": 0.0,
+  "sampai": 3.43,
+  "asli": -16.5,
+  "lufs": -19.0,
+  "puncak": -5.7
+ },
+ "15": {
+  "tokoh": "NADIA",
+  "dur": 3.08,
+  "dari": 3.49,
+  "sampai": 6.46,
+  "asli": -18.8,
+  "lufs": -19.0,
+  "puncak": -1.7
+ },
+ "16": {
+  "tokoh": "NARATOR",
+  "dur": 9.26,
+  "dari": 24.31,
+  "sampai": 33.46,
+  "asli": -19.9,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "17": {
+  "tokoh": "BIMO",
+  "dur": 2.63,
+  "dari": 4.4,
+  "sampai": 6.92,
+  "asli": -16.5,
+  "lufs": -19.0,
+  "puncak": -4.2
+ },
+ "18": {
+  "tokoh": "RAKA",
+  "dur": 2.95,
+  "dari": 5.58,
+  "sampai": 8.42,
+  "asli": -14.7,
+  "lufs": -19.0,
+  "puncak": -4.5
+ },
+ "19": {
+  "tokoh": "DIMAS",
+  "dur": 1.22,
+  "dari": 6.44,
+  "sampai": 7.55,
+  "asli": -20.2,
+  "lufs": -19.0,
+  "puncak": -3.9
+ },
+ "20": {
+  "tokoh": "SARI",
+  "dur": 3.61,
+  "dari": 5.46,
+  "sampai": 8.96,
+  "asli": -18.7,
+  "lufs": -19.0,
+  "puncak": -3.3
+ },
+ "21": {
+  "tokoh": "NARATOR",
+  "dur": 4.35,
+  "dari": 34.47,
+  "sampai": 38.71,
+  "asli": -17.5,
+  "lufs": -19.0,
+  "puncak": -2.4
+ },
+ "22": {
+  "tokoh": "BIMO",
+  "dur": 3.84,
+  "dari": 7.81,
+  "sampai": 11.54,
+  "asli": -20.5,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "23": {
+  "tokoh": "TARNO",
+  "dur": 3.31,
+  "dari": 23.02,
+  "sampai": 26.22,
+  "asli": -21.4,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "24": {
+  "tokoh": "NADIA",
+  "dur": 0.42,
+  "dari": 7.64,
+  "sampai": 7.95,
+  "asli": -20.6,
+  "lufs": -19.0,
+  "puncak": -4.5
+ },
+ "25": {
+  "tokoh": "TARNO",
+  "dur": 6.19,
+  "dari": 27.87,
+  "sampai": 33.95,
+  "asli": -19.5,
+  "lufs": -19.2,
+  "puncak": -1.4
+ },
+ "26": {
+  "tokoh": "RAKA",
+  "dur": 1.47,
+  "dari": 9.01,
+  "sampai": 10.37,
+  "asli": -18.4,
+  "lufs": -19.0,
+  "puncak": -2.4
+ },
+ "27": {
+  "tokoh": "TARNO",
+  "dur": 5.73,
+  "dari": 35.03,
+  "sampai": 40.65,
+  "asli": -20.1,
+  "lufs": -19.1,
+  "puncak": -1.3
+ },
+ "28": {
+  "tokoh": "NARATOR",
+  "dur": 12.69,
+  "dari": 39.84,
+  "sampai": 52.42,
+  "asli": -19.5,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "29": {
+  "tokoh": "BIMO",
+  "dur": 1.45,
+  "dari": 11.79,
+  "sampai": 13.13,
+  "asli": -16.9,
+  "lufs": -19.0,
+  "puncak": -4.0
+ },
+ "30": {
+  "tokoh": "TARNO",
+  "dur": 2.74,
+  "dari": 41.69,
+  "sampai": 44.32,
+  "asli": -18.0,
+  "lufs": -18.8,
+  "puncak": -1.4
+ },
+ "31": {
+  "tokoh": "RAKA",
+  "dur": 2.51,
+  "dari": 11.53,
+  "sampai": 13.93,
+  "asli": -16.3,
+  "lufs": -19.0,
+  "puncak": -3.9
+ },
+ "32": {
+  "tokoh": "DIMAS",
+  "dur": 1.63,
+  "dari": 10.03,
+  "sampai": 11.55,
+  "asli": -20.7,
+  "lufs": -19.0,
+  "puncak": -3.1
+ },
+ "33": {
+  "tokoh": "RAKA",
+  "dur": 2.71,
+  "dari": 14.97,
+  "sampai": 17.57,
+  "asli": -18.9,
+  "lufs": -19.0,
+  "puncak": -2.4
+ },
+ "34": {
+  "tokoh": "NARATOR",
+  "dur": 3.88,
+  "dari": 53.28,
+  "sampai": 57.05,
+  "asli": -17.3,
+  "lufs": -19.1,
+  "puncak": -3.1
+ },
+ "35": {
+  "tokoh": "TARNO",
+  "dur": 3.24,
+  "dari": 45.56,
+  "sampai": 48.69,
+  "asli": -19.9,
+  "lufs": -19.2,
+  "puncak": -1.3
+ },
+ "36": {
+  "tokoh": "NADIA",
+  "dur": 1.28,
+  "dari": 10.18,
+  "sampai": 11.35,
+  "asli": -16.4,
+  "lufs": -19.1,
+  "puncak": -4.1
+ },
+ "37": {
+  "tokoh": "BIMO",
+  "dur": 2.69,
+  "dari": 14.37,
+  "sampai": 16.95,
+  "asli": -16.1,
+  "lufs": -19.0,
+  "puncak": -4.6
+ },
+ "38": {
+  "tokoh": "DIMAS",
+  "dur": 1.63,
+  "dari": 14.92,
+  "sampai": 16.44,
+  "asli": -24.1,
+  "lufs": -19.0,
+  "puncak": -3.4
+ },
+ "39": {
+  "tokoh": "NARATOR",
+  "dur": 5.79,
+  "dari": 57.96,
+  "sampai": 63.64,
+  "asli": -19.3,
+  "lufs": -19.0,
+  "puncak": -1.4
+ },
+ "40": {
+  "tokoh": "TARNO",
+  "dur": 2.26,
+  "dari": 49.6,
+  "sampai": 51.75,
+  "asli": -21.1,
+  "lufs": -19.1,
+  "puncak": -1.3
+ },
+ "41": {
+  "tokoh": "SARI",
+  "dur": 3.6,
+  "dari": 11.21,
+  "sampai": 14.7,
+  "asli": -15.9,
+  "lufs": -19.0,
+  "puncak": -3.8
+ },
+ "42": {
+  "tokoh": "TARNO",
+  "dur": 1.06,
+  "dari": 52.52,
+  "sampai": 53.47,
+  "asli": -20.2,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "43": {
+  "tokoh": "RAKA",
+  "dur": 2.37,
+  "dari": 18.66,
+  "sampai": 20.92,
+  "asli": -17.1,
+  "lufs": -19.0,
+  "puncak": -3.8
+ },
+ "44": {
+  "tokoh": "NADIA",
+  "dur": 2.98,
+  "dari": 12.26,
+  "sampai": 15.13,
+  "asli": -20.3,
+  "lufs": -19.0,
+  "puncak": -1.6
+ },
+ "45": {
+  "tokoh": "BIMO",
+  "dur": 3.45,
+  "dari": 18.53,
+  "sampai": 21.87,
+  "asli": -18.4,
+  "lufs": -19.0,
+  "puncak": -2.5
+ },
+ "46": {
+  "tokoh": "SARI",
+  "dur": 1.76,
+  "dari": 15.8,
+  "sampai": 17.45,
+  "asli": -18.8,
+  "lufs": -19.0,
+  "puncak": -5.3
+ },
+ "47": {
+  "tokoh": "DIMAS",
+  "dur": 2.17,
+  "dari": 18.65,
+  "sampai": 20.71,
+  "asli": -22.1,
+  "lufs": -19.0,
+  "puncak": -1.4
+ },
+ "48": {
+  "tokoh": "SARI",
+  "dur": 0.93,
+  "dari": 18.89,
+  "sampai": 19.71,
+  "asli": -20.0,
+  "lufs": -19.0,
+  "puncak": -3.8
+ },
+ "49": {
+  "tokoh": "RAKA",
+  "dur": 0.89,
+  "dari": 21.88,
+  "sampai": 22.66,
+  "asli": -13.2,
+  "lufs": -19.0,
+  "puncak": -6.8
+ },
+ "50": {
+  "tokoh": "NARATOR",
+  "dur": 8.1,
+  "dari": 64.57,
+  "sampai": 72.56,
+  "asli": -19.9,
+  "lufs": -19.1,
+  "puncak": -1.4
+ },
+ "51": {
+  "tokoh": "BIMO",
+  "dur": 2.92,
+  "dari": 23.33,
+  "sampai": 26.14,
+  "asli": -15.4,
+  "lufs": -19.0,
+  "puncak": -5.1
+ },
+ "52": {
+  "tokoh": "NARATOR",
+  "dur": 3.56,
+  "dari": 73.43,
+  "sampai": 76.88,
+  "asli": -20.2,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "53": {
+  "tokoh": "SARI",
+  "dur": 3.2,
+  "dari": 22.83,
+  "sampai": 25.92,
+  "asli": -19.8,
+  "lufs": -19.0,
+  "puncak": -3.1
+ },
+ "54": {
+  "tokoh": "TARNO",
+  "dur": 1.41,
+  "dari": 54.47,
+  "sampai": 55.77,
+  "asli": -19.1,
+  "lufs": -19.0,
+  "puncak": -3.4
+ },
+ "55": {
+  "tokoh": "SARI",
+  "dur": 1.93,
+  "dari": 27.1,
+  "sampai": 28.92,
+  "asli": -18.6,
+  "lufs": -19.1,
+  "puncak": -4.0
+ },
+ "56": {
+  "tokoh": "DIMAS",
+  "dur": 2.82,
+  "dari": 22.7,
+  "sampai": 25.41,
+  "asli": -23.4,
+  "lufs": -19.0,
+  "puncak": -2.4
+ },
+ "57": {
+  "tokoh": "SARI",
+  "dur": 2.27,
+  "dari": 30.31,
+  "sampai": 32.47,
+  "asli": -18.7,
+  "lufs": -19.0,
+  "puncak": -2.1
+ },
+ "58": {
+  "tokoh": "DIMAS",
+  "dur": 1.59,
+  "dari": 28.65,
+  "sampai": 30.13,
+  "asli": -18.4,
+  "lufs": -19.0,
+  "puncak": -3.7
+ },
+ "59": {
+  "tokoh": "NARATOR",
+  "dur": 3.63,
+  "dari": 77.87,
+  "sampai": 81.39,
+  "asli": -21.0,
+  "lufs": -19.2,
+  "puncak": -1.4
+ },
+ "60": {
+  "tokoh": "DIMAS",
+  "dur": 1.74,
+  "dari": 33.33,
+  "sampai": 34.96,
+  "asli": -18.4,
+  "lufs": -19.0,
+  "puncak": -5.6
+ },
+ "61": {
+  "tokoh": "TARNO",
+  "dur": 0.41,
+  "dari": 56.56,
+  "sampai": 56.86,
+  "asli": -17.6,
+  "lufs": -19.0,
+  "puncak": -2.6
+ },
+ "62": {
+  "tokoh": "DIMAS",
+  "dur": 2.92,
+  "dari": 36.75,
+  "sampai": 39.56,
+  "asli": -18.9,
+  "lufs": -19.0,
+  "puncak": -5.6
+ },
+ "63": {
+  "tokoh": "NARATOR",
+  "dur": 7.41,
+  "dari": 82.5,
+  "sampai": 89.8,
+  "asli": -21.9,
+  "lufs": -19.1,
+  "puncak": -1.1
+ },
+ "64": {
+  "tokoh": "RAKA",
+  "dur": 1.82,
+  "dari": 24.86,
+  "sampai": 26.57,
+  "asli": -19.3,
+  "lufs": -19.1,
+  "puncak": -1.6
+ },
+ "65": {
+  "tokoh": "DIMAS",
+  "dur": 3.44,
+  "dari": 41.35,
+  "sampai": 44.68,
+  "asli": -16.2,
+  "lufs": -19.1,
+  "puncak": -4.0
+ },
+ "66": {
+  "tokoh": "RAKA",
+  "dur": 0.63,
+  "dari": 27.53,
+  "sampai": 28.05,
+  "asli": -15.8,
+  "lufs": -19.0,
+  "puncak": -5.0
+ },
+ "67": {
+  "tokoh": "NADIA",
+  "dur": 2.31,
+  "dari": 16.1,
+  "sampai": 18.3,
+  "asli": -16.9,
+  "lufs": -19.1,
+  "puncak": -3.1
+ },
+ "68": {
+  "tokoh": "DIMAS",
+  "dur": 3.12,
+  "dari": 46.36,
+  "sampai": 49.37,
+  "asli": -18.1,
+  "lufs": -19.0,
+  "puncak": -2.2
+ },
+ "69": {
+  "tokoh": "NADIA",
+  "dur": 1.4,
+  "dari": 19.28,
+  "sampai": 20.57,
+  "asli": -16.5,
+  "lufs": -19.0,
+  "puncak": -6.7
+ },
+ "70": {
+  "tokoh": "DIMAS",
+  "dur": 3.04,
+  "dari": 50.96,
+  "sampai": 53.89,
+  "asli": -21.2,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "71": {
+  "tokoh": "SARI",
+  "dur": 0.85,
+  "dari": 33.71,
+  "sampai": 34.45,
+  "asli": -19.0,
+  "lufs": -19.0,
+  "puncak": -4.6
+ },
+ "72": {
+  "tokoh": "BIMO",
+  "dur": 2.68,
+  "dari": 27.57,
+  "sampai": 30.14,
+  "asli": -16.0,
+  "lufs": -19.1,
+  "puncak": -4.6
+ },
+ "73": {
+  "tokoh": "NARATOR",
+  "dur": 5.93,
+  "dari": 90.69,
+  "sampai": 96.51,
+  "asli": -20.7,
+  "lufs": -19.2,
+  "puncak": -1.5
+ },
+ "74": {
+  "tokoh": "DIMAS",
+  "dur": 2.62,
+  "dari": 56.77,
+  "sampai": 59.28,
+  "asli": -22.3,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "75": {
+  "tokoh": "TARNO",
+  "dur": 2.39,
+  "dari": 57.8,
+  "sampai": 60.08,
+  "asli": -21.8,
+  "lufs": -19.0,
+  "puncak": -1.8
+ },
+ "76": {
+  "tokoh": "DIMAS",
+  "dur": 1.1,
+  "dari": 60.88,
+  "sampai": 61.87,
+  "asli": -20.2,
+  "lufs": -18.9,
+  "puncak": -2.7
+ },
+ "77": {
+  "tokoh": "NARATOR",
+  "dur": 6.63,
+  "dari": 97.15,
+  "sampai": 103.67,
+  "asli": -18.7,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "78": {
+  "tokoh": "TARNO",
+  "dur": 0.95,
+  "dari": 62.21,
+  "sampai": 63.05,
+  "asli": -19.9,
+  "lufs": -19.0,
+  "puncak": -2.4
+ },
+ "79": {
+  "tokoh": "BIMO",
+  "dur": 6.06,
+  "dari": 31.18,
+  "sampai": 37.13,
+  "asli": -18.8,
+  "lufs": -19.0,
+  "puncak": -1.7
+ },
+ "80": {
+  "tokoh": "NARATOR",
+  "dur": 8.58,
+  "dari": 104.4,
+  "sampai": 112.87,
+  "asli": -20.0,
+  "lufs": -19.2,
+  "puncak": -1.5
+ },
+ "81": {
+  "tokoh": "TARNO",
+  "dur": 3.98,
+  "dari": 63.83,
+  "sampai": 67.7,
+  "asli": -23.0,
+  "lufs": -19.1,
+  "puncak": -1.4
+ },
+ "82": {
+  "tokoh": "BIMO",
+  "dur": 2.24,
+  "dari": 37.95,
+  "sampai": 40.08,
+  "asli": -18.0,
+  "lufs": -19.0,
+  "puncak": -2.3
+ },
+ "83": {
+  "tokoh": "DIMAS",
+  "dur": 1.83,
+  "dari": 64.72,
+  "sampai": 66.44,
+  "asli": -21.6,
+  "lufs": -19.0,
+  "puncak": -3.8
+ },
+ "84": {
+  "tokoh": "BIMO",
+  "dur": 3.48,
+  "dari": 40.47,
+  "sampai": 43.84,
+  "asli": -14.8,
+  "lufs": -19.0,
+  "puncak": -5.4
+ },
+ "85": {
+  "tokoh": "NARATOR",
+  "dur": 1.4,
+  "dari": 113.78,
+  "sampai": 115.07,
+  "asli": -17.2,
+  "lufs": -19.0,
+  "puncak": -3.6
+ },
+ "86": {
+  "tokoh": "NARATOR",
+  "dur": 6.17,
+  "dari": 115.89,
+  "sampai": 121.95,
+  "asli": -21.1,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "87": {
+  "tokoh": "NARATOR",
+  "dur": 3.08,
+  "dari": 123.0,
+  "sampai": 125.97,
+  "asli": -17.5,
+  "lufs": -19.0,
+  "puncak": -2.3
+ },
+ "88": {
+  "tokoh": "TARNO",
+  "dur": 2.13,
+  "dari": 68.79,
+  "sampai": 70.81,
+  "asli": -21.5,
+  "lufs": -19.0,
+  "puncak": -1.3
+ },
+ "89": {
+  "tokoh": "DIMAS",
+  "dur": 0.98,
+  "dari": 69.26,
+  "sampai": 70.13,
+  "asli": -14.1,
+  "lufs": -19.0,
+  "puncak": -6.0
+ },
+ "90": {
+  "tokoh": "TARNO",
+  "dur": 2.09,
+  "dari": 71.66,
+  "sampai": 73.64,
+  "asli": -20.4,
+  "lufs": -19.1,
+  "puncak": -1.4
+ },
+ "91": {
+  "tokoh": "TARNO",
+  "dur": 2.46,
+  "dari": 74.48,
+  "sampai": 76.83,
+  "asli": -19.7,
+  "lufs": -19.0,
+  "puncak": -1.8
+ },
+ "92": {
+  "tokoh": "NARATOR",
+  "dur": 4.49,
+  "dari": 126.84,
+  "sampai": 131.22,
+  "asli": -19.0,
+  "lufs": -18.8,
+  "puncak": -1.5
+ },
+ "93": {
+  "tokoh": "TARNO",
+  "dur": 4.11,
+  "dari": 77.43,
+  "sampai": 81.43,
+  "asli": -21.9,
+  "lufs": -19.2,
+  "puncak": -1.4
+ },
+ "94": {
+  "tokoh": "BIMO",
+  "dur": 1.9,
+  "dari": 45.32,
+  "sampai": 47.11,
+  "asli": -17.5,
+  "lufs": -19.0,
+  "puncak": -2.4
+ },
+ "95": {
+  "tokoh": "RAKA",
+  "dur": 1.91,
+  "dari": 29.02,
+  "sampai": 30.82,
+  "asli": -16.2,
+  "lufs": -19.0,
+  "puncak": -4.0
+ },
+ "96": {
+  "tokoh": "NADIA",
+  "dur": 2.24,
+  "dari": 21.59,
+  "sampai": 23.72,
+  "asli": -12.7,
+  "lufs": -19.0,
+  "puncak": -7.1
+ },
+ "97": {
+  "tokoh": "DIMAS",
+  "dur": 3.45,
+  "dari": 71.86,
+  "sampai": 75.26,
+  "asli": -22.9,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "98": {
+  "tokoh": "TARNO",
+  "dur": 2.38,
+  "dari": 83.82,
+  "sampai": 86.09,
+  "asli": -19.9,
+  "lufs": -19.2,
+  "puncak": -1.5
+ },
+ "99": {
+  "tokoh": "NADIA",
+  "dur": 3.24,
+  "dari": 24.54,
+  "sampai": 27.67,
+  "asli": -16.1,
+  "lufs": -18.8,
+  "puncak": -4.3
+ },
+ "100": {
+  "tokoh": "SARI",
+  "dur": 0.9,
+  "dari": 36.19,
+  "sampai": 36.98,
+  "asli": -18.6,
+  "lufs": -18.9,
+  "puncak": -2.6
+ },
+ "101": {
+  "tokoh": "RAKA",
+  "dur": 0.79,
+  "dari": 31.79,
+  "sampai": 32.47,
+  "asli": -19.0,
+  "lufs": -19.0,
+  "puncak": -3.0
+ },
+ "102": {
+  "tokoh": "BIMO",
+  "dur": 1.82,
+  "dari": 47.98,
+  "sampai": 49.69,
+  "asli": -17.9,
+  "lufs": -19.0,
+  "puncak": -2.6
+ },
+ "103": {
+  "tokoh": "NADIA",
+  "dur": 0.81,
+  "dari": 28.81,
+  "sampai": 29.55,
+  "asli": -22.0,
+  "lufs": -19.1,
+  "puncak": -6.2
+ },
+ "104": {
+  "tokoh": "TARNO",
+  "dur": 2.3,
+  "dari": 88.24,
+  "sampai": 90.43,
+  "asli": -21.3,
+  "lufs": -19.0,
+  "puncak": -2.2
+ },
+ "105": {
+  "tokoh": "BIMO",
+  "dur": 4.4,
+  "dari": 51.08,
+  "sampai": 55.37,
+  "asli": -17.5,
+  "lufs": -19.0,
+  "puncak": -3.4
+ },
+ "106": {
+  "tokoh": "TARNO",
+  "dur": 2.44,
+  "dari": 92.4,
+  "sampai": 94.73,
+  "asli": -19.6,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "107": {
+  "tokoh": "BIMO",
+  "dur": 2.15,
+  "dari": 56.91,
+  "sampai": 58.95,
+  "asli": -17.3,
+  "lufs": -19.0,
+  "puncak": -3.4
+ },
+ "108": {
+  "tokoh": "NARATOR",
+  "dur": 4.89,
+  "dari": 131.77,
+  "sampai": 136.55,
+  "asli": -17.4,
+  "lufs": -19.0,
+  "puncak": -3.0
+ },
+ "109": {
+  "tokoh": "TARNO",
+  "dur": 4.58,
+  "dari": 95.57,
+  "sampai": 100.08,
+  "asli": -20.0,
+  "lufs": -19.1,
+  "puncak": -1.5
+ },
+ "110": {
+  "tokoh": "BIMO",
+  "dur": 2.09,
+  "dari": 59.91,
+  "sampai": 61.89,
+  "asli": -17.9,
+  "lufs": -19.0,
+  "puncak": -3.2
+ },
+ "111": {
+  "tokoh": "NARATOR",
+  "dur": 11.64,
+  "dari": 137.52,
+  "sampai": 149.05,
+  "asli": -18.2,
+  "lufs": -19.2,
+  "puncak": -1.1
+ },
+ "112": {
+  "tokoh": "NARATOR",
+  "dur": 3.74,
+  "dari": 151.13,
+  "sampai": 154.76,
+  "asli": -16.1,
+  "lufs": -19.0,
+  "puncak": -2.4
+ },
+ "113": {
+  "tokoh": "NARATOR",
+  "dur": 3.13,
+  "dari": 156.25,
+  "sampai": 159.27,
+  "asli": -17.2,
+  "lufs": -19.0,
+  "puncak": -2.6
+ },
+ "114": {
+  "tokoh": "NARATOR",
+  "dur": 1.77,
+  "dari": 160.74,
+  "sampai": 162.4,
+  "asli": -21.6,
+  "lufs": -19.2,
+  "puncak": -1.5
+ },
+ "115": {
+  "tokoh": "NARATOR",
+  "dur": 7.79,
+  "dari": 163.56,
+  "sampai": 171.24,
+  "asli": -16.7,
+  "lufs": -19.0,
+  "puncak": -3.1
+ },
+ "116": {
+  "tokoh": "NARATOR",
+  "dur": 5.15,
+  "dari": 172.24,
+  "sampai": 177.28,
+  "asli": -18.7,
+  "lufs": -19.2,
+  "puncak": -1.4
+ },
+ "117": {
+  "tokoh": "BIMO",
+  "dur": 2.11,
+  "dari": 63.37,
+  "sampai": 65.42,
+  "asli": -19.3,
+  "lufs": -19.0,
+  "puncak": -1.5
+ },
+ "118": {
+  "tokoh": "NARATOR",
+  "dur": 1.43,
+  "dari": 179.44,
+  "sampai": 180.76,
+  "asli": -16.2,
+  "lufs": -19.0,
+  "puncak": -3.9
+ },
+ "35a": {
+  "tokoh": "NARATOR",
+  "dur": 4.75,
+  "dari": 16.8,
+  "sampai": 21.55,
+  "asli": -17.7,
+  "lufs": -19.0,
+  "puncak": -2.0
+ }
+}

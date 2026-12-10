@@ -1,0 +1,30 @@
+Backsound horor - semua bebas dipakai, termasuk YouTube bermonetisasi, tanpa wajib kredit (6 CC0 dari OpenGameArt + 1 Pixabay, lihat per baris).
+Diunduh dari OpenGameArt.org pada 2 Nov 2026, lalu dinormalisasi kerasnya (loudnorm -20 LUFS) dan diubah ke OGG.
+
+lorong-mencekam.ogg   (31 dtk)  <- "Abandoned passages (horror ambience loop)" oleh congusbongus  https://opengameart.org/content/abandoned-passages-horror-ambience-loop
+teror-musik.ogg       (3:03)    <- "Horror Loop" oleh TinyWorlds                                    https://opengameart.org/content/horror-loop
+gua-erangan.ogg       (2:00)    <- "Dark Cavern Ambient" (002) oleh Paul Wortmann                   https://opengameart.org/node/131394
+pembuka-thriller.ogg  (48 dtk)  <- "Ambient Horror Track 01" oleh Cleyton Kauffman                  https://opengameart.org/node/114354
+tegang-suspense.ogg   (1:12)    <- "Garg Oilers" oleh iamoneabe                                     https://opengameart.org/node/156243
+hantu-nada-rendah.ogg (59 dtk)  <- "Creepy Ambient Loop" (v2) oleh epb9000                          https://opengameart.org/node/167286
+piano-seram.ogg       (30 dtk)  <- "horror piano" (simplesound, id 443326), berkas dari user (pola nama Pixabay; Lisensi Konten Pixabay: bebas pakai
+                                   termasuk monetisasi, kredit tidak wajib). Asli: public/horor/simplesound-horror-piano-443326.mp3
+
+Efek jumpscare (public/horor/jumpscare.wav) = rakitan berlapis, semuanya CC0 dari OpenGameArt (diunduh 2 Nov 2026):
+  "Jumpscare sound" https://opengameart.org/content/jumpscare-sound
+  "Horror scream1" https://opengameart.org/content/horror-scream1
+  "High pitch scream sounds(2)" https://opengameart.org/content/high-pitch-scream-sounds2
+  + bass dari sting.wav buatan sendiri (alat/audio_horor.py)
+
+PERINGATAN (3 Nov 2026): piano-seram.ogg (Pixabay) KENA KLAIM CONTENT ID YouTube (Tali Terlupa Bagian 2, 3:16-3:55). Jangan dipakai lagi.
+Musik Pixabay rawan klaim Content ID walau lisensinya bebas; utamakan CC0 OpenGameArt.
+
+Tambahan 16 Nov 2026 (CC0, FreePD.com via cermin https://a.ocv.me/pub/stuff/music/freepd/horror/, dinormalisasi -20 LUFS ke OGG):
+loteng-langkah.ogg        <- "Footsteps in the Attic"
+suspense-horor.ogg        <- "Horror Suspense"
+misteri-horor.ogg         <- "Horror Mytery"
+tanah-mati.ogg            <- "The Land of the Dead"
+kekacauan-pikiran.ogg     <- "Mind Chaos"
+kebenaran-tersembunyi.ogg <- "Hidden Truth"
+intro-terkutuk.ogg        <- "Cursed Intro"
+Catatan: FreePD menyatakan semua musik CC0, tetapi lagu populer kadang kena klaim Content ID palsu dari pihak lain; bila ada klaim, ajukan sanggahan atau ganti lagunya.

@@ -22,7 +22,7 @@ on:
 
 jobs:
   render:
-    uses: Razee4315/coldframe/.github/workflows/render.yml@v1
+    uses: Razee4315/coldframe/.github/workflows/render.yml@2a9794384a4af3d4247001988b5c944fa88c1920 # dikunci ke versi yang sudah dibaca (10 Des 2026)
     with:
       composition: ${{ inputs.composition }}
       chunks: ${{ fromJSON(inputs.chunks) }}

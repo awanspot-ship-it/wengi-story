@@ -1,20 +1,20 @@
 Panggilan Ketiga: Bayu
-Suara: Leda (anak laki-laki 9 tahun, nyaring tipis). Satu pembicara. Simpan sebagai bayu.wav
+Voice: Leda (cadangan: Puck). Satu pembicara. Simpan sebagai PK_BAYU.wav
 
 === GAYA ===
-A 9-year-old village boy: a thin, high, small child's voice, innocent, never like an adult imitating a child. NOT whispering and NOT hushed: normal projected volume with natural intensity. Never whisper at any point, not even for quiet moments: always a normal, full, projected speaking voice. Show tension with slower pace and lower pitch, never by whispering or breathy voice. Speak Indonesian with a soft, pleasant Central Javanese accent (gentle, smooth and unhurried, with the slightly drawn-out melodic intonation of Javanese speakers). Not the Banyumasan "ngapak" accent. Start right away scared but quiet, holding a pillow. Pace: simple and short, like a real child. Leave a natural pause at every full stop and a longer pause between paragraphs. "..." means a short natural breath pause: never read it aloud. Some lines are sleepy. "Iya Bu. Saya datang." is flat and distant, as if talking in his sleep. "Bu itu bukan orang." is frightened. Read the text exactly as written, do not add any words, and read every paragraph even when it repeats.
+A 9-year-old village boy. VOICE IDENTITY: a thin, high, small child's voice, innocent, short simple sentences; never like an adult imitating a child. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.
 
 === TEKS ===
-Bu... kayak waktu itu lagi.
-
-Bu siapa itu?
-
-Bu kita mau ke mana?
-
-Iya Bu. Saya datang.
-
-Bu kok nggak dijawab?
-
-Bu sudah selesai ya?
-
-Bu itu bukan orang.
+<innocent, scared> Bu... kayak waktu itu lagi.
+<long pause>
+<sleepy, innocent> Bu, siapa itu?
+<long pause>
+<innocent> Bu, kita mau ke mana?
+<long pause>
+<sleep-talking, flat, distant> Iya, Bu. Saya datang.
+<long pause>
+<innocent, distant> Bu, kok nggak dijawab?
+<long pause>
+<innocent, sleepy> Bu, sudah selesai ya?
+<long pause>
+<innocent, scared> Bu, itu bukan orang.

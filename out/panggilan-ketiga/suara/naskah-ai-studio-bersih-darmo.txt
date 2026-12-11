@@ -1,30 +1,30 @@
 Panggilan Ketiga: Darmo
-Suara: Algenib (pria 52, bariton berat). Satu pembicara. Simpan sebagai darmo.wav
+Voice: Algenib (cadangan: Alnilam). Satu pembicara. Simpan sebagai PK_DARMO.wav
 
 === GAYA ===
-A 52-year-old village head with a heavy, calm baritone, authoritative. NOT whispering and NOT hushed: normal projected volume with natural intensity. Never whisper at any point, not even for quiet moments: always a normal, full, projected speaking voice. Show tension with slower pace and lower pitch, never by whispering or breathy voice. Speak Indonesian with a soft, pleasant Central Javanese accent (gentle, smooth and unhurried, with the slightly drawn-out melodic intonation of Javanese speakers). Not the Banyumasan "ngapak" accent. Start right away friendly on the surface with a threat underneath. Pace: slow and controlled, never in a hurry. Leave a natural pause at every full stop and a longer pause between paragraphs. "..." means a short natural breath pause: never read it aloud. He sounds polite while threatening, colder each time. Only "Lepas! Siapa itu?!" is a terrified shout. The last paragraph is weak and broken, sobbing. Read the text exactly as written, do not add any words, and read every paragraph even when it repeats.
+A 52-year-old village head. VOICE IDENTITY: a heavy, calm baritone, authoritative, polite on the surface and threatening underneath. Slow and controlled; only the shouting line is loud. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.
 
 === TEKS ===
-Bu Bidan! Katanya semalam Ibu keluyuran.
-
-Semalam tidak ada yang melahirkan di desa ini.
-
-Saya. Mau roboh. Jangan ke sana lagi nggih?
-
-Anak gadis. Nanti banyak omongan.
-
-Ibu itu bidan bukan polisi.
-
-Izin praktik Ibu saya tahan dulu. Sampai Ibu tenang.
-
-Bayu sekolahnya bagus di kecamatan. Kasihan kalau lewat jalan sepi.
-
-Makanya Ibu paham aturan desa.
-
-Taruh cangkulnya.
-
-Tutup lagi. Atau saya yang menutupnya sama Ibu dan Bayu.
-
-Lepas! Siapa itu?!
-
-Dia cuma anak yatim. Siapa yang mau mencarinya?
+<falsely friendly, heavy> Bu Bidan! Katanya semalam Ibu keluyuran.
+<long pause>
+<calm, pressing> Semalam tidak ada yang melahirkan di desa ini.
+<long pause>
+<friendly, cold> Saya. Mau roboh. Jangan ke sana lagi, nggih?
+<long pause>
+<heavy, cold> Anak gadis. Nanti banyak omongan.
+<long pause>
+<heavy, quiet> Ibu itu bidan, bukan polisi.
+<long pause>
+<calm, authoritative> Izin praktik Ibu saya tahan dulu. Sampai Ibu tenang.
+<long pause>
+<friendly, threatening> Bayu sekolahnya bagus di kecamatan. Kasihan kalau lewat jalan sepi.
+<long pause>
+<calm, cold> Makanya Ibu paham aturan desa.
+<long pause>
+<heavy, cold> Taruh cangkulnya.
+<long pause>
+<heavy, threatening> Tutup lagi. Atau saya yang menutupnya, sama Ibu dan Bayu.
+<long pause>
+<shouting, terrified> Lepas! Siapa itu?!
+<long pause>
+<sobbing, breaking, weak> Dia cuma anak yatim. Siapa yang mau mencarinya?

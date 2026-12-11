@@ -1,5 +1,6 @@
-"""Buat halaman-rekam.html dari naskah.md. Jalankan: python3 out/panggilan-ketiga/suara/buat_halaman_rekam.py"""
-import re, html, json, pathlib
+"""Buat rekam.html + naskah-ai-studio-bersih-<tokoh>.txt dari naskah.md.
+Format mengikuti out/kebun-cemara/suara/rekam.html: tag <...> per baris, <long pause> antar baris."""
+import re, html, pathlib
 
 D = pathlib.Path(__file__).resolve().parent
 baris = {}
@@ -7,97 +8,123 @@ for l in (D.parent / "naskah.md").read_text(encoding="utf-8").splitlines():
     m = re.match(r"\|\s*(\d+)\s*\|\s*([A-Z]+)\s*\|(.*?)\|(.*?)\|\s*$", l)
     if m:
         no, tokoh, teks, gaya = m.groups()
-        teks = re.sub(r"^\([^)]*\)\s*", "", teks.strip())
-        baris[int(no)] = (tokoh, teks, gaya.strip())
+        baris[int(no)] = (tokoh, teks.strip(), gaya.strip())
 assert sorted(baris) == list(range(1, 91)), "nomor baris tidak lengkap"
 
-# Blok GAYA mengikuti template references/gaya-ai-studio.md: satu paragraf per tokoh.
-TANPA_BISIK = ("NOT whispering and NOT hushed: normal projected volume with natural intensity. Never whisper at any point, not even for quiet moments: "
-               "always a normal, full, projected speaking voice. Show tension with slower pace and lower pitch, never by whispering or breathy voice. ")
-JAWA = ('Speak Indonesian with a soft, pleasant Central Javanese accent (gentle, smooth and unhurried, with the slightly drawn-out melodic intonation of Javanese speakers). '
-        'Not the Banyumasan "ngapak" accent. ')
-JEDA = 'Leave a natural pause at every full stop and a longer pause between paragraphs. "..." means a short natural breath pause: never read it aloud. '
-TUTUP = "Read the text exactly as written, do not add any words, and read every paragraph even when it repeats."
+# kolom "Gaya suara" -> tag. None = efek yang dibuat saat edit.
+TAG = {"berbisik":"whispering","bergaung":None,"suara Sumirah":None,"dingin":"cold","lebih dekat":"closer","pelan":"quiet","datar":"flat",
+ "polos":"innocent","takut":"scared","tertegun":"stunned","gemetar":"trembling","tegas":"firm","parau":"hoarse","menahan":"holding back",
+ "tenang":"calm","hangat":"warm","lirih":"faint","bergetar":"quivering","waspada":"wary","serak":"hoarse","cepat":"hurried","menekan":"pressing",
+ "terputus":"halting","menyelidik":"probing","memohon":"pleading","ketakutan":"terrified","ramah palsu":"falsely friendly","berat":"heavy",
+ "tajam":"sharp","ramah":"friendly","mengantuk":"sleepy","berwibawa":"authoritative","mengancam":"threatening","lelah":"tired","jauh":"distant",
+ "memanjang":"drawn out","panik":"panicked","rendah":"low","pecah":"breaking","hancur":"devastated","keras":"loud","teriak":"shouting",
+ "lambat":"slow","lemah":"weak","getir":"bitter","kaku":"stiff","tua":"old"}
+TAMBAH = {63:"tearful", 80:"sobbing", 57:"sleep-talking"}
 
-def gaya(suara, bisik, logat, awal, tempo, tokoh):
-    return f"{suara} {bisik}{logat}Start right away {awal}. Pace: {tempo}. {JEDA}{tokoh} {TUTUP}"
+def tag(n):
+    t = [TAMBAH[n]] if n in TAMBAH else []
+    t += [TAG[x.strip()] for x in baris[n][2].split(",") if TAG[x.strip()]]
+    return ", ".join(dict.fromkeys(t))
 
-def no_dari(tokoh): return [n for n in sorted(baris) if baris[n][0] == tokoh]
+def ucap(n): return re.sub(r"^\([^)]*\)\s*", "", baris[n][1])
+
+ATURAN = ("Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. "
+          "<long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. "
+          "Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. ")
+TANPA_BISIK = "Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. "
+NAMA = ("Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', "
+        "Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.")
+JAWA = "Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. "
+
+def style(identitas, logat=JAWA, bisik=TANPA_BISIK):
+    return identitas + " " + logat + ATURAN + bisik + NAMA
+
 meniru = [52, 54, 56]
+def no_dari(t): return [n for n in sorted(baris) if baris[n][0] == t]
 
 BLOK = [
- ("narator", "NARATOR", "Charon", "pria, pencerita", no_dari("NARATOR"), gaya(
-  "A medium-low, warm male voice, clear and engaging, like a storyteller telling a ghost story to friends at night.", TANPA_BISIK, JAWA,
-  "in a tone of controlled unease, as if you just noticed something is wrong", "slow and weighty on suspense sentences, tighter on short sentences",
-  'You are the narrator, calm and flat with a faint chill. "Ia sudah menjawab" is cold and final. The very last paragraph is plain and matter-of-fact.')),
- ("sumirah", "SUMIRAH", "Sulafat", "wanita 43, alto tenang dan hangat", sorted(no_dari("SUMIRAH") + meniru), gaya(
-  "A calm, warm alto female voice, a 43-year-old village midwife who speaks little and holds herself together.",
-  'Normal projected volume. Never whisper, with ONE exception: the three paragraphs that say only "Bayu..." are a soft, eerie, toneless whisper, still clearly audible, as if something is imitating her. Everywhere else show tension with slower pace and lower pitch. ', JAWA,
-  "quietly stunned, as if she just heard a voice that should be gone", "unhurried and restrained, firmer on short commands",
-  'She is gentle and warm with her son ("Nak"), flat and sharp when questioning Mbok Warsi and Pak Lurah, panicked but held in when she says "Jangan jawab Nak", loud and breaking only on "Laras! Aku di sini!", and low and devastated when she admits she heard the girl and stayed silent.')),
- ("bayu", "BAYU", "Leda", "anak laki-laki 9 tahun, nyaring tipis", no_dari("BAYU"), gaya(
-  "A 9-year-old village boy: a thin, high, small child's voice, innocent, never like an adult imitating a child.", TANPA_BISIK, JAWA,
-  "scared but quiet, holding a pillow", "simple and short, like a real child",
-  'Some lines are sleepy. "Iya Bu. Saya datang." is flat and distant, as if talking in his sleep. "Bu itu bukan orang." is frightened.')),
- ("warsi", "WARSI", "Gacrux", "nenek 62, serak gemetar", no_dari("WARSI"), gaya(
-  "A 62-year-old village woman, a traditional birth attendant, with an old, hoarse, trembling voice.", TANPA_BISIK,
-  'Speak Indonesian with a thick Central Javanese village accent. Not the Banyumasan "ngapak" accent. ',
-  "nervous, as if she has just seen something she hoped was buried", "slow and halting, rushed when she is frightened",
-  "She begs and evades at first, panics when she shouts to stop the digging, then breaks down crying as she confesses. Her last line about Ningsih is soft and sorrowful.")),
- ("darmo", "DARMO", "Algenib", "pria 52, bariton berat", no_dari("DARMO"), gaya(
-  "A 52-year-old village head with a heavy, calm baritone, authoritative.", TANPA_BISIK, JAWA,
-  "friendly on the surface with a threat underneath", "slow and controlled, never in a hurry",
-  'He sounds polite while threatening, colder each time. Only "Lepas! Siapa itu?!" is a terrified shout. The last paragraph is weak and broken, sobbing.')),
- ("laras", "LARAS", "Achernar", "hantu gadis 17, rendah dan dingin", [n for n in no_dari("LARAS") if n not in meniru], gaya(
-  "The ghost of a 17-year-old girl: a very low, cold, almost toneless female voice.",
-  'The calls "Mirah..." are whispered, and a whisper is allowed elsewhere, but every word must stay clearly audible. Record dry, with no echo or effects. ',
-  "Speak Indonesian with no noticeable regional accent. ",
-  "calling from far outside a door at night", "very slow",
-  "Each call of the name comes closer and longer than the one before. The lines about her baby and the cold are hoarse and faint.")),
- ("perempuan", "PEREMPUAN", "Vindemiatrix", "perempuan tua di luar pintu", no_dari("PEREMPUAN"), gaya(
-  "An old village woman with a hoarse, slow voice.", TANPA_BISIK + "Record dry, with no echo or effects. ", JAWA,
-  "calling from outside a door at night", "slow and patient",
-  "The three calls sound exactly the same, unnaturally patient.")),
+ ("NARATOR", "Charon", "Rasalgethi", no_dari("NARATOR"),
+  "Laki-laki pencerita: sedang-rendah, tenang, sedikit mengancam.",
+  style("A male narrator in his late 40s, telling a horror story. VOICE IDENTITY: a medium-low, warm, slightly husky male voice, mature and grounded; never high, never bright or cheerful. "
+        "A calm, knowing man who has seen what happened in that village, with a faint, controlled coldness under the warmth. Not a news reader, not a documentary, not a movie trailer. "
+        "Pace: slow and deliberate, with a natural pause at every full stop; slightly tighter on short sentences. Unease is shown by a lower pitch and a slower pace, never by drama or a raised voice.")),
+ ("SUMIRAH", "Sulafat", "Despina", sorted(no_dari("SUMIRAH") + meniru),
+  "Bidan desa 43 tahun, alto tenang dan hangat. Tiga \"Bayu...\" (52, 54, 56) adalah Laras yang meniru suaranya, jadi direkam di blok ini.",
+  style("A 43-year-old village midwife. VOICE IDENTITY: a calm, warm female alto, mature, sparing with words, holding herself together. Never high, never girlish, never theatrical.",
+        bisik="Clearly audible. Never whisper, with ONE exception: lines tagged <whispering> are a soft, eerie, toneless whisper, as if something is imitating her. ")),
+ ("BAYU", "Leda", "Puck", no_dari("BAYU"),
+  "Anak laki-laki 9 tahun, nyaring tipis. Coba ini dulu.",
+  style("A 9-year-old village boy. VOICE IDENTITY: a thin, high, small child's voice, innocent, short simple sentences; never like an adult imitating a child.")),
+ ("WARSI", "Gacrux", "Autonoe", no_dari("WARSI"),
+  "Dukun bayi 62 tahun, serak, tua, gemetar, logat Jawa kental.",
+  style("A 62-year-old village woman, a traditional birth attendant. VOICE IDENTITY: old, hoarse, trembling, halting, frightened and guilty.",
+        logat="Speak Indonesian with a thick Central Javanese village accent, not the Banyumasan 'ngapak' accent. ")),
+ ("DARMO", "Algenib", "Alnilam", no_dari("DARMO"),
+  "Pak Lurah 52 tahun, bariton berat, ramah palsu.",
+  style("A 52-year-old village head. VOICE IDENTITY: a heavy, calm baritone, authoritative, polite on the surface and threatening underneath. Slow and controlled; only the shouting line is loud.")),
+ ("LARAS", "Achernar", "Erinome", [n for n in no_dari("LARAS") if n not in meniru],
+  "Hantu gadis 17 tahun: rendah, dingin, hampir tanpa nada. Direkam kering, gema saya tambahkan.",
+  style("The ghost of a 17-year-old girl. VOICE IDENTITY: very low, cold, almost expressionless, slow, as if calling from outside at night. Not a scream, not theatrical, no growl. Speak dry and clean: no echo or reverb in the recording.",
+        logat="Plain Indonesian with no noticeable regional accent. ",
+        bisik="Lines tagged <whispering> are whispered; every word must stay clearly audible. ")),
+ ("PEREMPUAN", "Vindemiatrix", "Callirrhoe", no_dari("PEREMPUAN"),
+  "Perempuan tua yang memanggil dari luar di akhir film. Direkam kering.",
+  style("An old village woman calling from outside a door at night. VOICE IDENTITY: old, hoarse, slow, patient in an unnatural way. The three calls sound the same. No echo or reverb in the recording.")),
 ]
 
-kartu, semua = [], []
-for kunci, nama, suara, ket, nomor, gaya_tokoh in BLOK:
+e = html.escape
+kartu, ringkas, semua = [], [], []
+for i, (nama, voice, cadang, nomor, ket, gaya) in enumerate(BLOK, 1):
     semua += nomor
-    teks = "\n\n".join(re.sub(r",\s*", " ", baris[n][1]) for n in nomor)
-    berkas = D / f"naskah-ai-studio-bersih-{kunci}.txt"
-    berkas.write_text(f"Panggilan Ketiga: {nama.title()}\nSuara: {suara} ({ket}). Satu pembicara. Simpan sebagai {kunci}.wav\n\n=== GAYA ===\n{gaya_tokoh}\n\n=== TEKS ===\n{teks}\n", encoding="utf-8")
-    gaya_penuh, teks = [x.strip() for x in re.split(r"=== (?:GAYA|TEKS) ===", berkas.read_text(encoding="utf-8"))[1:]]
-    rinci = "".join(f"<tr><td>{n}</td><td>{html.escape(baris[n][1])}</td><td>{html.escape(baris[n][2])}</td></tr>" for n in nomor)
-    kartu.append(f"""<section id="{kunci}">
-<h2>{nama.title()} <small>{len(nomor)} baris</small></h2>
-<p class="s">Saran suara: <b>{suara}</b> &middot; {ket} &middot; simpan sebagai <code>{kunci}.wav</code></p>
-<label>GAYA <button data-t="g-{kunci}">Salin gaya</button></label><pre id="g-{kunci}">{html.escape(gaya_penuh)}</pre>
-<label>TEKS <button data-t="t-{kunci}">Salin teks</button></label><pre id="t-{kunci}">{html.escape(teks)}</pre>
-<details><summary>Daftar nomor baris</summary><table>{rinci}</table></details>
-<p><label class="c"><input type="checkbox" data-k="{kunci}"> sudah direkam</label></p>
+    berkas = f"PK_{nama}.wav"
+    teks = "\n<long pause>\n".join(f"<{tag(n)}> {ucap(n)}" for n in nomor)
+    (D / f"naskah-ai-studio-bersih-{nama.lower()}.txt").write_text(
+        f"Panggilan Ketiga: {nama.title()}\nVoice: {voice} (cadangan: {cadang}). Satu pembicara. Simpan sebagai {berkas}\n\n=== GAYA ===\n{gaya}\n\n=== TEKS ===\n{teks}\n", encoding="utf-8")
+    daftar = ", ".join(map(str, nomor))
+    ringkas.append(f'<tr><td><a href="#b{i}">{i}</a></td><td>{nama}</td><td>{voice}</td><td>{cadang}</td><td><code>{berkas}</code></td><td>{len(nomor)}</td></tr>')
+    asli = "".join(f"<tr><td>{n}</td><td>{e(baris[n][1])}</td><td>{e(baris[n][2])}</td></tr>" for n in nomor)
+    kartu.append(f"""<section id="b{i}">
+<h2>{i}. {nama} &middot; voice: {voice} <small>(cadangan: {cadang})</small></h2>
+<p>{e(ket)}<br>Simpan sebagai <code>{berkas}</code> &middot; {len(nomor)} baris: {daftar} <label><input type="checkbox" data-c="{berkas}"> sudah direkam</label></p>
+<div class="h"><b>Style</b><button data-t="s{i}">Salin style</button></div>
+<pre id="s{i}">{e(gaya)}</pre>
+<div class="h"><b>Teks</b><button data-t="t{i}">Salin teks</button></div>
+<pre id="t{i}">{e(teks)}</pre>
+<details><summary>Baris asli naskah</summary><table><tr><th>No</th><th>Dialog</th><th>Gaya</th></tr>{asli}</table></details>
 </section>""")
 assert sorted(semua) == list(range(1, 91)), "ada baris dobel atau hilang"
 
-nav = "".join(f'<a href="#{b[0]}">{b[1].title()}</a>' for b in BLOK)
-(D / "halaman-rekam.html").write_text(f"""<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halaman rekam: Panggilan Ketiga</title><style>
-body{{margin:0 auto;max-width:760px;padding:16px;background:#14110f;color:#e8e0d6;font:16px/1.5 system-ui,sans-serif}}
-a{{color:#e0a86a;margin-right:12px}}section{{background:#1e1a17;border-radius:12px;padding:16px;margin:20px 0}}
-h2{{margin:0}}small,.s{{color:#a99d90;font-weight:400;font-size:14px}}
-pre{{white-space:pre-wrap;background:#0d0b0a;border-radius:8px;padding:12px;font:14px/1.55 ui-monospace,monospace;max-height:260px;overflow:auto}}
-button{{float:right;background:#8c2f25;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}}
-label{{display:block;margin-top:14px;overflow:hidden;font-weight:600}}table{{border-collapse:collapse;font-size:14px}}td{{border-top:1px solid #3a332d;padding:4px 8px;vertical-align:top}}
-</style><h1>Panggilan Ketiga: halaman rekam</h1>
-<p>Google AI Studio, mode satu pembicara. Satu tokoh = satu kali generate = satu berkas wav. Tempel GAYA di kolom gaya, TEKS di kolom teks.</p>
-<ul><li>Dengarkan dulu: jumlah ucapan harus sama dengan jumlah baris, tanpa kata tambahan.</li>
-<li>Rekam kering, tanpa gema atau musik. Gema dan jeda panjang saya buat saat edit.</li>
-<li>Kalau satu baris jelek, generate ulang satu tokoh itu, atau kirim baris itu saja dengan nama <code>tokoh-nomor.wav</code>.</li></ul>
-<nav>{nav}</nav>{''.join(kartu)}
-<script>
-document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{{const el=document.getElementById(b.dataset.t),s=b.textContent;
-const ok=()=>{{b.textContent='Tersalin';setTimeout(()=>b.textContent=s,1500)}};
-const manual=()=>{{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);if(document.execCommand('copy'))ok();else b.textContent='Tekan Ctrl+C'}};
-navigator.clipboard?navigator.clipboard.writeText(el.textContent).then(ok,manual):manual()}});
-document.querySelectorAll('input[data-k]').forEach(c=>{{const k='pk-'+c.dataset.k;try{{c.checked=localStorage.getItem(k)==='1'}}catch(e){{}}c.onchange=()=>{{try{{localStorage.setItem(k,c.checked?'1':'0')}}catch(e){{}}}}}});
-</script></html>""", encoding="utf-8")
-for b in BLOK: print(b[1], len(b[4]), b[4])
+CSS = """body{margin:0;padding:24px 16px 60px;background:#14171c;color:#e6e2d8;font:16px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:780px;margin:auto} h1{font-size:24px} h2{font-size:19px;color:#f0b35a;margin:0 0 4px} small{color:#9aa3ad}
+section{background:#1d2229;border:1px solid #2e353f;border-radius:10px;padding:16px;margin:18px 0}
+pre{white-space:pre-wrap;background:#101317;border-radius:8px;padding:12px;margin:6px 0 14px;font:14px/1.6 Consolas,monospace}
+.h{display:flex;justify-content:space-between;align-items:center}
+button{background:#f0b35a;color:#14171c;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border:1px solid #2e353f;padding:5px 8px;text-align:left;vertical-align:top}
+code{color:#9fd0ff} a{color:#f0b35a} label{margin-left:8px;color:#9aa3ad}"""
+JS = """document.querySelectorAll('button[data-t]').forEach(b=>{const label=b.textContent;b.onclick=async()=>{
+const t=document.getElementById(b.dataset.t).textContent;let ok=true;
+try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}
+b.textContent=ok?'Tersalin':'Gagal, blok manual';setTimeout(()=>b.textContent=label,1500)}});
+document.querySelectorAll('input[data-c]').forEach(c=>{const k='pk-'+c.dataset.c;
+try{c.checked=localStorage.getItem(k)==='1'}catch(_){}
+c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(_){}}});"""
+
+(D / "rekam.html").write_text(f"""<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suara Panggilan Ketiga</title><style>{CSS}</style></head><body><main>
+<h1>Panggilan Ketiga &middot; halaman rekam (90 baris, {len(BLOK)} tokoh)</h1>
+<ol>
+<li>Google AI Studio, model Gemini TTS, mode satu pembicara. Satu tokoh = satu blok = satu kali buat, seluruh film (narator juga).</li>
+<li>Tempel <b>Style</b> ke kolom gaya, <b>Teks</b> ke kolom teks (tag &lt; &gt; ikut).</li>
+<li>Simpan dengan nama di tabel (berawalan <code>PK_</code>), lalu lampirkan di chat sesi Suara.</li>
+<li>Sebelum lanjut, dengarkan: tidak ada kata atau tawa tambahan, tag tidak terbaca, baris terakhir ikut terbaca, suaranya jelas beda dari tokoh sebelumnya.</li>
+</ol>
+<p><small>Nama voice dari ingatan Claude, <b>belum diverifikasi</b> dengan telinga. Jangan memakai satu voice untuk dua tokoh. Gema Laras dan Perempuan ditambahkan Claude.</small></p>
+<table><tr><th>Blok</th><th>Tokoh</th><th>Voice</th><th>Cadangan</th><th>Berkas</th><th>Baris</th></tr>{''.join(ringkas)}</table>
+{''.join(kartu)}
+</main>
+<script>{JS}</script>
+</body></html>
+""", encoding="utf-8")
+print("OK", {b[0]: len(b[3]) for b in BLOK})

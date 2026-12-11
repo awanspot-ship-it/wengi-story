@@ -1,8 +1,8 @@
 Panggilan Ketiga: Perempuan
-Suara: Vindemiatrix (perempuan tua di luar pintu). Satu pembicara. Simpan sebagai perempuan.wav
+Voice: Vindemiatrix (cadangan: Callirrhoe). Satu pembicara. Simpan sebagai PK_PEREMPUAN.wav
 
 === GAYA ===
-An old village woman with a hoarse, slow voice. NOT whispering and NOT hushed: normal projected volume with natural intensity. Never whisper at any point, not even for quiet moments: always a normal, full, projected speaking voice. Show tension with slower pace and lower pitch, never by whispering or breathy voice. Record dry, with no echo or effects. Speak Indonesian with a soft, pleasant Central Javanese accent (gentle, smooth and unhurried, with the slightly drawn-out melodic intonation of Javanese speakers). Not the Banyumasan "ngapak" accent. Start right away calling from outside a door at night. Pace: slow and patient. Leave a natural pause at every full stop and a longer pause between paragraphs. "..." means a short natural breath pause: never read it aloud. The three calls sound exactly the same, unnaturally patient. Read the text exactly as written, do not add any words, and read every paragraph even when it repeats.
+An old village woman calling from outside a door at night. VOICE IDENTITY: old, hoarse, slow, patient in an unnatural way. The three calls sound the same. No echo or reverb in the recording. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.
 
 === TEKS ===
-Bu Bidan... Bu Bidan... Bu Bidan...
+<old, hoarse> Bu Bidan... Bu Bidan... Bu Bidan...

@@ -33,6 +33,13 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des: adegan uji 8 (v4), diuji render lewat GitHub Actions
+- Komposisi `Wengi-PanggilanKetiga-Adegan8-Uji` (41,5 dtk, tanpa suara).
+- Urutan (arahan user): hening, tangan Laras mengelus lalu mencengkeram Pak Lurah, golok jatuh, jumpscare wajah, wajah tertarik mundur dengan leher panjang sampai badan Laras di bawah pohon.
+- **Untuk Penulis (info):** berbeda dari `shot.md` 8.8-8.10: badan Laras tidak muncul di atas gundukan.
+- **Untuk Suara:** butuh sunyi sebelum jumpscare (detik 33-34), hantaman di detik 34, denging, bunyi tarikan 34,6-35,4.
+- **BELUM:** user belum menyatakan puas; perut hamil kurang terbaca di akhir.
+
 ### 11 Des: rig 4 tokoh DISETUJUI user ("OKE BAGUS", Bayu belang)
 - Sumirah: jarik toska bermotif, tas berkancing kuningan. Bayu: kaos belang biru-putih. Mbok Warsi: rambut hitam disanggul, jarik batik kawung. Pak Lurah: baju batik parang biru tua, peci, kumis.
 - **Untuk Penulis (info):** beda dari `tokoh.md`: Bayu belang (bukan kaos putih), Warsi tanpa selendang kepala, Darmo batik (bukan safari krem). Permintaan user.

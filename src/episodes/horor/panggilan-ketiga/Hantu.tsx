@@ -56,7 +56,11 @@ const pita = (a: T, c1: T, c2: T, b: T, lebar: (u: number) => number, n = 28) =>
 
 const KEPALA = "M -22 -4 C -24 -28 -4 -32 10 -29 C 21 -26 25 -17 24 -8 L 28 1 L 24 4 L 25 9 L 23 12 L 24 16 C 21 24 13 28 6 28 C -6 28 -15 22 -18 15 C -23 8 -23 2 -22 -4 Z";
 
+// leher terjulur jauh ke depan (dari pohon sampai ke atas orang)
+export const JANGKAU: { p: T; miring: number; c1: T; c2: T } = { p: [310, -420], miring: 22, c1: [-40, -500], c2: [170, -570] };
+
 export type PoseLaras = {
+  jangkau?: number; // 0..1 campuran menuju pose JANGKAU
   leher?: number; // 0..3 (boleh pecahan untuk animasi memanjang)
   raih?: number; // 0..1 lengan dekat menjulur ke depan
   condong?: number; // derajat badan membungkuk
@@ -74,9 +78,12 @@ type Props = PoseLaras & {
   rim?: string | null;
 };
 
-export const Laras: React.FC<Props> = ({ x, y, s = 1, arah = 1, t, leher = 0, raih = 0, condong = 0, mata = 0, mode = "sosok", warna = WARNA_LARAS.siluet, rim = WARNA_LARAS.rim }) => {
+export const Laras: React.FC<Props> = ({ x, y, s = 1, arah = 1, t, leher = 0, raih = 0, condong = 0, mata = 0, jangkau = 0, mode = "sosok", warna = WARNA_LARAS.siluet, rim = WARNA_LARAS.rim }) => {
   const napas = Math.sin(t * 1.1) * 1.6;
-  const L = leherDi(leher);
+  const dasar = leherDi(leher);
+  const L = jangkau
+    ? { p: campurT(dasar.p, JANGKAU.p, jangkau), c1: campurT(dasar.c1, JANGKAU.c1, jangkau), c2: campurT(dasar.c2, JANGKAU.c2, jangkau), miring: campur(dasar.miring, JANGKAU.miring, jangkau) }
+    : dasar;
   const pangkal: T = [-4, -242 - napas];
   const kepala: T = [L.p[0], L.p[1] - napas];
   const goyang = (k: number) => Math.sin(t * 1.3 + k * 1.9) * 5;

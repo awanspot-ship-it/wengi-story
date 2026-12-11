@@ -1,3 +1,4 @@
+import { getRemotionEnvironment } from "remotion";
 import { NASKAH } from "./naskah";
 
 // Latar v3 gaya Flannan (gambar Flow 21:9 diwarnai per waktu, dunia 2546 x 1080). hz = garis cakrawala untuk skala tokoh.
@@ -5,7 +6,11 @@ import { NASKAH } from "./naskah";
 export type Waktu = "pagi" | "sore" | "magrib" | "malam";
 export type LatarId = "L1" | "L2" | "L3s" | "L3o" | "L3m" | "L3p" | "L4m" | "L4p" | "L5" | "L6";
 export const LEBAR = 2546;
-const V3 = "wengi/kebun-cemara/latar/v3/";
+// Studio memakai PROKSI ringan (latar 2546x1080, barang 1x) supaya laptop tidak berat; render/still tetap 4K.
+// Proksi dibuat dari berkas 4K (v3/proksi/); bila latar 4K diganti, buat ulang proksinya.
+const PROKSI = getRemotionEnvironment().isStudio;
+const V3_ASLI = "wengi/kebun-cemara/latar/v3/";
+const V3 = V3_ASLI + (PROKSI ? "proksi/" : "");
 // SKEMA WARNA (uji user 10 Des). Ganti di sini lalu lihat di Studio:
 //  "waktu"      = pagi hijau-toska, sore jingga, magrib merah, malam indigo
 //  "pagiJingga" = pagi memakai jingga sore; sore, magrib, malam tetap
@@ -34,7 +39,7 @@ export const LATAR = Object.fromEntries(
 // topeng langit per lokasi (putih = langit) untuk lapisan awan bergerak; interior tanpa langit
 export const langit = (id: LatarId): string | null => {
   const k = id.slice(0, 2);
-  return k === "L5" ? null : `${V3}langit/${k}.png`;
+  return k === "L5" ? null : `${V3_ASLI}langit/${k}.png`;
 };
 export const benda = (nama: string, w: Waktu) => `${V3}benda/${nama}_${ganti(w)}.png`;
 

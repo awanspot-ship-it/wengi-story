@@ -203,7 +203,7 @@ export const Adegan9: React.FC = () => {
   if (t >= palang && t < jendela) return <KilasPalang t={t} mulai={palang} jadwal={J9} />;
   if (t >= jendela && t < b[76][0] - 0.4) return <KilasJendela t={t} mulai={jendela} jadwal={J9} padam={padam} />;
   if (t > b[76][0] - 0.4 && t < b[77][1] + 0.6) {
-    const u = { t, rim: "#c8cde0", redup: 0.2 };
+    const u = { t, rim: "#c8cde0", redup: 0.2, pudar: true };
     const m = b[76][0] - 0.4;
     return (
       <Panggung latar="L1_malam" waktu="malam" t={t} jadwal={J9} terang={1.25} saring="grayscale(0.85) sepia(0.2)" masuk={0} keluar={0}

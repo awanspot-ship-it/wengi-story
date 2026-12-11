@@ -35,3 +35,7 @@ Dicatat Penulis, 11 Des 2026. Mengalahkan bawaan di berkas peran.
 - Motif Darmo: takut istri tahu, kalah pemilihan lurah, dipenjara. Ia melarang memanggil bidan.
 - Kekerasan terhadap Laras tidak diperagakan; hanya disebut sebagai kejahatan (baris 72i, 81a).
 - Bapak bayi TIDAK ditanyakan Sumirah di jalan (user: "terungkap saja"). Dibuka sekali, terang, oleh Warsi di adegan 9 (72h, 72i), baru motifnya (72a-g).
+
+## Gaya tokoh (11 Des, user)
+- Tokoh hidup BERWARNA (kulit halus, baju berwarna); leher sama dengan muka, telinga sedikit lebih gelap. Alasan user: berharap membantu view. Laras gaib tetap hitam.
+- Versi siluet terakhir ada di commit 7b0dc78 + revisi sesudahnya (induk commit "Visual: tokoh berwarna").

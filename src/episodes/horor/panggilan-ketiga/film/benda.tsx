@@ -121,7 +121,7 @@ const Redupkan: React.FC<{ a?: number }> = ({ a = 0.72 }) => <rect width={1920} 
 
 // lengan dekat dengan bekas jari hitam; naik 0..1 = dari pergelangan sampai siku
 export const LenganDekat: React.FC<{ naik?: number; anak?: boolean; kain?: string; gelang?: number; telapak?: boolean }> = ({ naik = 0, anak = false, kain = "#1c3f44", gelang = 0 }) => {
-  const kulit = "#8a6f62";
+  const kulit = "#8a5c42";
   const s = anak ? 0.82 : 1;
   return (
     <g>
@@ -157,7 +157,7 @@ export const LenganBersih: React.FC = () => (
     {[{ y: 380, s: 1, kain: "#2b4d4f" }, { y: 700, s: 0.72, kain: "#dedbd0" }].map((l) => (
       <g key={l.y} transform={`translate(960 ${l.y}) scale(${l.s})`}>
         <path d="M -900 -110 L -430 -104 L -430 130 L -900 180 Z" fill={l.kain} />
-        <path d="M -440 -100 C -200 -88 80 -66 240 -60 C 330 -96 420 -104 500 -66 L 650 -74 C 676 -76 676 -48 652 -44 L 530 -26 L 680 -22 C 706 -20 704 8 680 8 L 530 10 L 650 34 C 674 42 664 66 642 60 L 500 44 C 430 98 340 104 240 62 C 60 78 -200 110 -440 124 Z" fill="#b08f7c" />
+        <path d="M -440 -100 C -200 -88 80 -66 240 -60 C 330 -96 420 -104 500 -66 L 650 -74 C 676 -76 676 -48 652 -44 L 530 -26 L 680 -22 C 706 -20 704 8 680 8 L 530 10 L 650 34 C 674 42 664 66 642 60 L 500 44 C 430 98 340 104 240 62 C 60 78 -200 110 -440 124 Z" fill="#a47254" />
       </g>
     ))}
   </g>
@@ -198,7 +198,7 @@ export const DuaGelang: React.FC<{ dekat: number }> = ({ dekat }) => (
     <Redupkan a={0.55} />
     {[-1, 1].map((sisi) => (
       <g key={sisi} transform={`translate(${960 + sisi * (330 - 140 * dekat)} 520)`}>
-        <path d="M -130 70 C -100 10 100 10 130 70 C 100 150 -100 150 -130 70 Z" fill={sisi < 0 ? "#a5826f" : "#6a5a48"} />
+        <path d="M -130 70 C -100 10 100 10 130 70 C 100 150 -100 150 -130 70 Z" fill={sisi < 0 ? "#a47254" : "#6a5a48"} />
         <Gelang x={0} y={30} r={104} manik={25} />
       </g>
     ))}

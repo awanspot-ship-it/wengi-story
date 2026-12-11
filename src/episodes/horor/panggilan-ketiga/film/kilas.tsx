@@ -13,7 +13,7 @@ export const Dulu: React.FC<{ latar: string; waktu: Waktu; t: number; mulai: num
   </Panggung>
 );
 
-export const dulu = (t: number) => ({ t, rim: "#e4d8c0", redup: 0.22 });
+export const dulu = (t: number) => ({ t, rim: "#e4d8c0", redup: 0.18, pudar: true });
 export const mulutDi = (t: number) => Math.abs(Math.sin(t * 9) * Math.sin(t * 4.1));
 
 // adegan 3: Laras kecil digandeng ibunya, memanggil Sumirah "Mirah"
@@ -122,8 +122,8 @@ export const KilasJendela: React.FC<{ t: number; mulai: number; jadwal: Jadwal; 
     <Dulu latar="L5_malam" waktu="malam" t={t} mulai={mulai} jadwal={jadwal} bidik={[{ t: mulai, cx: 632, cy: 600, z: 3.6, dorong: 0.02 }]}>
       <Jendela t={t} nyala={1 - mati}>
         <g transform={`translate(0 ${turun * 80})`} opacity={1 - mati * 0.5}>
-          <path d="M 612 672 C 616 640 622 616 628 600" stroke="#07080c" strokeWidth={9} strokeLinecap="round" fill="none" />
-          <path d="M 622 600 C 618 590 618 584 621 581 L 624 592 L 625 575 C 627 571 630 572 630 576 L 630 590 L 634 574 C 636 571 639 573 638 577 L 635 592 L 642 582 C 645 580 646 583 645 586 L 636 604 Z" fill="#07080c" />
+          <path d="M 612 672 C 616 640 622 616 628 600" stroke="#8d8078" strokeWidth={9} strokeLinecap="round" fill="none" />
+          <path d="M 622 600 C 618 590 618 584 621 581 L 624 592 L 625 575 C 627 571 630 572 630 576 L 630 590 L 634 574 C 636 571 639 573 638 577 L 635 592 L 642 582 C 645 580 646 583 645 586 L 636 604 Z" fill="#8a5c42" />
           <path d="M 619 611 L 631 614" stroke="#e0262b" strokeWidth={4} strokeLinecap="round" />
         </g>
       </Jendela>

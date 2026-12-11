@@ -15,7 +15,7 @@ type P_ = { t: number; mulai: number; jadwal: Jadwal };
 const Bayi: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -34 4 C -34 -20 8 -24 30 -10 C 42 -2 36 18 18 20 C -8 24 -34 22 -34 4 Z" fill="#e6ddc6" />
-    <circle cx={-24} cy={-4} r={12} fill="#07080c" />
+    <circle cx={-24} cy={-4} r={12} fill="#9a6a50" />
     <path d="M -10 -14 C 4 0 6 10 0 21" stroke="#b9ae92" strokeWidth={3} fill="none" />
   </g>
 );
@@ -109,8 +109,8 @@ const BajuBayi: React.FC<{ nama: number }> = ({ nama }) => (
     </g>
     <path d="M 1096 504 C 1180 560 1240 640 1330 690 L 1420 620" stroke="#c02a2e" strokeWidth={4} fill="none" />
     <path d="M 1380 660 L 1470 580" stroke="#9aa0a8" strokeWidth={8} strokeLinecap="round" />
-    <path d="M 0 880 C 240 800 420 820 560 760 C 610 740 650 770 610 810 C 520 900 300 1000 0 1080 Z" fill="#07080c" />
-    <path d="M 1920 900 C 1700 830 1560 840 1430 800 C 1380 785 1350 820 1390 850 C 1500 930 1700 1010 1920 1080 Z" fill="#07080c" />
+    <path d="M 0 880 C 240 800 420 820 560 760 C 610 740 650 770 610 810 C 520 900 300 1000 0 1080 Z" fill="#7a4e36" />
+    <path d="M 1920 900 C 1700 830 1560 840 1430 800 C 1380 785 1350 820 1390 850 C 1500 930 1700 1010 1920 1080 Z" fill="#7a4e36" />
   </g>
 );
 

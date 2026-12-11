@@ -49,6 +49,16 @@ export const ISTIRAHAT2: Titik = [-4, 20];
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const campurHex = (a: string, b: string, f: number) => {
+  const [x, y] = [hex(a), hex(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, "0")).join("");
+};
+// 60% menuju abu-abu hangat, untuk kilas balik
+const pudarkan = (c: string) => {
+  const [r, g, b] = hex(c);
+  const l = 0.3 * r + 0.59 * g + 0.11 * b;
+  return "#" + [r + (l * 1.08 - r) * 0.6, g + (l - g) * 0.6, b + (l * 0.86 - b) * 0.6].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+};
 export const campurWarna = (a: string, b: string, f: number) => {
   const [x, y] = [hex(a), hex(b)];
   return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(",")})`;
@@ -141,9 +151,29 @@ export const rangka = (spek: Spek, pose: Pose, t: number) => {
   };
 };
 
-const Kepala: React.FC<{ spek: Spek; isi: string; buka: number; warna: (w: string) => string }> = ({ spek, isi, buka, warna }) => (
+const Wajah: React.FC<{ spek: Spek; buka: number; warna: (w: string) => string; kulit: string }> = ({ spek, buka, warna, kulit }) => {
+  const tua = spek.nama === "warsi" || spek.nama === "darmo" || spek.nama === "sumirah" || spek.nama === "tetangga";
+  const gelap = warna("#241008");
+  return (
+    <g>
+      <path d="M 12 -8.5 C 16 -11.5 21 -11 25 -8.4" stroke={gelap} strokeWidth={spek.nama === "darmo" ? 3 : 1.9} fill="none" strokeLinecap="round" />
+      <path d="M 14 -3 C 17 -6 21 -5.6 23.5 -2.6 C 20.5 -0.6 17 -0.8 14 -3 Z" fill={warna("#e8ddd0")} />
+      <circle cx={20.4} cy={-3} r={1.9} fill={gelap} />
+      <path d="M 13.4 -3.4 C 17 -6.8 21.4 -6.2 24 -2.8" stroke={gelap} strokeWidth={1.1} fill="none" strokeLinecap="round" />
+      <path d="M 29.5 4.4 C 27.5 3.2 25.6 4.4 25.8 6" stroke={warna("#5a2c18")} strokeWidth={0.9} fill="none" />
+      {tua ? <path d="M 14 1.4 C 16 3 18.5 3.4 21 2.8 M 24 7 C 21 10 20 13 20.5 17" stroke={warna("#5a2c18")} strokeWidth={0.7} fill="none" opacity={0.6} /> : null}
+      <path d="M 28 9.8 C 25.5 9.6 23 11 21 12.6 L 26.6 13 L 28 10 Z" fill={warna("#7a352b")} />
+      <g transform={`rotate(${7.5 * buka} 0 4)`}><path d="M 26.4 13.4 L 21 12.9 C 22.4 15.6 24.6 16.6 27 16.4 Z" fill={warna("#8d443a")} /></g>
+      {/* telinga: warna kulit, hanya sedikit lebih gelap */}
+      <path d="M -5 -3 C -11 -7 -14 2 -9 7 C -7 9 -4 8 -4 5" fill={kulit} />
+      <path d="M -5 -3 C -11 -7 -14 2 -9 7 C -7 9 -4 8 -4 5" fill="#3a1a0e" opacity={0.1} stroke={warna("#4a2313")} strokeWidth={0.8} strokeOpacity={0.8} />
+    </g>
+  );
+};
+
+const Kepala: React.FC<{ spek: Spek; isi: string; buka: number; warna: (w: string) => string; kulit?: string }> = ({ spek, isi, buka, warna, kulit }) => (
   <g>
-    <path d={buka > 0.02 ? kepalaBuka(buka) : KEPALA} fill={isi} />
+    <path d={buka > 0.02 ? kepalaBuka(buka) : KEPALA} fill={kulit ?? isi} />
     {spek.nama === "sumirah" ? (
       <>
         {/* rambut disisir rapat + gelung rendah di tengkuk */}
@@ -200,6 +230,7 @@ const Kepala: React.FC<{ spek: Spek; isi: string; buka: number; warna: (w: strin
         <path d="M 20 5 C 30 3 37 8 36 15 C 31 11 24 12 18 11 Z" fill={isi} />
       </>
     )}
+    {kulit ? <Wajah spek={spek} buka={buka} warna={warna} kulit={kulit} /> : null}
   </g>
 );
 
@@ -216,8 +247,8 @@ export const Lampu: React.FC<{ isi: string; nyala: number }> = ({ isi, nyala }) 
 export const Orang: React.FC<{
   spek: Spek; pose?: Pose; x: number; y: number; s?: number; arah?: 1 | -1; t: number;
   rim?: string; rimDari?: 1 | -1; rimTebal?: number; mulut?: number; lampu?: number;
-  isiTokoh?: string; redup?: number; pola?: PolaBayu; // motif kaos Bayu
-}> = ({ spek, pose = {}, x, y, s = 1, arah = 1, t, rim, rimDari = -1, rimTebal = 3.4, mulut = 0, lampu = 1, isiTokoh = SILUET, redup = 0.3, pola = "belang" }) => {
+  isiTokoh?: string; redup?: number; pudar?: boolean; pola?: PolaBayu; // motif kaos Bayu
+}> = ({ spek, pose = {}, x, y, s = 1, arah = 1, t, rim, rimDari = -1, rimTebal = 3.4, mulut = 0, lampu = 1, isiTokoh = SILUET, redup = 0.3, pudar = false, pola = "belang" }) => {
   const { lb, duduk, pinggul, condong, bahu, nafas, kepalaT, dekat, jauh, kDekat, kJauh } = rangka(spek, pose, t);
   const n = spek.nama;
   const laras = n === "laras" || n === "laraskecil";
@@ -225,13 +256,22 @@ export const Orang: React.FC<{
   const kain = n === "sumirah" ? AKSEN.sumirahKain : n === "warsi" ? AKSEN.warsiKain : n === "ningsih" ? AKSEN.ningsihKain : n === "tetangga" ? AKSEN.tetanggaKain : AKSEN.larasDaster;
 
   const gambar = (isi: string, bayang: boolean) => {
-    const warna = (w: string) => (bayang ? isi : campurWarna(w, isiTokoh, redup));
+    const tua = (c: string) => (pudar ? pudarkan(c) : c);
+    const warna = (w: string) => (bayang ? isi : campurWarna(tua(w), isiTokoh, redup));
     // baju bermotif: dua versi (lengan jauh lebih gelap)
     const bermotif = !bayang && (n === "bayu" || n === "darmo");
-    const idP = (jauhkah: boolean) => `pola-${n}-${pola}-${Math.round(redup * 100)}-${jauhkah ? "j" : "d"}-${isiTokoh.slice(1)}`;
-    const baju = bermotif ? `url(#${idP(false)})` : laras ? warna(AKSEN.larasDaster) : isi;
+    const lelaki = n === "darmo" || n === "bayu" || n === "petugas";
+    // warna ikut waktu: sedikit tercampur warna cahaya tepi
+    const w2 = (c: string, tambah = 0) => (bayang ? isi : campurWarna(tua(campurHex(c, rim ?? c, 0.14)), isiTokoh, redup * 0.7 + tambah));
+    const kulit = w2("#a96f4c");
+    const kulitJauh = w2("#a96f4c", 0.25);
+    const kebaya = n === "sumirah" ? "#8f6f78" : n === "warsi" ? "#64607a" : n === "ningsih" ? "#8a7aa0" : n === "tetangga" ? "#9a7a4e" : n === "petugas" ? "#7a6a46" : "#cfc7d6";
+    const atasan = w2(kebaya);
+    const celana = w2("#35323f");
+    const idP = (jauhkah: boolean) => `pola-${n}-${pola}-${pudar ? "p" : "w"}-${Math.round(redup * 100)}-${jauhkah ? "j" : "d"}-${isiTokoh.slice(1)}`;
+    const baju = bermotif ? `url(#${idP(false)})` : laras ? warna(AKSEN.larasDaster) : atasan;
     const motif = (jauhkah: boolean) => {
-      const w = (c: string) => campurWarna(c, isiTokoh, redup + (jauhkah ? 0.3 : 0));
+      const w = (c: string) => campurWarna(tua(c), isiTokoh, redup + (jauhkah ? 0.3 : 0));
       return (
         <pattern id={idP(jauhkah)} patternUnits="userSpaceOnUse" width={n === "darmo" ? 22 : 16} height={n === "darmo" ? 22 : pola === "belang" ? 15 : 16} patternTransform={n === "darmo" ? "rotate(-45)" : undefined}>
           <rect width={30} height={30} fill={w(n === "darmo" ? AKSEN.darmoKain : AKSEN.bayuKaos)} />
@@ -258,23 +298,35 @@ export const Orang: React.FC<{
     };
     const Kaki = (k: typeof kDekat) => (
       <>
-        <Ruas a={k.pangkal} b={k.lutut} r1={13 * lb} r2={9.5 * lb} isi={isi} />
-        <Ruas a={k.lutut} b={k.ujung} r1={10.5 * lb} r2={8 * Math.sqrt(lb)} isi={isi} />
+        <Ruas a={k.pangkal} b={k.lutut} r1={13 * lb} r2={9.5 * lb} isi={lelaki ? celana : kulit} />
+        <Ruas a={k.lutut} b={k.ujung} r1={10.5 * lb} r2={8 * Math.sqrt(lb)} isi={lelaki ? celana : kulit} />
         <path transform={`translate(${k.ujung[0]} ${k.ujung[1]})`} d="M -9 -9 L 8 -9 C 16 -6 24 0 25 5 L 25 9 L -10 9 Z" fill={isi} />
       </>
     );
     const Lengan = (a: typeof dekat, jauhkah: boolean) => {
       // lengan jauh sedikit lebih gelap supaya terbaca di depan badan berwarna
-      const w = bermotif ? `url(#${idP(jauhkah)})` : isi;
+      const w = bermotif ? `url(#${idP(jauhkah)})` : w2(kebaya, jauhkah ? 0.25 : 0.06);
+      const kl = jauhkah ? kulitJauh : kulit;
       const ujungBaju: Titik = n === "bayu"
         ? [a.pangkal[0] + (a.siku[0] - a.pangkal[0]) * 0.7, a.pangkal[1] + (a.siku[1] - a.pangkal[1]) * 0.7]
         : a.siku;
+      const arahTangan = (Math.atan2(a.ujung[1] - a.siku[1], a.ujung[0] - a.siku[0]) * 180) / Math.PI;
+      const k = Math.sqrt(lb);
+      const tepi = bayang ? isi : "#1c1014";
       return (
         <>
-          <Ruas a={a.pangkal} b={a.siku} r1={12 * Math.sqrt(lb)} r2={9 * Math.sqrt(lb)} isi={isi} />
-          <Ruas a={a.pangkal} b={ujungBaju} r1={12.6 * Math.sqrt(lb)} r2={10 * Math.sqrt(lb)} isi={w} />
-          <Ruas a={a.siku} b={a.ujung} r1={9.5 * Math.sqrt(lb)} r2={7} isi={isi} />
-          <circle cx={a.ujung[0]} cy={a.ujung[1]} r={8} fill={isi} />
+          {!bayang ? (
+            <g opacity={0.45}>
+              <Ruas a={a.pangkal} b={a.siku} r1={13.6 * k} r2={11.2 * k} isi={tepi} />
+              <Ruas a={a.siku} b={a.ujung} r1={10.9 * k} r2={7.8} isi={tepi} />
+            </g>
+          ) : null}
+          <Ruas a={a.pangkal} b={a.siku} r1={12 * k} r2={9.6 * k} isi={kl} />
+          <Ruas a={a.pangkal} b={ujungBaju} r1={12.4 * k} r2={10 * k} isi={w} />
+          <Ruas a={a.siku} b={a.ujung} r1={9.6 * k} r2={lelaki ? 6 : 7} isi={lelaki ? kl : w} />
+          <g transform={`translate(${a.ujung[0]} ${a.ujung[1]}) rotate(${arahTangan})`}>
+            <path d="M -6 -6 C 0 -8 6 -7.5 10 -5.5 C 15 -4 17 -1 14.5 0.5 L 9 0 C 12.5 2.5 13 6 8.5 6.5 C 2 8 -3 7 -6 6 Z" fill={kl} />
+          </g>
         </>
       );
     };
@@ -342,7 +394,7 @@ export const Orang: React.FC<{
         return (
           <g>
             <path transform={`translate(${m[0]} ${m[1]}) rotate(-12)`} d="M -24 -30 C -6 -24 8 -24 24 -32 C 18 -10 18 8 26 28 C 6 22 -8 22 -26 30 C -20 8 -18 -10 -24 -30 Z" fill={warna(AKSEN.bantal)} />
-            <circle cx={h[0]} cy={h[1]} r={8} fill={isi} />
+            <circle cx={h[0]} cy={h[1]} r={7} fill={kulit} />
           </g>
         );
       }
@@ -399,10 +451,10 @@ export const Orang: React.FC<{
               </>
             ) : null}
           </g>
-          <path d={`M ${-26 * lb} -12 L ${24 * lb} -12 L ${27 * lb} ${18 - 12 * duduk} C 0 ${26 - 14 * duduk} ${-14 * lb} ${24 - 12 * duduk} ${-29 * lb} ${20 - 12 * duduk} Z`} fill={n === "darmo" ? baju : n === "bayu" || n === "petugas" ? isi : warna(kain)} />
-          <Ruas a={[0, -104]} b={[kepalaT[0] - 2, kepalaT[1] + 16]} r1={11 * lb} r2={10 * Math.sqrt(lb)} isi={isi} />
+          <path d={`M ${-26 * lb} -12 L ${24 * lb} -12 L ${27 * lb} ${18 - 12 * duduk} C 0 ${26 - 14 * duduk} ${-14 * lb} ${24 - 12 * duduk} ${-29 * lb} ${20 - 12 * duduk} Z`} fill={n === "darmo" ? baju : n === "bayu" || n === "petugas" ? celana : warna(kain)} />
+          <Ruas a={[0, -104]} b={[kepalaT[0] - 2, kepalaT[1] + 16]} r1={11 * lb} r2={10 * Math.sqrt(lb)} isi={kulit} />
           <g transform={`translate(${kepalaT[0]} ${kepalaT[1]}) rotate(${(pose.kepala ?? 0) + bahu * 5} -4 24) translate(-4 24) scale(${spek.kepala}) translate(4 -24)`}>
-            <Kepala spek={spek} isi={isi} buka={mulut} warna={warna} />
+            <Kepala spek={spek} isi={isi} buka={mulut} warna={warna} kulit={bayang ? undefined : kulit} />
             {!bayang && pose.mata ? <ellipse cx={17} cy={-4} rx={3.4} ry={2.8} fill="#e8f2f4" opacity={pose.mata} /> : null}
           </g>
           {!bayang && n === "petugas" ? <path d={`M ${-26 * lb} -8 L ${24 * lb} -8`} stroke={warna(AKSEN.petugasLencana)} strokeWidth={5} /> : null}

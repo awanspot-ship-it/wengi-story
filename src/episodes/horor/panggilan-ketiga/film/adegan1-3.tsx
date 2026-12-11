@@ -32,7 +32,7 @@ export const Adegan1: React.FC = () => {
   }
   if (t >= b[6][0]) { x = 1625; arah = -1; pose = { tangan: [8, 16], kepala: -6, bahu: 0.4 }; }
   if (t >= b[7][0]) {
-    const tutup: Pose = { tangan: [4, -140], tangan2: [28, -138], kepala: 14, condong: 6, bahu: 0.8 };
+    const tutup: Pose = { tangan: [-8, -134], tangan2: [30, -136], kepala: 14, condong: 6, bahu: 0.8 };
     pose = campur(campur(pose, tutup, ke(t, b[7][0], b[7][0] + 0.5)), { tangan: [16, -10], tangan2: [10, -8], kepala: 14 }, ke(t, b[7][0] + 1.0, b[7][0] + 1.6));
   }
   if (t >= b[8][0]) pose = { tangan: [14, 10], kepala: -4, bahu: 0.3 };

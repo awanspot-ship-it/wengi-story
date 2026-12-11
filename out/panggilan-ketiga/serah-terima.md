@@ -9,7 +9,7 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
-**11 Des 18:45, Visual.** Untuk: user. Butuh: tonton preview di laptop (Studio). Berkas: film/adegan8-10.tsx. Sudah dicek: tsc, kata penanda, still tiap baris adegan 7-10, urutan kamera (satu diperbaiki di kilas balik baris 72). BELUM dicek: gerak ditonton utuh, still adegan 1-6 setelah durasi baru, suara.
+**11 Des 18:45, Visual.** Untuk: user. Butuh: tonton preview di laptop (Studio). Berkas: film/adegan8-10.tsx. Sudah dicek: tsc, kata penanda, still tiap baris adegan 1-10, urutan kamera (satu diperbaiki di kilas balik baris 72). BELUM dicek: gerak ditonton utuh, suara.
 
 
 ### 11 Des malam (2): dua baris berubah (untuk SUARA, baca sebelum rekam)

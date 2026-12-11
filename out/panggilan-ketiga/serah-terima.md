@@ -33,6 +33,12 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des: rig 4 tokoh DISETUJUI user ("OKE BAGUS", Bayu belang)
+- Sumirah: jarik toska bermotif, tas berkancing kuningan. Bayu: kaos belang biru-putih. Mbok Warsi: rambut hitam disanggul, jarik batik kawung. Pak Lurah: baju batik parang biru tua, peci, kumis.
+- **Untuk Penulis (info):** beda dari `tokoh.md`: Bayu belang (bukan kaos putih), Warsi tanpa selendang kepala, Darmo batik (bukan safari krem). Permintaan user.
+- Kode: `src/episodes/horor/panggilan-ketiga/tokoh.tsx`, pose `gestur.ts`, komposisi `Wengi-PanggilanKetiga-Tokoh`. Merah khusus Laras.
+- **BELUM dicek:** pose di atas latar asli, gerak, warna per waktu.
+
 ### 11 Des: rig hantu Laras DISETUJUI user ("OKE UDAH PAS")
 - Arah "B, mayat pucat": kulit pucat kebiruan berurat, jarik cokelat berdarah, gelang merah, wajah tertutup rambut. Jendela/kelambu tetap bayangan hitam.
 - Bawaan: tanpa mata menyala (`mata={0}`; tersedia bila diminta).

@@ -74,6 +74,10 @@ export const Teks: React.FC<{ t: number; jadwal: Jadwal }> = ({ t, jadwal }) => 
   );
 };
 
+// Mode short vertikal (Short.tsx): kamera diganti, layar 1080x1920, tanpa teks/merek film. null = film biasa.
+export type KameraTegak = (t: number) => { cx: number; cy: number; z: number };
+export const Tegak = React.createContext<KameraTegak | null>(null);
+
 // Satu adegan: latar + dunia (koordinat 2546x1080) lewat kamera + lapisan layar + subtitle.
 export const Panggung: React.FC<{
   latar: string; waktu: Waktu; t: number; bidik: Bidik[]; jadwal: Jadwal; terang?: number; saring?: string;
@@ -81,13 +85,15 @@ export const Panggung: React.FC<{
 }> = ({ latar, waktu, t, bidik, jadwal, terang = 1.18, saring = "", gelap = 0, kam, masuk = 0.5, keluar = 0.35, children, atas }) => {
   const { durationInFrames, fps } = useVideoConfig();
   const frame = useCurrentFrame();
-  const { cx, cy, z } = kam ?? kamera(t, bidik);
+  const tegak = React.useContext(Tegak);
+  const { cx, cy, z } = tegak ? tegak(t) : kam ?? kamera(t, bidik);
+  const [W, H] = tegak ? [1080, 1920] : [1920, 1080];
   const sisa = (durationInFrames - frame) / fps;
   const hitam = Math.max(masuk > 0 ? 1 - ke(t, 0, masuk) : 0, keluar > 0 ? 1 - ke(sisa, 0, keluar) : 0);
   return (
     <AbsoluteFill style={{ background: "#010206" }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
-        <g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <g transform={`translate(${W / 2} ${H / 2}) scale(${z}) translate(${-cx} ${-cy})`}>
           <foreignObject x={0} y={0} width={LEBAR} height={TINGGI}>
             <Img src={staticFile(`wengi/panggilan-ketiga/latar/${latar}.jpg`)} style={{ width: LEBAR, height: TINGGI, objectFit: "cover", filter: `brightness(${terang}) ${saring}` }} />
           </foreignObject>
@@ -96,13 +102,17 @@ export const Panggung: React.FC<{
           <Kabut t={t} y={1010} warna={WARNA[waktu].kabut} a={0.3} v={26} />
         </g>
         <radialGradient id="vinyet"><stop offset="55%" stopColor="#000" stopOpacity={0} /><stop offset="100%" stopColor="#000" stopOpacity={0.7} /></radialGradient>
-        <rect width={1920} height={1080} fill="url(#vinyet)" />
-        {atas}
-        {hitam > 0 ? <rect width={1920} height={1080} fill="#000" opacity={hitam} /> : null}
-        <foreignObject x={1520} y={30} width={370} height={110}>
-          <div style={{ display: "flex", justifyContent: "flex-end", opacity: 0.75 }}><MerekWengi tinggi={58} /></div>
-        </foreignObject>
-        <Teks t={t} jadwal={jadwal} />
+        <rect width={W} height={H} fill="url(#vinyet)" />
+        {tegak && atas ? <g transform="translate(-1166.7 0) scale(1.7778)">{atas}</g> : atas}
+        {hitam > 0 && !tegak ? <rect width={W} height={H} fill="#000" opacity={hitam} /> : null}
+        {tegak ? null : (
+          <>
+            <foreignObject x={1520} y={30} width={370} height={110}>
+              <div style={{ display: "flex", justifyContent: "flex-end", opacity: 0.75 }}><MerekWengi tinggi={58} /></div>
+            </foreignObject>
+            <Teks t={t} jadwal={jadwal} />
+          </>
+        )}
       </svg>
     </AbsoluteFill>
   );

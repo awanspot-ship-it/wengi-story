@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { MerekWengi } from "../../logo-wengi-story";
-import { BARIS, Jadwal, ke, Waktu, WARNA } from "./dasar";
+import { BARIS, Jadwal, ke, Nomor, Waktu, WARNA } from "./dasar";
 import { WAKTU_KATA } from "./kata";
 
 export const LEBAR = 2546; // dunia 21:9
@@ -40,7 +40,7 @@ export const Cahaya: React.FC<{ x: number; y: number; r: number; a?: number; t: 
   );
 };
 
-export const bicara = (t: number, j: Jadwal, ...nomor: number[]) =>
+export const bicara = (t: number, j: Jadwal, ...nomor: Nomor[]) =>
   nomor.some((n) => {
     const w = j.baris[n];
     if (!w || t < w[0] || t > w[1]) return false;
@@ -60,7 +60,7 @@ const pecah = (s: string) => {
 export const Teks: React.FC<{ t: number; jadwal: Jadwal }> = ({ t, jadwal }) => {
   const aktif = Object.entries(jadwal.baris).find(([, [a, b]]) => t >= a && t <= b + 0.3);
   if (!aktif) return null;
-  const [siapa, teks] = BARIS[+aktif[0]];
+  const [siapa, teks] = BARIS[aktif[0]];
   const baris = pecah(teks);
   // baris 90 tanpa suara (keputusan user): kartu penutup di tengah layar
   if (aktif[0] === "90") return <text x={960} y={560} fontSize={58} textAnchor="middle" fill={WARNA_TEKS.narator} fontFamily="sans-serif">{teks}</text>;

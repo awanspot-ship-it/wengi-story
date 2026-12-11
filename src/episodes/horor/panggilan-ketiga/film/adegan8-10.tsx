@@ -10,6 +10,7 @@ import { kataDi, LAMA_VO } from "./kata";
 import { Bidik, bicara, Cahaya, kamera, Kabut, Panggung, useDetik } from "./panggung";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 import { KilasHalaman, KilasJendela, KilasKamar, KilasPalang, KilasPapasan } from "./kilas";
+import { Ditahan, KilasHadang, KilasMotif } from "./sisipan";
 
 // ================= 8: galian, malam gelap =================
 // Bagian A (baris 61-64) baru; bagian B (65-70) = koreografi adegan uji yang sudah disetujui,
@@ -179,7 +180,7 @@ export const Adegan8: React.FC = () => {
 };
 
 // ================= 9: pengakuan =================
-export const J9 = susun([{ jeda: 3 }, 71, 72, 73, 74, 75, { jeda: 2.2 }, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 2.2 }, 80, { jeda: 2 }]);
+export const J9 = susun([{ jeda: 3 }, 71, 72, "72a", "72b", "72c", "72d", "72e", "72f", "72g", "72h", "72i", 73, 74, 75, { jeda: 2.2 }, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 2.2 }, 80, "80a", { jeda: 2 }]);
 
 export const Adegan9: React.FC = () => {
   const t = useDetik();
@@ -194,7 +195,10 @@ export const Adegan9: React.FC = () => {
   const jendela = b[75][0] + kataDi("75", "kalau", 4.9) - 0.15;
   const padam = b[75][0] + kataDi("75", "hidup", 8.14);
   if (t >= kamar && t < halaman) return <KilasKamar t={t} mulai={kamar} jadwal={J9} />;
-  if (t >= halaman && t < b[73][1] + 0.3) return <KilasHalaman t={t} mulai={halaman} jadwal={J9} teriak={teriak} keluar={keluar} />;
+  if (t >= halaman && t < b["72a"][0] - 0.2) return <KilasHalaman t={t} mulai={halaman} jadwal={J9} teriak={b[72][1] + 9} keluar={b[72][1] + 1.5} />;
+  if (t >= b["72a"][0] - 0.2 && t < b["72d"][0] - 0.2) return <KilasMotif t={t} mulai={b["72a"][0] - 0.2} jadwal={J9} />;
+  if (t >= b["72d"][0] - 0.2 && t < b["72g"][1] + 0.4) return <KilasHadang t={t} mulai={b["72d"][0] - 0.2} jadwal={J9} />;
+  if (t >= b[73][0] - 0.2 && t < b[73][1] + 0.3) return <KilasHalaman t={t} mulai={b[73][0] - 0.2} jadwal={J9} teriak={teriak} keluar={keluar} />;
   if (t >= papasan && t < palang) return <KilasPapasan t={t} mulai={papasan} jadwal={J9} />;
   if (t >= palang && t < jendela) return <KilasPalang t={t} mulai={palang} jadwal={J9} />;
   if (t >= jendela && t < b[76][0] - 0.4) return <KilasJendela t={t} mulai={jendela} jadwal={J9} padam={padam} />;
@@ -232,24 +236,27 @@ export const Adegan9: React.FC = () => {
       { t: 0, ...semua, dorong: 0.012 },
       { t: b[71][0] - 0.2, ...Wm },
       { t: b[72][0] - 0.2, ...Wm, z: 2.8 },
+      { t: b["72h"][0] - 0.2, ...Sm, z: 2.6 },
+      { t: b["72i"][0] - 0.2, ...Wm, z: 2.8, dorong: 0.025 },
       { t: b[73][1], ...Sm },
       { t: b[77][1] + 0.6, ...semua },
       { t: b[78][0] - 0.2, ...Sm },
       { t: b[79][0] - 0.3, ...Wm, cx: 1200, z: 1.8, gx: -60 },
       { t: b[80][0] - 0.4, cx: 1450, cy: 780, z: 2.5, dorong: 0.022 },
+      { t: b["80a"][0] - 0.2, ...Sm, z: 2.6, dorong: 0.03 },
     ]}>
       <Lubang x={1780} y={890} />
       <Cahaya x={2060} y={800} r={280} t={t} a={0.9} />
-      <Orang spek={WARSI} pose={w} x={wx} y={865} s={1.04} arah={lari > 0 ? -1 : 1} mulut={bicara(t, J9, 71, 72, 79)} {...u} />
+      <Orang spek={WARSI} pose={w} x={wx} y={865} s={1.04} arah={lari > 0 ? -1 : 1} mulut={bicara(t, J9, 71, 72, "72i", 79)} {...u} />
       <Orang spek={DARMO} pose={{ ...P.dTerduduk, kepala: t > b[80][0] ? 14 : 24 }} x={1450} y={908} s={1.18} arah={1} mulut={bicara(t, J9, 80)} {...u} />
-      <Orang spek={SUMIRAH} pose={s} x={1950} y={958} s={1.3} arah={-1} mulut={bicara(t, J9, 74, 75, 78)} {...u} />
+      <Orang spek={SUMIRAH} pose={s} x={1950} y={958} s={1.3} arah={-1} mulut={bicara(t, J9, "72h", 74, 75, 78, "80a")} {...u} />
       <Orang spek={BAYU} pose={P.bLampu} x={2140} y={1004} s={1.4} arah={-1} lampu={0.9} {...u} rim="#c98a45" />
     </Panggung>
   );
 };
 
 // ================= 10: pagi pemakaman, lalu panggilan baru =================
-export const J10 = susun([{ jeda: 1.2 }, 81, { jeda: 1.6, nama: "lengan" }, 82, 83, { jeda: 1.2, nama: "malam" }, { jeda: 1 }, 84, 85, { jeda: 1.2 }, 86, 87, 88, { jeda: 3, nama: "pergi" }, 89, { jeda: 2.2, nama: "tutup" }, { jeda: 1 }, 90, { jeda: 2 }]);
+export const J10 = susun([{ jeda: 1.2 }, 81, "81a", "81b", { jeda: 1.6, nama: "lengan" }, 82, 83, { jeda: 1.2, nama: "malam" }, { jeda: 1 }, 84, 85, { jeda: 1.2 }, 86, 87, 88, { jeda: 3, nama: "pergi" }, 89, { jeda: 2.2, nama: "tutup" }, { jeda: 1 }, 90, { jeda: 2 }]);
 
 const NenekDiCelah: React.FC<{ t: number; a: number }> = ({ t, a }) => (
   <g opacity={a}>
@@ -273,6 +280,8 @@ export const Adegan10: React.FC = () => {
   const { malam, tutup } = J10.titik;
 
   if (t < malam) {
+    const dibawa = b[81][0] + kataDi("81", "pak", 3.6) - 0.2;
+    if (t >= dibawa && t < b["81b"][1] + 0.6) return <Ditahan t={t} mulai={dibawa} jadwal={J10} />;
     const u = umum(t, "pagi");
     const tunduk: Pose = { tangan: [16, -6], tangan2: [10, -8], kepala: 20 };
     return (

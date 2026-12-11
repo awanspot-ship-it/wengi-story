@@ -1,15 +1,16 @@
 import React from "react";
 import { Laras } from "../Hantu";
 import { P } from "../gestur";
-import { BAYU, DARMO, Orang, Pose, SUMIRAH } from "../tokoh";
+import { BAYU, DARMO, Orang, Pose, SUMIRAH, TETANGGA } from "../tokoh";
 import { KelambuDipan, Koper, LenganDekat, Pintu, Selimut, Teplok } from "./benda";
 import { campur, fase, ke, L, susun } from "./dasar";
 import { kataDi } from "./kata";
 import { bicara, Cahaya, Panggung, useDetik } from "./panggung";
+import { KilasSenter } from "./sisipan";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 
 // ================= 4: jalan desa, sore =================
-export const J4 = susun([{ jeda: 3 }, 28, 29, 30, 31, 32, 33, 34, { jeda: 2 }, 35, { jeda: 2.4, nama: "pergi" }]);
+export const J4 = susun([{ jeda: 3 }, 28, 29, 30, 31, 32, 33, 34, "34a", { jeda: 2 }, 35, { jeda: 2.4, nama: "pergi" }, "35a", "35b", "35c", "35d", "35e", { jeda: 2 }]);
 
 export const Adegan4: React.FC = () => {
   const t = useDetik();
@@ -28,6 +29,15 @@ export const Adegan4: React.FC = () => {
   if (t >= b[34][0]) d = P.dSedekap;
   if (t >= b[35][0] - 0.8) d = { ...P.dSedekap, condong: 14, kepala: 8 };
   if (t >= pergi) d = { tangan: [10, 14], langkah: fase(1480 - dx, 400) };
+  const tetangga = t >= b["35a"][0] - 0.4;
+  const datangT = ke(t, b["35a"][0] - 0.4, b["35a"][0] + 0.8);
+  const tx = L(1720, 1430, datangT);
+  let tg: Pose = datangT < 1 ? { tangan: [24, -30], condong: 10, langkah: fase(1720 - tx, 340) } : { tangan: [30, -112], tangan2: [20, -30], condong: 12, kepala: 4 };
+  if (t > b["35c"][0] - 0.2) tg = { tangan: [26, -50], tangan2: [20, -44], kepala: 18, bahu: 0.6 };
+  if (t > b["35e"][0] - 0.2) tg = { tangan: [18, 4], condong: 8, kepala: -6 };
+  if (t > b["35a"][0]) s = { ...P.sTas, kepala: t > b["35e"][0] + 0.8 ? 22 : -2, bahu: t > b["35e"][0] + 0.8 ? 0.8 : 0 };
+  if (t >= b["35c"][0] - 0.2 && t < b["35d"][1] + 0.3) return <KilasSenter t={t} mulai={b["35c"][0] - 0.2} keliling={b["35d"][0]} jadwal={J4} />;
+  const Tg = { cx: 1420, cy: 720, z: 2.5 };
   const Sm = { cx: 1110, cy: 720, z: 2.5 };
   const D = { cx: 1475, cy: 700, z: 2.5 };
   const dua = { cx: 1290, cy: 720, z: 1.8 };
@@ -41,12 +51,22 @@ export const Adegan4: React.FC = () => {
       { t: b[32][0] - 0.3, ...D },
       { t: b[33][0] - 0.3, ...Sm },
       { t: b[34][0] - 0.3, ...D, cx: 1470, cy: 660, z: 3.2, dorong: 0.03 },
-      { t: b[34][1] + 0.3, ...dua },
+      { t: b["34a"][0] - 0.2, ...Sm, z: 3.0 },
+      { t: b["34a"][1] + 0.3, ...D, cx: 1470, cy: 660, z: 3.4, dorong: 0.04 },
       { t: b[35][0] - 0.3, ...D, cx: 1450, cy: 680, z: 2.8 },
       { t: pergi, ...dua, z: 1.6 },
+      { t: b["35a"][0] - 0.4, ...dua },
+      { t: b["35b"][0] - 0.2, ...Sm },
+      { t: b["35c"][0] - 0.2, ...Tg },
+      { t: b["35e"][0] - 0.2, ...Tg, z: 3.0 },
+      { t: b["35e"][0] + 1.2, ...Sm, z: 3.0, dorong: 0.03 },
     ]}>
-      <Orang spek={SUMIRAH} pose={s} x={sx} y={925} s={1.2} arah={1} mulut={bicara(t, J4, 29, 31, 33)} {...u} />
-      <Orang spek={DARMO} pose={d} x={dx} y={930} s={1.2} arah={-1} mulut={bicara(t, J4, 28, 30, 32, 34, 35)} {...u} />
+      <Orang spek={SUMIRAH} pose={s} x={sx} y={925} s={1.2} arah={1} mulut={bicara(t, J4, 29, 31, 33, "34a", "35b")} {...u} />
+      {tetangga ? (
+        <Orang spek={TETANGGA} pose={tg} x={tx} y={930} s={1.2} arah={-1} mulut={bicara(t, J4, "35a", "35c", "35e")} {...u} />
+      ) : (
+        <Orang spek={DARMO} pose={d} x={dx} y={930} s={1.2} arah={-1} mulut={bicara(t, J4, 28, 30, 32, 34, 35)} {...u} />
+      )}
     </Panggung>
   );
 };

@@ -7,16 +7,18 @@ import { Gelang, KelambuDipan, LenganDekat, Pintu, TasMeja, Teplok, Tungku } fro
 import { campur, fase, ke, L, susun } from "./dasar";
 import { kataDi } from "./kata";
 import { KilasKecil } from "./kilas";
+import { KilasLahir, SisipanSetahunLalu } from "./sisipan";
 import { bicara, Cahaya, Panggung, useDetik } from "./panggung";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 
 // ================= 1: rumah bidan, magrib =================
-export const J1 = susun([{ jeda: 0.6 }, 1, 2, 3, 4, 5, 6, 7, 8, 9, { jeda: 0.6 }, 10, { jeda: 1.5 }]);
+export const J1 = susun([{ jeda: 0.6 }, 1, 2, 3, 4, "4a", 5, 6, 7, 8, 9, { jeda: 0.6 }, 10, { jeda: 1.5 }]);
 
 export const Adegan1: React.FC = () => {
   const t = useDetik();
   const b = J1.baris;
   const u = umum(t, "magrib");
+  const lahir = b["4a"][0] + kataDi("4a", "laras", 1.6) - 0.2;
   const jalanKe = (dari: number, ke_: number, a: number, z: number) => L(dari, ke_, Math.max(0, Math.min(1, (t - a) / (z - a))));
   // posisi Sumirah: meja -> palang pintu -> meja -> pintu -> keluar
   let x = 1625, y = LANTAI, s = S, arah: 1 | -1 = -1;
@@ -47,6 +49,7 @@ export const Adegan1: React.FC = () => {
   const buka = ke(t, b[10][0] - 0.5, b[10][0] + 0.5);
   const goyang = t > b[6][0] && t < b[7][0] ? 0.55 + 0.45 * Math.abs(Math.sin(t * 17)) : 1;
   const hilang = ke(t, b[10][1] + 0.2, b[10][1] + 0.9);
+  if (t >= lahir && t < b["4a"][1] + 0.35) return <KilasLahir t={t} mulai={lahir} jadwal={J1} />;
   return (
     <Panggung latar="L1_magrib" waktu="magrib" t={t} jadwal={J1} masuk={0} bidik={[
       { t: 0, cx: 1500, cy: 570, z: 3.1, dorong: 0.01 },
@@ -141,13 +144,14 @@ export const Adegan2: React.FC = () => {
 };
 
 // ================= 3: pagi, teras lalu rumah Warsi =================
-export const J3 = susun([{ jeda: 1.5 }, 19, { jeda: 1.6, nama: "gelang" }, { jeda: 0.8, nama: "warsi" }, 20, 21, 22, 23, 24, 25, 26, 27, { jeda: 1.4 }]);
+export const J3 = susun([{ jeda: 1.5 }, 19, { jeda: 1.6, nama: "gelang" }, { jeda: 0.8, nama: "warsi" }, 20, 21, 22, 23, 24, "24a", "24b", 25, 26, 27, { jeda: 1.4 }, { jeda: 0.8, nama: "teras" }, "27a", "27b", "27c", "27d", "27e", "27f", "27g", "27h", "27i", "27j", "27k", "27l", { jeda: 1.8 }, { jeda: 0.6, nama: "kosong" }, "27m", "27n", "27o", "27p", { jeda: 1.8 }]);
 
 export const Adegan3: React.FC = () => {
   const t = useDetik();
   const b = J3.baris;
   const warsi = J3.titik.warsi;
   const u = umum(t, "pagi");
+  if (t >= J3.titik.teras) return <SisipanSetahunLalu t={t} jadwal={J3} />;
   if (t < warsi) {
     const bangun = ke(t, 0.6, 1.6);
     const pose = campur({ duduk: 1, tangan: [44, -22], tangan2: [38, -26], kepala: 26, bahu: 0.6, condong: 8 }, { duduk: 1, tangan: [52, -40], tangan2: [40, -34], kepala: 16 }, bangun);
@@ -188,14 +192,16 @@ export const Adegan3: React.FC = () => {
       { t: b[22][0] - 0.3, ...Sm },
       { t: b[23][0] - 0.3, ...W },
       { t: b[24][0] - 0.3, ...Sm },
+      { t: b["24a"][0] - 0.2, ...Sm, z: 2.4 },
+      { t: b["24b"][0] - 0.2, ...W, z: 2.3, dorong: 0.025 },
       { t: b[25][0] - 0.3, ...W },
       { t: b[25][0] + kataDi("25", "sudah", 3.3) - 0.15, ...dua },
       { t: b[26][0] - 0.3, ...Sm },
       { t: b[27][0] - 0.3, ...W, z: 2.2, dorong: 0.025 },
     ]} atas={lengan ? <LenganDekat kain="#2c6b66" naik={0.55} /> : undefined}>
       <Tungku x={860} y={885} t={t} />
-      <Orang spek={WARSI} pose={w} x={wx} y={LANTAI} s={S} arah={t < b[20][0] - 0.3 ? -1 : 1} mulut={bicara(t, J3, 21, 23, 25, 27)} {...u} />
-      <Orang spek={SUMIRAH} pose={sum} x={sx} y={LANTAI} s={S} arah={-1} mulut={bicara(t, J3, 20, 22, 24, 26)} {...u} />
+      <Orang spek={WARSI} pose={w} x={wx} y={LANTAI} s={S} arah={t < b[20][0] - 0.3 ? -1 : 1} mulut={bicara(t, J3, 21, 23, "24b", 25, 27)} {...u} />
+      <Orang spek={SUMIRAH} pose={sum} x={sx} y={LANTAI} s={S} arah={-1} mulut={bicara(t, J3, 20, 22, 24, "24a", 26)} {...u} />
       {t >= b[20][0] && t < b[22][0] ? <Gelang x={sx - 70 * 1.59} y={LANTAI - 262 * 1.59 + 14} r={20} manik={5.5} /> : null}
     </Panggung>
   );

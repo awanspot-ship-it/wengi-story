@@ -4,7 +4,7 @@ import { LAMA_VO } from "./kata";
 // Lama baris = durasi wav asli (kata.ts). Baris tanpa wav (Laras, perempuan, 90) masih taksiran lamaBaris().
 export const FPS = 30;
 export type Siapa = "narator" | "tokoh" | "gaib";
-export const BARIS: Record<number, [Siapa, string]> = {
+export const BARIS: Record<string, [Siapa, string]> = {
   1: ["gaib", "Mirah..."],
   2: ["narator", "Di Desa Karangsari, namamu dipanggil tiga kali selepas magrib, jangan dijawab."],
   3: ["tokoh", "Bu... kayak waktu itu lagi."],
@@ -95,23 +95,62 @@ export const BARIS: Record<number, [Siapa, string]> = {
   88: ["tokoh", "Bukan. Tapi dia minta tolong. Ikut Ibu, Nak."],
   89: ["narator", "Ia sudah menjawab."],
   90: ["narator", "Kisah ini fiksi."],
+  // sisipan revisi 11 Des (nomor lama tidak digeser)
+  "4a": ["narator", "Ningsih sahabatnya. Laras, anak Ningsih, lahir di tangan Sumirah sendiri."],
+  "24a": ["tokoh", "Mbok itu bibinya. Masa ndak tahu dia di mana?"],
+  "24b": ["tokoh", "Jangan tanya saya, Nduk. Kalau Pak Lurah dengar, habis saya."],
+  "27a": ["narator", "Dulu, gadis itu pernah datang ke pintunya."],
+  "27b": ["tokoh", "Mirah, aku hamil."],
+  "27c": ["tokoh", "Pelankan suaramu. Warsi sudah tahu?"],
+  "27d": ["tokoh", "Sudah. Katanya aku harus diam."],
+  "27e": ["tokoh", "Mirah, bapaknya itu..."],
+  "27f": ["tokoh", "Jangan. Jangan bilang ke aku."],
+  "27g": ["tokoh", "Aku punya Bayu. Aku ndak mau urusan sama orang desa."],
+  "27h": ["tokoh", "Ini gelang dari Ibu. Sepasang. Satu buat Mirah."],
+  "27i": ["tokoh", "Simpan saja. Pulanglah, sudah magrib."],
+  "27j": ["tokoh", "Kalau nanti aku panggil, Mirah datang, kan?"],
+  "27k": ["tokoh", "Iya. Aku datang."],
+  "27l": ["narator", "Itu janji yang diucapkan sambil menutup pintu."],
+  "27m": ["narator", "Rumah itu tidak seperti ditinggal orang yang pergi ke kota."],
+  "27n": ["tokoh", "Bajunya masih di sini. Tasnya juga."],
+  "27o": ["narator", "Di bawah bantal, ada baju bayi yang belum selesai dijahit. Di kerahnya tersulam satu nama: Mirah."],
+  "27p": ["tokoh", "Orang kabur ndak meninggalkan ini."],
+  "34a": ["tokoh", "Siapa bapaknya, Pak Lurah?"],
+  "35a": ["tokoh", "Bu Bidan jangan tanya-tanya di jalan."],
+  "35b": ["tokoh", "Setahun lalu, Ibu dengar sesuatu dari rumah itu?"],
+  "35c": ["tokoh", "Semua dengar, Bu. Dia teriak."],
+  "35d": ["tokoh", "Pak Lurah keliling, bawa senter. Katanya itu bukan orang. Siapa buka pintu, jatah berasnya dicabut."],
+  "35e": ["tokoh", "Ibu juga ndak keluar, kan?"],
+  "72a": ["tokoh", "Waktu saya bilang Laras hamil, Pak Lurah pucat."],
+  "72b": ["tokoh", "Siapa saja yang tahu? Istri saya jangan sampai dengar."],
+  "72c": ["tokoh", "Dua bulan lagi pemilihan lurah. Habis saya, Mbok."],
+  "72d": ["tokoh", "Malam dia melahirkan, saya mau lari ke rumah Ibu."],
+  "72e": ["tokoh", "Jangan panggil bidan! Bidan pasti tanya bapaknya."],
+  "72f": ["tokoh", "Anak itu bisa mati, Pak!"],
+  "72g": ["tokoh", "Kalau dia bicara, saya yang masuk penjara."],
+  "72h": ["tokoh", "Anak itu anaknya, Mbok?"],
+  "72i": ["tokoh", "Iya, Nduk. Laras dipaksa, lalu diancam supaya diam."],
+  "80a": ["tokoh", "Dia punya saya, Pak Lurah. Terlambat, tapi dia punya saya."],
+  "81a": ["narator", "Pak Lurah ditahan atas perbuatannya pada Laras, dan karena membiarkannya mati."],
+  "81b": ["narator", "Warga yang malam itu menutup pintu, hanya bisa menunduk."],
 };
 
-export const lamaBaris = (no: number) => {
+export const lamaBaris = (no: Nomor) => {
   const [siapa, teks] = BARIS[no];
   const kata = teks.split(/\s+/).length;
   return +(0.7 + kata / (siapa === "narator" ? 2.1 : siapa === "gaib" ? 1.6 : 2.4)).toFixed(2);
 };
 
 // Susunan satu adegan: nomor baris diselingi jeda sunyi ({jeda: detik, nama}).
-export type Butir = number | { jeda: number; nama?: string };
-export type Jadwal = { lama: number; baris: Record<number, [number, number]>; titik: Record<string, number> };
+export type Nomor = number | string; // sisipan: "4a", "27b", ...
+export type Butir = Nomor | { jeda: number; nama?: string };
+export type Jadwal = { lama: number; baris: Record<string, [number, number]>; titik: Record<string, number> };
 export const susun = (butir: Butir[], sela = 0.45): Jadwal => {
   let t = 0;
   const baris: Jadwal["baris"] = {};
   const titik: Jadwal["titik"] = {};
   for (const b of butir) {
-    if (typeof b === "number") {
+    if (typeof b !== "object") {
       const d = LAMA_VO[b] ?? lamaBaris(b);
       baris[b] = [+t.toFixed(2), +(t + d).toFixed(2)];
       t += d + sela;

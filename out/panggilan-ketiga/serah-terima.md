@@ -9,6 +9,17 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des malam: adegan sisipan sudah digambar (untuk SUARA)
+- **Untuk:** Suara
+- **Butuh:**
+  1. Rekam sisipan; nama berkas `vo/<nomor>.wav` apa adanya (`4a.wav`, `27b.wav`, `35d.wav`), lalu isi `LAMA_VO` / `WAKTU_KATA` dengan kunci string yang sama.
+  2. Di `film/suara.tsx`: baris `vo.push({ no: +no, ... })` harus menyimpan `no` sebagai string (sekarang `+"4a"` jadi NaN), dan cek `GAIB.includes` ikut disesuaikan.
+  3. Adegan 3 memanjang: `T.teras` (kilas balik magrib) dan `T.kosong` (rumah kosong siang) butuh ambien sendiri; "didih" jangan sampai ikut. Adegan 4 setelah `35a`: kilas balik malam 35c-35d. Adegan 9: kilas balik 72a-72g. Adegan 10: penangkapan 81-81b.
+- **Sudah dicek:** tsc bersih; still tiap baris sisipan. Panjang film perkiraan 10:18.
+- **BELUM dicek:** gerak belum ditonton utuh; waktu sisipan masih taksiran; bunyi belum disesuaikan.
+
+## Visual (sebelumnya)
+
 ### 11 Des: kilas balik ditambahkan (untuk SUARA, info untuk PENULIS)
 - **Untuk:** Suara; Penulis (info)
 - **Butuh:** Suara: bunyi untuk kilas balik bila perlu (Laras merintih/teriak dari jendela 3x, palang kayu, lampu padam). Tidak wajib.

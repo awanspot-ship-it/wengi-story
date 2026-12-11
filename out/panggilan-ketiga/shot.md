@@ -167,3 +167,17 @@ Lokasi digabung bila bisa: teras dan dalam rumah bidan dari satu lukisan dengan 
 **Laras:** bayangan di kelambu, di kain jendela, di gundukan; leher memanjang tiga tingkat: 1 = melewati bingkai jendela (adegan 5), 2 = melewati atas kelambu (adegan 7), 3 = melewati bingkai atas layar (adegan 8). Tidak ada wajah.
 **Benda:** tas bidan, teplok, gelang manik merah (dua), bantal Bayu, cangkul, golok, lentera Warsi, lampu minyak Bayu, kelambu dipan, kelambu rumah kosong, kain jendela, pintu berpalang, dua koper, kursi teras, tungku Warsi, belimbing ranum.
 **Zoom benda:** pergelangan Sumirah (3.2, 3.5, 5.5), gelang (3.2, 8.3, 8.4), pergelangan Bayu (7.5, 10.2).
+
+## Sisipan 11 Des (dibuat Visual, `film/sisipan.tsx`)
+| Baris | Gambar |
+|---|---|
+| 4a | kilas balik: Ningsih di dipan, Sumirah mengangkat bayi |
+| 24a-24b | rumah Warsi, bidik dekat bergantian |
+| 27a-27l | kilas balik di ambang pintu rumah bidan: Laras datang, dua gelang, pintu ditutup |
+| 27m-27p | rumah Laras siang: baju tergantung, tas, gambar dekat baju bayi bersulam "Mirah" |
+| 34a | Sumirah dekat, lalu Darmo diam |
+| 35a-35e | tetangga di jalan; 35c-35d kilas balik jendela dan Pak Lurah dengan senter |
+| 72a-72c | kilas balik: bayangan istri di jendela, poster pemilihan lurah |
+| 72d-72g | kilas balik: Warsi dihadang; bayangan jeruji di 72g |
+| 72h-72i, 80a | masa kini di dekat pohon |
+| 81-81b | Pak Lurah dibawa dua petugas, warga menunduk |

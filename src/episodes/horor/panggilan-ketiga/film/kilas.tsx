@@ -6,15 +6,15 @@ import { campur, fase, Jadwal, ke, L, Waktu } from "./dasar";
 import { Bidik, Cahaya, Panggung } from "./panggung";
 
 // Kilas balik: warna dipudarkan + kilat lembut saat masuk. Hanya gelang merah Laras yang tetap menyala.
-const Dulu: React.FC<{ latar: string; waktu: Waktu; t: number; mulai: number; jadwal: Jadwal; bidik: Bidik[]; terang?: number; children: React.ReactNode }> = ({ mulai, t, children, terang = 1.35, ...p }) => (
+export const Dulu: React.FC<{ latar: string; waktu: Waktu; t: number; mulai: number; jadwal: Jadwal; bidik: Bidik[]; terang?: number; children: React.ReactNode }> = ({ mulai, t, children, terang = 1.35, ...p }) => (
   <Panggung {...p} t={t} terang={terang} saring="saturate(0.3) sepia(0.4)" masuk={0} keluar={0}
     atas={<rect width={1920} height={1080} fill="#efe6d4" opacity={0.07 + 0.6 * (1 - ke(t, mulai, mulai + 0.45))} />}>
     {children}
   </Panggung>
 );
 
-const dulu = (t: number) => ({ t, rim: "#e4d8c0", redup: 0.22 });
-const mulutDi = (t: number) => Math.abs(Math.sin(t * 9) * Math.sin(t * 4.1));
+export const dulu = (t: number) => ({ t, rim: "#e4d8c0", redup: 0.22 });
+export const mulutDi = (t: number) => Math.abs(Math.sin(t * 9) * Math.sin(t * 4.1));
 
 // adegan 3: Laras kecil digandeng ibunya, memanggil Sumirah "Mirah"
 export const KilasKecil: React.FC<{ t: number; mulai: number; jadwal: Jadwal }> = ({ t, mulai, jadwal }) => {
@@ -46,7 +46,7 @@ export const KilasKamar: React.FC<{ t: number; mulai: number; jadwal: Jadwal }> 
 };
 
 // jendela rumah Laras (di L5: x 585-678, y 542-650)
-const Jendela: React.FC<{ t: number; nyala: number; children?: React.ReactNode }> = ({ t, nyala, children }) => (
+export const Jendela: React.FC<{ t: number; nyala: number; children?: React.ReactNode }> = ({ t, nyala, children }) => (
   <g>
     <clipPath id="jendelaLaras"><rect x={585} y={542} width={94} height={108} /></clipPath>
     <rect x={585} y={542} width={94} height={108} fill="#ffcf85" opacity={0.85 * nyala} />

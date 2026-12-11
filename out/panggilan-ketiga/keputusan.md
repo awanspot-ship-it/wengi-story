@@ -38,4 +38,4 @@ Dicatat Penulis, 11 Des 2026. Mengalahkan bawaan di berkas peran.
 
 ## Gaya tokoh (11 Des, user)
 - Tokoh hidup BERWARNA (kulit halus, baju berwarna); leher sama dengan muka, telinga sedikit lebih gelap. Alasan user: berharap membantu view. Laras gaib tetap hitam.
-- Versi siluet terakhir ada di commit 7b0dc78 + revisi sesudahnya (induk commit "Visual: tokoh berwarna").
+- Versi siluet terakhir: commit fadf96f.

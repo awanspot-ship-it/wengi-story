@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Prompt Flow: Panggilan Ketiga</title>
+<style>body{font-family:system-ui;background:#10131a;color:#dfe3ea;max-width:900px;margin:24px auto;padding:0 16px}section{background:#1a1f2b;border-radius:8px;padding:16px;margin:16px 0}h2{margin:0 0 8px;font-size:18px}textarea{width:100%;height:220px;background:#0d1017;color:#cfd6e2;border:1px solid #2c3446;border-radius:6px;padding:8px;font-size:12px}button{margin-top:8px;padding:8px 14px;border:0;border-radius:6px;background:#c9a24a;color:#111;font-weight:600;cursor:pointer}code{color:#f0c36b}</style></head><body>
+<h1>Prompt Flow: Panggilan Ketiga</h1>
+<p>Urutan: <b>L5 master dulu</b> (lampiran: acuan-gaya-flannan.jpg), kirim ke saya untuk dinilai. Setelah master disetujui, lima lainnya memakai HASIL master sebagai lampiran. Unduh 4K bila ada; kalau tidak, 2K lalu upscale di laptop.</p>
+<section><h2>L5 MASTER: halaman rumah kosong (depan + belakang, belimbing)</h2>
+<p><b>Lampiran 1:</b> acuan-gaya-flannan.jpg (dari skill, references/)<br><b>Nama simpan:</b> <code>L5_halaman_rumah_kosong.png</code><br><b>Dipakai:</b> Adegan 2 (shot 2.1, malam), adegan 8 dan 9 (malam-gelap). Kiri = depan rumah, kanan = belimbing di tanah kosong.<br><b>Catatan:</b> Kerjakan ini PERTAMA, nilai bersama saya, baru lokasi lain. Buah belimbing akan keluar abu-terang; kuning ranum ditambah dari kode. Tanah di kaki belimbing harus kosong dan datar (tempat menggali).</p>
+<textarea id="t_L5" readonly>The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The yard of an abandoned small village house at the edge of a village, eye-level camera, arranged from left to right:
+far left: a narrow dirt path coming in from the village and a low bamboo fence;
+left-center: the plain front of an empty, closed-up present-day house (plastered brick walls, clay tile roof, a closed wooden door, dark windows, a low front step), a low pale fog bank lying on the ground in front of it;
+center: bare packed-earth ground running around the side of the house to the back yard, open and empty;
+right-center and far right: ONE tall mature star fruit tree (belimbing, carambola) standing alone on open flat bare ground with a spreading crown heavy with ripe star fruits, with a few banana plants and a low brick wall far behind it.
+Behind the scene: misty layered hills and a pale hazy sky, lightest near the horizon.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. Soft bands of fog. The areas behind the open ground are clearly lighter than black, so solid black human silhouettes read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Village houses are present-day Javanese village houses (plastered brick, clay tile or zinc roofs, iron fences); the only old wooden house is the one named in the prompt.
+Calm, still, eerie, dreamlike, quiet enough to fall asleep to.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('t_L5').value);this.textContent='Tersalin'">Salin prompt</button></section>
+<section><h2>L1 rumah bidan, dalam (dari samping seperti panggung wayang)</h2>
+<p><b>Lampiran 1:</b> HASIL master L5 (acuan gaya)<br><b>Nama simpan:</b> <code>L1_rumah_bidan_dalam.png</code><br><b>Dipakai:</b> Adegan 1 (magrib), 5, 7 (malam), 10.4-10.9 (malam). Dipan kiri, meja tengah, jendela di belakang meja, pintu kanan.<br><b>Catatan:</b> Teplok, tas bidan, bantal: dari kode/rig. Kelambu dipan dan bayangan di balik kain: kode. Dinding belakang agak terang dari jendela supaya siluet terbaca.</p>
+<textarea id="t_L1" readonly>The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The front room of a small present-day Javanese village midwife&#x27;s house, seen straight on from the side like a shadow puppet stage, eye-level camera, arranged from left to right:
+far left: a plain wooden bed frame (dipan) with a bare plank bed, standing free with open floor around it;
+left-center: a bare plastered wall with a small wooden shelf;
+center: a sturdy plain wooden table with nothing on it and a small stool, and behind the table a window with a plain pale cloth hanging over it that glows softly from the hazy sky outside, so the back wall behind the table is the lightest area;
+right-center and far right: an open wooden door frame with a dark empty yard beyond it, a wooden door leaf open against the wall.
+The floor is plain cement, empty and clear in front. No lit lamps, no light sources.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. Soft bands of fog. The areas behind the open ground are clearly lighter than black, so solid black human silhouettes read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Village houses are present-day Javanese village houses (plastered brick, clay tile or zinc roofs, iron fences); the only old wooden house is the one named in the prompt.
+Calm, still, eerie, dreamlike, quiet enough to fall asleep to.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('t_L1').value);this.textContent='Tersalin'">Salin prompt</button></section>
+<section><h2>L2 teras + halaman depan + jalan desa (rumah bidan dari luar)</h2>
+<p><b>Lampiran 1:</b> HASIL master L5 (acuan gaya)<br><b>Nama simpan:</b> <code>L2_teras_jalan_desa.png</code><br><b>Dipakai:</b> Adegan 3 (shot 3.1 pagi), adegan 4 (sore, jalan), adegan 6 (sore, Darmo di halaman, koper di teras).<br><b>Catatan:</b> Perubahan kecil untuk Penulis: adegan 6 pindah dari dalam rumah ke teras (koper di lantai teras, Darmo di halaman). Satu lukisan menghemat satu lokasi. Kursi teras harus terlihat jelas di kiri.</p>
+<textarea id="t_L2" readonly>The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The front porch of a small present-day Javanese village house and the village road in front of it, eye-level camera, arranged from left to right:
+far left: the plain porch of a plastered-brick house with a clay tile roof, an open dark doorway, one simple wooden chair standing on the porch floor, two low steps down;
+left-center: a swept bare front yard with a low iron fence;
+center and right-center: a packed-earth village road running left to right, open and empty, with a pale fog bank lying low on it;
+far right: a few other village houses behind iron fences and a distant banana grove.
+Behind the scene: misty layered hills and a pale hazy sky, lightest near the horizon.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. Soft bands of fog. The areas behind the open ground are clearly lighter than black, so solid black human silhouettes read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Village houses are present-day Javanese village houses (plastered brick, clay tile or zinc roofs, iron fences); the only old wooden house is the one named in the prompt.
+Calm, still, eerie, dreamlike, quiet enough to fall asleep to.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('t_L2').value);this.textContent='Tersalin'">Salin prompt</button></section>
+<section><h2>L3 rumah Warsi, dalam (dapur dengan tungku)</h2>
+<p><b>Lampiran 1:</b> HASIL master L5 (acuan gaya)<br><b>Nama simpan:</b> <code>L3_rumah_warsi_dalam.png</code><br><b>Dipakai:</b> Adegan 3 (pagi), shot 3.3 sampai 3.5. Tungku kiri, pintu kanan.<br><b>Catatan:</b> Latar sederhana, hanya 3 shot. Api tungku dan uap: kode.</p>
+<textarea id="t_L3" readonly>The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The kitchen room of an old village woman, seen straight on from the side like a shadow puppet stage, eye-level camera, arranged from left to right:
+far left: a clay stove (tungku) with an empty clay pot on it, unlit, a stack of firewood beside it;
+left-center: a plain wall with hanging cooking tools;
+center: a low wooden bench and a small wooden table;
+right-center and far right: an open wooden doorway to the yard, pale hazy morning light behind it, making the doorway the lightest area.
+The floor is plain packed earth, empty and clear in front. No lit lamps, no fire.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. Soft bands of fog. The areas behind the open ground are clearly lighter than black, so solid black human silhouettes read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Village houses are present-day Javanese village houses (plastered brick, clay tile or zinc roofs, iron fences); the only old wooden house is the one named in the prompt.
+Calm, still, eerie, dreamlike, quiet enough to fall asleep to.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('t_L3').value);this.textContent='Tersalin'">Salin prompt</button></section>
+<section><h2>L4 rumah kosong, dalam (kamar dengan kelambu)</h2>
+<p><b>Lampiran 1:</b> HASIL master L5 (acuan gaya)<br><b>Nama simpan:</b> <code>L4_rumah_kosong_dalam.png</code><br><b>Dipakai:</b> Adegan 2 (malam), shot 2.2 sampai 2.4. Pintu kanan, kelambu besar tengah-kiri.<br><b>Catatan:</b> Kelambu dibuat kosong dan tertutup; bayangan Laras di baliknya dari kode. Beri jarak lantai kosong di kanan kelambu untuk Sumirah berlutut.</p>
+<textarea id="t_L4" readonly>The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. A bare abandoned bedroom in a small village house, seen straight on from the side like a shadow puppet stage, eye-level camera, arranged from left to right:
+far left: a bare plastered wall with peeling paint and a shuttered window;
+left-center and center: a large old wooden bed frame fully enclosed by a long pale hanging mosquito net, the net closed and plain, hanging from a rope frame to the floor;
+right-center: open empty floor;
+far right: the room&#x27;s door frame, a dark empty doorway.
+The wall behind the bed is a little lighter than black so a silhouette behind the net would read. Dust, thin cobwebs, no lit lamps, no light sources.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. Soft bands of fog. The areas behind the open ground are clearly lighter than black, so solid black human silhouettes read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Village houses are present-day Javanese village houses (plastered brick, clay tile or zinc roofs, iron fences); the only old wooden house is the one named in the prompt.
+Calm, still, eerie, dreamlike, quiet enough to fall asleep to.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('t_L4').value);this.textContent='Tersalin'">Salin prompt</button></section>
+<section><h2>L6 pemakaman desa (pagi)</h2>
+<p><b>Lampiran 1:</b> HASIL master L5 (acuan gaya)<br><b>Nama simpan:</b> <code>L6_pemakaman_desa.png</code><br><b>Dipakai:</b> Adegan 10 (shot 10.1 sampai 10.3, pagi). Dua gundukan baru ditambah dari kode di tengah.<br><b>Catatan:</b> Tanah kosong di tengah harus datar dan cukup lebar untuk dua gundukan kecil dan tiga tokoh.</p>
+<textarea id="t_L6" readonly>The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. A small present-day Javanese village cemetery at dawn, eye-level camera, arranged from left to right:
+far left: a low whitewashed brick wall and an old frangipani (kamboja) tree;
+left-center: a few old plain graves with simple wooden markers;
+center: wide open flat bare earth, empty and clear;
+right-center and far right: more old graves, a tall slender bamboo cluster and a small dark gate.
+Behind the scene: misty layered hills and a pale hazy sky, lightest near the horizon.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. Soft bands of fog. The areas behind the open ground are clearly lighter than black, so solid black human silhouettes read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Village houses are present-day Javanese village houses (plastered brick, clay tile or zinc roofs, iron fences); the only old wooden house is the one named in the prompt.
+Calm, still, eerie, dreamlike, quiet enough to fall asleep to.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('t_L6').value);this.textContent='Tersalin'">Salin prompt</button></section>
+</body></html>

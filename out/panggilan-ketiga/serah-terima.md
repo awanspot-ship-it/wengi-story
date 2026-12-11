@@ -1,0 +1,42 @@
+# Serah-terima: Panggilan Ketiga
+
+Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah dicek / BELUM dicek.
+
+## Alur kerja (11 Des, disetujui user)
+- Kerja di cloud Claude, disimpan ke GitHub `awanspot-ship-it/wengi-story` (`main`). Laptop: `git pull`, preview `npm run dev`.
+- Render lewat GitHub Actions (coldframe), hanya setelah preview disetujui.
+- Setelah satu adegan uji berhasil dirender lewat Actions: ingatkan user memperbarui skill wengi ke alur ini.
+
+## Penulis
+
+### 11 Des: untuk SUARA
+- **Untuk:** Suara
+- **Butuh:** halaman rekam dari naskah beku; warna suara tiap tokoh; daftar bunyi; SFX, ambien, musik sesuai `references/rak-berkas.md`.
+- **Berkas:** `naskah.md` (BEKU, baris 1-90), `tokoh.md` (warna suara + logat), `shot.md` (tabel daftar bunyi di atas).
+- **Keputusan user yang relevan:** suara berbisik BOLEH (user: "boleh boleh boleh berbisik"), terutama Laras. Laras juga meniru suara Sumirah di baris 52, 54, 56. Tidak ada tangis bayi di seluruh film. Dialog Jawa tipis ("nduk", "ndak", "to", "nggih"). Tegang = tempo lebih pelan dan rendah, tetap jelas.
+- **Selesai bila:** wav per baris terpasang, `kata.ts` dan `film/suara.tsx` siap, volume diukur.
+- **Kapan dibutuhkan:** mulai sekarang; jeda sunyi 2-3 dtk ditentukan Suara.
+- **Sudah dicek:** naskah 2 putaran subagent (revisi 2 belum dicek ulang); tabel bunyi dicek subagent shot.
+- **BELUM dicek:** suara dan seram aktual, panjang jeda, durasi nyata (perkiraan 6:20 dari 562 kata).
+
+### 11 Des: untuk VISUAL
+- **Untuk:** Visual
+- **Butuh:** cek biaya daftar latar (di `shot.md`), rig siluet 5 tokoh, hantu Laras (leher memanjang 3 tingkat), latar panorama Flow per lokasi, adegan uji dialog, lalu QC kontinuitas.
+- **Berkas:** `shot.md` (denah per adegan, daftar rig/pose/benda), `tokoh.md`, `naskah.md` (BEKU), `peta.md`.
+- **Keputusan user yang relevan:** gaya hibrida siluet Flannan + warna waktu (`references/latar-panorama.md`); waktu hanya pagi/sore/magrib/malam/malam-gelap (tidak ada siang); wajah tidak pernah terlihat; benda bergerak lewat latar hijau.
+- **Kapan dibutuhkan:** jawab dulu biaya latar sebelum lembar shot dikunci; lalu rig hantu (titik berhenti user).
+- **Sudah dicek:** shot dicek subagent (6 patah diperbaiki); belum dicek ulang.
+- **BELUM dicek:** keterbacaan bekas jari hitam pada siluet hitam (perlu zoom benda), efek rig, biaya latar. Titik rawan puncak: adegan 7 (shot 7.7, 7.8) dan 8 (shot 8.8-8.10).
+
+## Suara
+(kosong)
+
+## Visual
+
+### 11 Des: untuk USER (dan Penulis)
+- **Untuk:** user; Penulis bila disetujui
+- **Butuh:** (1) nilai master L5, generate di Flow dari `out/panggilan-ketiga/latar/prompt-flow.html`; (2) setuju adegan 6 pindah ke teras (L2); (3) sediakan proyek Remotion (kebuncemara/flannan, `tokoh.tsx`, `film/dasar.ts`) di sesi ini supaya rig dan adegan bisa dibangun.
+- **Berkas:** `latar/rencana-latar.md`, `latar/prompt-flow.html`, `latar/acuan-gaya-flannan.jpg`
+- **Kapan dibutuhkan:** master L5 dulu; rig hantu menyusul setelah proyek ada.
+- **Sudah dicek:** denah dan jumlah latar dari `shot.md` (8 lokasi digabung jadi 6).
+- **BELUM dicek:** gaya gambar Flow nyata, `hz` dan posisi (menunggu gambar), semua kode rig.

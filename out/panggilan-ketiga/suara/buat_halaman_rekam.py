@@ -19,7 +19,7 @@ TAG = {"berbisik":"whispering","bergaung":None,"suara Sumirah":None,"dingin":"co
  "tajam":"sharp","ramah":"friendly","mengantuk":"sleepy","berwibawa":"authoritative","mengancam":"threatening","lelah":"tired","jauh":"distant",
  "memanjang":"drawn out","panik":"panicked","rendah":"low","pecah":"breaking","hancur":"devastated","keras":"loud","teriak":"shouting",
  "lambat":"slow","lemah":"weak","getir":"bitter","kaku":"stiff","tua":"old"}
-TAMBAH = {63:"tearful", 80:"sobbing", 57:"sleep-talking"}
+TAMBAH = {16:"cold", 37:"cold", 63:"tearful", 80:"sobbing", 57:"sleep-talking"}
 
 def tag(n):
     t = [TAMBAH[n]] if n in TAMBAH else []

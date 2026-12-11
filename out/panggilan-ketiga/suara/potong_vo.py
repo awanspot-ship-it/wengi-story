@@ -151,7 +151,5 @@ print("PERLU DICEK (transkrip potongan beda dari naskah):")
 for r in ragu: print(" ", r)
 
 import subprocess, sys, pathlib
-import shutil
-shutil.rmtree(D / "panggilan_tunggal", ignore_errors=True)  # potongan baru = sumber baru
 subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("tiga_panggilan.py"))], check=True)
 subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("buat_gema.py"))], check=True)

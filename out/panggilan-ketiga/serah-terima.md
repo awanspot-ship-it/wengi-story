@@ -9,6 +9,9 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**11 Des 19:20, Visual.** Untuk: Suara. User merekam panggilan tiga kali sendiri di AI Studio (`suara/rekaman_panggilan/`). `tiga_panggilan.py` sekarang memotong dari situ (jeda 1,2 dtk, makin pelan); catatan 19:15 soal `panggilan_tunggal/` tidak berlaku. Sudah dicek: transkrip tiap potongan MIRAH, tsc. BELUM dicek: didengar.
+
+
 **11 Des 19:15, Visual (atas keputusan user).** Untuk: Suara. Panggilan baris 1, 6, 8, 52, 54, 56 sekarang dibunyikan 3x (`suara/tiga_panggilan.py`, otomatis dipanggil `potong_vo.py`; sumber tunggal di `suara/panggilan_tunggal/`). Subtitle di `dasar.ts` ikut 3x; teks di `naskah.md` sengaja tetap 1x karena dipakai menyejajarkan rekaman. Malam kedua (37, 39) tetap 1x supaya cocok dengan narasi 43. Sudah dicek: tsc, bentuk gelombang. BELUM dicek: didengar.
 
 

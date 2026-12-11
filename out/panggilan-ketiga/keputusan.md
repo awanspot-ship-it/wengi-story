@@ -41,3 +41,4 @@ Dicatat Penulis, 11 Des 2026. Mengalahkan bawaan di berkas peran.
 - Versi siluet terakhir: commit fadf96f.
 
 - 11 Des (user): panggilan "Mirah" (1, 6, 8) dan "Bayu" (52, 54, 56) dibunyikan 3 kali; malam kedua tetap seperti naskah.
+- 11 Des 19:25 (user): "Bayu" cukup sekali tiap panggilan (tiga panggilan berjarak); menggantikan butir di atas untuk 52, 54, 56.

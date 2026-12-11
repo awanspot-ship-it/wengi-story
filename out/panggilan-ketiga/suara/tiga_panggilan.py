@@ -1,4 +1,4 @@
-"""Panggilan "Mirah" (baris 1, 6, 8) dan "Bayu" (52, 54, 56) dibunyikan TIGA kali dari satu rekaman (keputusan user 11 Des).
+"""Panggilan "Mirah" (baris 1, 6, 8) dibunyikan TIGA kali ("Bayu" 52, 54, 56 tetap sekali: keputusan user) dari satu rekaman (keputusan user 11 Des).
 Sumber tunggal disimpan di panggilan_tunggal/ supaya aman dijalankan ulang. Dipanggil otomatis oleh potong_vo.py."""
 import pathlib, re, shutil, subprocess, wave
 import numpy as np
@@ -38,7 +38,7 @@ def gaya(x, i):
 
 TUNGGAL.mkdir(exist_ok=True)
 isi = KATA.read_text(encoding="utf-8")
-for n in ["01", "06", "08", "52", "54", "56"]:
+for n in ["01", "06", "08"]:
     asal = TUNGGAL / f"{n}.wav"
     if not asal.exists():
         shutil.copy(VO / f"{n}.wav", asal)

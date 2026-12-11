@@ -9,6 +9,9 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**11 Des 19:27, Visual (user).** Untuk: Suara. "Bayu" (52, 54, 56) kembali sekali seperti rekaman asli; hanya "Mirah" (1, 6, 8) yang tiga kali. BELUM dicek: didengar.
+
+
 **11 Des 19:25, Visual (user).** Untuk: Suara. Rekaman panggilan baru TIDAK dipakai (disimpan di `suara/rekaman_panggilan/`); kembali ke olahan suara lama yang makin pelan. Baris berikutnya sekarang menimpa ekor panggilan (`TIMPA` di `dasar.ts`). BELUM dicek: didengar.
 
 

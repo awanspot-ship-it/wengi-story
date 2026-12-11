@@ -56,11 +56,11 @@ export const BARIS: Record<string, [Siapa, string]> = {
   49: ["tokoh", "Makanya Ibu paham aturan desa."],
   50: ["tokoh", "Bu, kita mau ke mana?"],
   51: ["tokoh", "Ke rumah nenekmu, Nak."],
-  52: ["gaib", "Bayu... Bayu... Bayu..."],
+  52: ["gaib", "Bayu..."],
   53: ["tokoh", "Itu suaraku."],
-  54: ["gaib", "Bayu... Bayu... Bayu..."],
+  54: ["gaib", "Bayu..."],
   55: ["tokoh", "Jangan jawab, Nak. Jangan jawab."],
-  56: ["gaib", "Bayu... Bayu... Bayu..."],
+  56: ["gaib", "Bayu..."],
   57: ["tokoh", "Iya, Bu. Saya datang."],
   58: ["gaib", "Bayiku dingin, Mirah. Kamu bilang kamu bidan."],
   59: ["gaib", "Kami di bawah pohon itu, Mirah. Dingin sekali."],
@@ -145,7 +145,7 @@ export type Nomor = number | string; // sisipan: "4a", "27b", ...
 export type Butir = Nomor | { jeda: number; nama?: string };
 export type Jadwal = { lama: number; baris: Record<string, [number, number]>; titik: Record<string, number> };
 // panggilan ditimpa: baris berikutnya masuk sekian detik SEBELUM wav panggilan habis (wavnya tetap bunyi sampai selesai)
-const TIMPA: Record<string, number> = { "1": 0.6, "6": 0.65, "8": 0.1, "52": 0.65, "54": 0.65, "56": 0.3 };
+const TIMPA: Record<string, number> = { "1": 0.6, "6": 0.65, "8": 0.1 };
 
 export const susun = (butir: Butir[], sela = 0.45): Jadwal => {
   let t = 0;

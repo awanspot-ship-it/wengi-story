@@ -9,6 +9,12 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des malam (2): dua baris berubah (untuk SUARA, baca sebelum rekam)
+- 34a DIHAPUS.
+- 72h sekarang suara WARSI: "Bayi itu anak Pak Lurah, Nduk." 72i WARSI: "Laras dipaksa, lalu diancam supaya diam."
+- Urutan di film: 72, 72h, 72i, 72a-72g, 73. Kalau versi lama 72h/72i sudah direkam, rekam ulang.
+
+
 ### 11 Des malam: adegan sisipan sudah digambar (untuk SUARA)
 - **Untuk:** Suara
 - **Butuh:**

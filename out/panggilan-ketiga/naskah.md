@@ -2,7 +2,7 @@
 
 Status: **BEKU** 11 Des 2026 (disetujui user). Nomor baris 1-90 tidak digeser; perubahan isi = sisipan `Na`, kabari Suara dan Visual. Label fiksi hanya di akhir.
 
-**Revisi 11 Des sore** (disetujui user): sisipan 4a, 24a-b, 27a-p (adegan 3A dan 3B), 34a, 35a-e, 72a-i, 80a, 81a-b. Suara baru: Laras hidup, Tetangga.
+**Revisi 11 Des sore** (disetujui user): sisipan 4a, 24a-b, 27a-p (adegan 3A dan 3B), 35a-e, 72a-i (urutan: 72h, 72i, lalu 72a-g), 80a, 81a-b. Suara baru: Laras hidup, Tetangga.
 
 ## ADEGAN 1: rumah bidan, Rabu magrib (tokoh: Sumirah, Bayu, Laras suara)
 Aksi: Lampu teplok. Sumirah merapikan tas bidan, tangannya berhenti saat suara pertama. Bayu memeluk bantal kecil di dipan.
@@ -92,7 +92,6 @@ Aksi: Darmo menghentikan Sumirah di jalan. Senyumnya ramah, matanya tidak.
 | 32 | DARMO | Saya. Mau roboh. Jangan ke sana lagi, nggih? | ramah, dingin |
 | 33 | SUMIRAH | Bulan terakhir saya lihat Laras, perutnya sudah besar. | pelan, tajam |
 | 34 | DARMO | Anak gadis. Nanti banyak omongan. | berat, dingin |
-| 34a | SUMIRAH | Siapa bapaknya, Pak Lurah? | datar, tajam |
 | 35 | DARMO | (jeda 2) Ibu itu bidan, bukan polisi. | berat, pelan |
 | 35a | TETANGGA | Bu Bidan jangan tanya-tanya di jalan. | berbisik, was-was |
 | 35b | SUMIRAH | Setahun lalu, Ibu dengar sesuatu dari rumah itu? | pelan, mendesak |
@@ -166,6 +165,8 @@ Aksi: Darmo terduduk, golok jatuh. Warsi bersimpuh. Bayu masih memegang lampu. J
 |---|---|---|---|
 | 71 | WARSI | (jeda 3) Malam itu dia berdarah, Nduk. Banyak. Minta dipanggilkan Mirah. | serak, lambat |
 | 72 | WARSI | Saya ndak berani. Pak Lurah bilang, kalau tidak ada yang tahu, tidak ada yang salah. | serak, pecah |
+| 72h | WARSI | Bayi itu anak Pak Lurah, Nduk. | serak, pelan, akhirnya berani; hening sesudahnya |
+| 72i | WARSI | Laras dipaksa, lalu diancam supaya diam. | pecah |
 | 72a | WARSI | Waktu saya bilang Laras hamil, Pak Lurah pucat. | serak, lambat |
 | 72b | DARMO (dulu) | Siapa saja yang tahu? Istri saya jangan sampai dengar. | panik, ditahan |
 | 72c | DARMO (dulu) | Dua bulan lagi pemilihan lurah. Habis saya, Mbok. | panik |
@@ -173,8 +174,6 @@ Aksi: Darmo terduduk, golok jatuh. Warsi bersimpuh. Bayu masih memegang lampu. J
 | 72e | DARMO (dulu) | Jangan panggil bidan! Bidan pasti tanya bapaknya. | membentak |
 | 72f | WARSI (dulu) | Anak itu bisa mati, Pak! | memohon |
 | 72g | DARMO (dulu) | Kalau dia bicara, saya yang masuk penjara. | dingin, ketakutan |
-| 72h | SUMIRAH | Anak itu anaknya, Mbok? | pelan, tertahan |
-| 72i | WARSI | Iya, Nduk. Laras dipaksa, lalu diancam supaya diam. | serak, pecah |
 | 73 | WARSI | Dia teriak dari jendela, tiga kali. Pak Lurah keluar, bilang ke semua orang: jangan dijawab, itu bukan orang. | serak, pecah |
 | 74 | SUMIRAH | Saya dengar, Mbok. Saya dengar waktu itu. | pelan, hancur |
 | 75 | SUMIRAH | Saya lihat dia hamil, saya diam. Dia memanggil, saya diam. Kalau saya jawab waktu itu, dia masih hidup. | pelan, hancur |

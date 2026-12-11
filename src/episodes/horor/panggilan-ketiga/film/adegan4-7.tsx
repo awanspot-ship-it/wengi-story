@@ -10,7 +10,7 @@ import { KilasSenter } from "./sisipan";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 
 // ================= 4: jalan desa, sore =================
-export const J4 = susun([{ jeda: 3 }, 28, 29, 30, 31, 32, 33, 34, "34a", { jeda: 2 }, 35, { jeda: 2.4, nama: "pergi" }, "35a", "35b", "35c", "35d", "35e", { jeda: 2 }]);
+export const J4 = susun([{ jeda: 3 }, 28, 29, 30, 31, 32, 33, 34, { jeda: 2 }, 35, { jeda: 2.4, nama: "pergi" }, "35a", "35b", "35c", "35d", "35e", { jeda: 2 }]);
 
 export const Adegan4: React.FC = () => {
   const t = useDetik();
@@ -51,8 +51,7 @@ export const Adegan4: React.FC = () => {
       { t: b[32][0] - 0.3, ...D },
       { t: b[33][0] - 0.3, ...Sm },
       { t: b[34][0] - 0.3, ...D, cx: 1470, cy: 660, z: 3.2, dorong: 0.03 },
-      { t: b["34a"][0] - 0.2, ...Sm, z: 3.0 },
-      { t: b["34a"][1] + 0.3, ...D, cx: 1470, cy: 660, z: 3.4, dorong: 0.04 },
+      { t: b[34][1] + 0.3, ...dua },
       { t: b[35][0] - 0.3, ...D, cx: 1450, cy: 680, z: 2.8 },
       { t: pergi, ...dua, z: 1.6 },
       { t: b["35a"][0] - 0.4, ...dua },
@@ -61,7 +60,7 @@ export const Adegan4: React.FC = () => {
       { t: b["35e"][0] - 0.2, ...Tg, z: 3.0 },
       { t: b["35e"][0] + 1.2, ...Sm, z: 3.0, dorong: 0.03 },
     ]}>
-      <Orang spek={SUMIRAH} pose={s} x={sx} y={925} s={1.2} arah={1} mulut={bicara(t, J4, 29, 31, 33, "34a", "35b")} {...u} />
+      <Orang spek={SUMIRAH} pose={s} x={sx} y={925} s={1.2} arah={1} mulut={bicara(t, J4, 29, 31, 33, "35b")} {...u} />
       {tetangga ? (
         <Orang spek={TETANGGA} pose={tg} x={tx} y={930} s={1.2} arah={-1} mulut={bicara(t, J4, "35a", "35c", "35e")} {...u} />
       ) : (

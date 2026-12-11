@@ -34,3 +34,4 @@ Dicatat Penulis, 11 Des 2026. Mengalahkan bawaan di berkas peran.
 - User: "ayok dijelasin pelan pelan", "harusnya 12 menitan", alasan Pak Lurah harus terlihat ("jangan ada hole").
 - Motif Darmo: takut istri tahu, kalah pemilihan lurah, dipenjara. Ia melarang memanggil bidan.
 - Kekerasan terhadap Laras tidak diperagakan; hanya disebut sebagai kejahatan (baris 72i, 81a).
+- Bapak bayi TIDAK ditanyakan Sumirah di jalan (user: "terungkap saja"). Dibuka sekali, terang, oleh Warsi di adegan 9 (72h, 72i), baru motifnya (72a-g).

@@ -175,9 +175,9 @@ Lokasi digabung bila bisa: teras dan dalam rumah bidan dari satu lukisan dengan 
 | 24a-24b | rumah Warsi, bidik dekat bergantian |
 | 27a-27l | kilas balik di ambang pintu rumah bidan: Laras datang, dua gelang, pintu ditutup |
 | 27m-27p | rumah Laras siang: baju tergantung, tas, gambar dekat baju bayi bersulam "Mirah" |
-| 34a | Sumirah dekat, lalu Darmo diam |
 | 35a-35e | tetangga di jalan; 35c-35d kilas balik jendela dan Pak Lurah dengan senter |
 | 72a-72c | kilas balik: bayangan istri di jendela, poster pemilihan lurah |
 | 72d-72g | kilas balik: Warsi dihadang; bayangan jeruji di 72g |
-| 72h-72i, 80a | masa kini di dekat pohon |
+| 72h-72i (sebelum 72a) | Warsi membuka rahasia; hening, kamera ke Darmo yang menunduk |
+| 80a | masa kini di dekat pohon |
 | 81-81b | Pak Lurah dibawa dua petugas, warga menunduk |

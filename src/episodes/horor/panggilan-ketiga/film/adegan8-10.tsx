@@ -180,7 +180,7 @@ export const Adegan8: React.FC = () => {
 };
 
 // ================= 9: pengakuan =================
-export const J9 = susun([{ jeda: 3 }, 71, 72, "72a", "72b", "72c", "72d", "72e", "72f", "72g", "72h", "72i", 73, 74, 75, { jeda: 2.2 }, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 2.2 }, 80, "80a", { jeda: 2 }]);
+export const J9 = susun([{ jeda: 3 }, 71, 72, { jeda: 0.6 }, "72h", { jeda: 2 }, "72i", { jeda: 0.8 }, "72a", "72b", "72c", "72d", "72e", "72f", "72g", 73, 74, 75, { jeda: 2.2 }, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 2.2 }, 80, "80a", { jeda: 2 }]);
 
 export const Adegan9: React.FC = () => {
   const t = useDetik();
@@ -195,7 +195,7 @@ export const Adegan9: React.FC = () => {
   const jendela = b[75][0] + kataDi("75", "kalau", 4.9) - 0.15;
   const padam = b[75][0] + kataDi("75", "hidup", 8.14);
   if (t >= kamar && t < halaman) return <KilasKamar t={t} mulai={kamar} jadwal={J9} />;
-  if (t >= halaman && t < b["72a"][0] - 0.2) return <KilasHalaman t={t} mulai={halaman} jadwal={J9} teriak={b[72][1] + 9} keluar={b[72][1] + 1.5} />;
+  if (t >= halaman && t < b["72h"][0] - 0.3) return <KilasHalaman t={t} mulai={halaman} jadwal={J9} teriak={b[72][1] + 9} keluar={b[72][1] + 1.5} />;
   if (t >= b["72a"][0] - 0.2 && t < b["72d"][0] - 0.2) return <KilasMotif t={t} mulai={b["72a"][0] - 0.2} jadwal={J9} />;
   if (t >= b["72d"][0] - 0.2 && t < b["72g"][1] + 0.4) return <KilasHadang t={t} mulai={b["72d"][0] - 0.2} jadwal={J9} />;
   if (t >= b[73][0] - 0.2 && t < b[73][1] + 0.3) return <KilasHalaman t={t} mulai={b[73][0] - 0.2} jadwal={J9} teriak={teriak} keluar={keluar} />;
@@ -226,6 +226,7 @@ export const Adegan9: React.FC = () => {
   if (lari > 0) w = { ...P.wLari, langkah: fase(1230 - wx, 320) };
   const lutut: Pose = { lutut: 1, tangan: [38, -26], tangan2: [30, -30], kepala: 12 };
   let s = lutut;
+  if (t > b["72h"][1] - 0.4) s = { lutut: 1, tangan: [22, -116], tangan2: [30, -30], kepala: 6, bahu: 0.5 };
   if (t > b[74][0]) s = { lutut: 1, tangan: [18, -54], tangan2: [10, -50], kepala: 20, bahu: 0.7 };
   if (t > b[78][0] - 0.6) s = { tangan: [52, -70], tangan2: [8, 14], kepala: -4 };
   const Wm = { cx: 1260, cy: 740, z: 2.3 };
@@ -236,7 +237,8 @@ export const Adegan9: React.FC = () => {
       { t: 0, ...semua, dorong: 0.012 },
       { t: b[71][0] - 0.2, ...Wm },
       { t: b[72][0] - 0.2, ...Wm, z: 2.8 },
-      { t: b["72h"][0] - 0.2, ...Sm, z: 2.6 },
+      { t: b["72h"][0] - 0.3, ...Wm, z: 2.8 },
+      { t: b["72h"][1] + 0.2, cx: 1450, cy: 780, z: 2.8, dorong: 0.035 },
       { t: b["72i"][0] - 0.2, ...Wm, z: 2.8, dorong: 0.025 },
       { t: b[73][1], ...Sm },
       { t: b[77][1] + 0.6, ...semua },
@@ -247,9 +249,9 @@ export const Adegan9: React.FC = () => {
     ]}>
       <Lubang x={1780} y={890} />
       <Cahaya x={2060} y={800} r={280} t={t} a={0.9} />
-      <Orang spek={WARSI} pose={w} x={wx} y={865} s={1.04} arah={lari > 0 ? -1 : 1} mulut={bicara(t, J9, 71, 72, "72i", 79)} {...u} />
+      <Orang spek={WARSI} pose={w} x={wx} y={865} s={1.04} arah={lari > 0 ? -1 : 1} mulut={bicara(t, J9, 71, 72, "72h", "72i", 79)} {...u} />
       <Orang spek={DARMO} pose={{ ...P.dTerduduk, kepala: t > b[80][0] ? 14 : 24 }} x={1450} y={908} s={1.18} arah={1} mulut={bicara(t, J9, 80)} {...u} />
-      <Orang spek={SUMIRAH} pose={s} x={1950} y={958} s={1.3} arah={-1} mulut={bicara(t, J9, "72h", 74, 75, 78, "80a")} {...u} />
+      <Orang spek={SUMIRAH} pose={s} x={1950} y={958} s={1.3} arah={-1} mulut={bicara(t, J9, 74, 75, 78, "80a")} {...u} />
       <Orang spek={BAYU} pose={P.bLampu} x={2140} y={1004} s={1.4} arah={-1} lampu={0.9} {...u} rim="#c98a45" />
     </Panggung>
   );

@@ -8,7 +8,7 @@ AKAR = D.parents[2]
 VO = AKAR / "public/wengi/panggilan-ketiga/vo"
 KATA = AKAR / "src/episodes/horor/panggilan-ketiga/film/kata.ts"
 TUNGGAL = D / "panggilan_tunggal"
-SR, JEDA, KERAS = 44100, 0.35, [-4, -2, 0]  # detik antar panggilan; dB tiap panggilan (makin dekat)
+SR, JEDA, KERAS = 44100, 1.1, [-4, -2, 0]  # detik antar panggilan; dB tiap panggilan (makin dekat)
 NAMA_SAJA = {"08": 0.9}  # baris 8 = "Mirah... tolong.": dua panggilan pertama hanya "Mirah"
 AWAL = {"56": 1.65}  # detik desis sebelum "Bayu" di rekaman baris 56
 

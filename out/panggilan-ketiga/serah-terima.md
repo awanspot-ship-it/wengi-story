@@ -33,6 +33,15 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des: untuk SUARA (mulai kerja)
+- **Untuk:** Suara
+- **Butuh:** halaman rekam dari `naskah.md` (BEKU) dan `tokoh.md`; daftar SFX/ambien dari `shot.md` dicocokkan dengan `public/audio/`; sesudah wav datang: `vo/`, `kata.ts`, `film/suara.tsx`.
+- **Berkas:** pesan Penulis "untuk SUARA" di bawah. Abaikan `CLAUDE.md` dan `.claude/skills/wengi` di repo (versi lama).
+- **Keputusan user:** berbisik BOLEH (terutama Laras), mengalahkan bawaan skill "tanpa bisikan".
+- **Kapan dibutuhkan:** sekarang. Visual menunggu waktu kata untuk adegan.
+- **Sudah dicek:** model transkrip bisa dijangkau dari cloud.
+- **BELUM dicek:** transkrip dengan rekaman asli.
+
 ### 11 Des: adegan uji 8 (v4), diuji render lewat GitHub Actions
 - Komposisi `Wengi-PanggilanKetiga-Adegan8-Uji` (41,5 dtk, tanpa suara).
 - Urutan (arahan user): hening, tangan Laras mengelus lalu mencengkeram Pak Lurah, golok jatuh, jumpscare wajah, wajah tertarik mundur dengan leher panjang sampai badan Laras di bawah pohon.

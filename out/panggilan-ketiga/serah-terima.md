@@ -33,6 +33,12 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des: rig hantu Laras DISETUJUI user ("OKE UDAH PAS")
+- Arah "B, mayat pucat": kulit pucat kebiruan berurat, jarik cokelat berdarah, gelang merah, wajah tertutup rambut. Jendela/kelambu tetap bayangan hitam.
+- Bawaan: tanpa mata menyala (`mata={0}`; tersedia bila diminta).
+- Kode: `src/episodes/horor/panggilan-ketiga/Hantu.tsx` (`leher` 0..3, `raih`, `condong`, `mode`). Lembar: komposisi `Wengi-PanggilanKetiga-Laras`.
+- **BELUM dicek:** gerak leher memanjang dalam video, tampilan di atas latar asli.
+
 ### 11 Des: untuk USER (dan Penulis)
 - **Untuk:** user; Penulis bila disetujui
 - **Butuh:** (1) nilai master L5, generate di Flow dari `out/panggilan-ketiga/latar/prompt-flow.html`; (2) setuju adegan 6 pindah ke teras (L2); (3) sediakan proyek Remotion (kebuncemara/flannan, `tokoh.tsx`, `film/dasar.ts`) di sesi ini supaya rig dan adegan bisa dibangun.

@@ -22,6 +22,7 @@ import { KebunCemaraLembarTokohComposition } from "./episodes/horor/kebuncemara/
 import { KebunCemaraUjiWarnaComposition } from "./episodes/horor/kebuncemara/UjiWarna";
 import { KebunCemaraFilmComposition } from "./episodes/horor/kebuncemara/film/Film";
 import { KebunCemaraThumbnailComposition } from "./episodes/horor/kebuncemara/film/Thumbnail";
+import { PanggilanKetigaHantuComposition } from "./episodes/horor/panggilan-ketiga/HantuLembar";
 import { HitunganFilmComposition } from "./episodes/horor/hitungan/Film";
 import { HitunganLembarTokohComposition } from "./episodes/horor/hitungan/LembarTokoh";
 import { LogoWengiProfilComposition, LogoWengiStoryComposition } from "./episodes/horor/logo-wengi-story";
@@ -53,6 +54,7 @@ export const Root: React.FC = () => (
     <KebunCemaraUjiWarnaComposition />
     <KebunCemaraFilmComposition />
     <KebunCemaraThumbnailComposition />
+    <PanggilanKetigaHantuComposition />
     <HitunganFilmComposition />
     <HitunganLembarTokohComposition />
     <LogoWengiStoryComposition />

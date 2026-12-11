@@ -9,6 +9,7 @@ import { campur, fase, halus, Jadwal, ke, L, susun } from "./dasar";
 import { kataDi, LAMA_VO } from "./kata";
 import { Bidik, bicara, Cahaya, kamera, Kabut, Panggung, useDetik } from "./panggung";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
+import { KilasHalaman, KilasJendela, KilasKamar, KilasPalang, KilasPapasan } from "./kilas";
 
 // ================= 8: galian, malam gelap =================
 // Bagian A (baris 61-64) baru; bagian B (65-70) = koreografi adegan uji yang sudah disetujui,
@@ -178,19 +179,32 @@ export const Adegan8: React.FC = () => {
 };
 
 // ================= 9: pengakuan =================
-export const J9 = susun([{ jeda: 3 }, 71, 72, 73, 74, 75, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 2.2 }, 80, { jeda: 2 }]);
+export const J9 = susun([{ jeda: 3 }, 71, 72, 73, 74, 75, { jeda: 2.2 }, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 2.2 }, 80, { jeda: 2 }]);
 
 export const Adegan9: React.FC = () => {
   const t = useDetik();
   const b = J9.baris;
-  const kilas = (t > b[73][0] && t < b[73][1]) || (t > b[76][0] - 0.4 && t < b[77][1] + 0.6);
-  if (kilas) {
-    const dua = t > b[76][0] - 0.4;
+  // kilas balik malam itu: gambar menunjukkan apa yang diceritakan (suara tetap dari masa kini)
+  const kamar = b[71][0] + kataDi("71", "dia", 1.46) - 0.2;
+  const halaman = b[72][0] - 0.2;
+  const teriak = b[73][0] + kataDi("73", "teriak", 0.6);
+  const keluar = b[73][0] + kataDi("73", "pak", 4.44);
+  const papasan = b[75][0] - 0.15;
+  const palang = b[75][0] + kataDi("75", "memanggil", 3.06) - 0.3;
+  const jendela = b[75][0] + kataDi("75", "kalau", 4.9) - 0.15;
+  const padam = b[75][0] + kataDi("75", "hidup", 8.14);
+  if (t >= kamar && t < halaman) return <KilasKamar t={t} mulai={kamar} jadwal={J9} />;
+  if (t >= halaman && t < b[73][1] + 0.3) return <KilasHalaman t={t} mulai={halaman} jadwal={J9} teriak={teriak} keluar={keluar} />;
+  if (t >= papasan && t < palang) return <KilasPapasan t={t} mulai={papasan} jadwal={J9} />;
+  if (t >= palang && t < jendela) return <KilasPalang t={t} mulai={palang} jadwal={J9} />;
+  if (t >= jendela && t < b[76][0] - 0.4) return <KilasJendela t={t} mulai={jendela} jadwal={J9} padam={padam} />;
+  if (t > b[76][0] - 0.4 && t < b[77][1] + 0.6) {
     const u = { t, rim: "#c8cde0", redup: 0.2 };
+    const m = b[76][0] - 0.4;
     return (
       <Panggung latar="L1_malam" waktu="malam" t={t} jadwal={J9} terang={1.25} saring="grayscale(0.85) sepia(0.2)" masuk={0} keluar={0}
-        bidik={dua ? [{ t: b[76][0] - 0.4, cx: 640, cy: 660, z: 1.9 }] : [{ t: b[73][0], cx: 1340, cy: 440, z: 1.7, dorong: 0.03 }]}
-        atas={<rect width={1920} height={1080} fill="#dfe3ee" opacity={0.12 + 0.5 * (1 - ke(t, dua ? b[76][0] - 0.4 : b[73][0], (dua ? b[76][0] - 0.4 : b[73][0]) + 0.5))} />}>
+        bidik={[{ t: m, cx: 640, cy: 660, z: 1.9 }]}
+        atas={<rect width={1920} height={1080} fill="#dfe3ee" opacity={0.12 + 0.5 * (1 - ke(t, m, m + 0.5))} />}>
         <BayangJendela t={t} a={0.9} />
         <Pintu warna="#15161c" />
         <Teplok x={1190} y={615} t={t} nyala={0.5} r={240} />
@@ -209,7 +223,6 @@ export const Adegan9: React.FC = () => {
   const lutut: Pose = { lutut: 1, tangan: [38, -26], tangan2: [30, -30], kepala: 12 };
   let s = lutut;
   if (t > b[74][0]) s = { lutut: 1, tangan: [18, -54], tangan2: [10, -50], kepala: 20, bahu: 0.7 };
-  if (t > b[75][0] + kataDi("75", "kalau", 4.9)) s = campur(lutut, { lutut: 1, tangan: [18, -54], tangan2: [10, -50], kepala: 30, bahu: 1, condong: 14 }, ke(t, b[75][0] + kataDi("75", "kalau", 4.9), b[75][0] + kataDi("75", "kalau", 4.9) + 1));
   if (t > b[78][0] - 0.6) s = { tangan: [52, -70], tangan2: [8, 14], kepala: -4 };
   const Wm = { cx: 1260, cy: 740, z: 2.3 };
   const Sm = { cx: 1920, cy: 730, z: 2.2 };
@@ -220,7 +233,6 @@ export const Adegan9: React.FC = () => {
       { t: b[71][0] - 0.2, ...Wm },
       { t: b[72][0] - 0.2, ...Wm, z: 2.8 },
       { t: b[73][1], ...Sm },
-      { t: b[75][0] - 0.2, ...Sm, cy: 720, z: 2.8, dorong: 0.016 },
       { t: b[77][1] + 0.6, ...semua },
       { t: b[78][0] - 0.2, ...Sm },
       { t: b[79][0] - 0.3, ...Wm, cx: 1200, z: 1.8, gx: -60 },

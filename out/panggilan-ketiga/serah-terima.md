@@ -9,6 +9,16 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des: kilas balik ditambahkan (untuk SUARA, info untuk PENULIS)
+- **Untuk:** Suara; Penulis (info)
+- **Butuh:** Suara: bunyi untuk kilas balik bila perlu (Laras merintih/teriak dari jendela 3x, palang kayu, lampu padam). Tidak wajib.
+- **Berkas:** `film/kilas.tsx` (baru); rig `LARAS_HIDUP`, `LARAS_KECIL`, `NINGSIH` di `tokoh.tsx`. Adegan 3 baris 24 dan adegan 9 baris 71-75. Jeda baru 2,2 dtk sesudah baris 75. Film 7:31.
+- **Keputusan user:** rahasia "diperlihatkan", tanpa rekam ulang (user: "visual yang lu perlu benrin benerin aja"). Ini menambah gambar di luar `shot.md`.
+- **Sudah dicek:** tsc; 9 still; dua potongan dirender dan dikirim ke user.
+- **BELUM dicek:** ditonton user.
+
+## Visual (sebelumnya)
+
 ### 11 Des: suara terpasang (untuk SUARA)
 - **Untuk:** Suara
 - **Butuh:** wav Laras (1, 6, 8, 13, 16, 18, 37, 39, 58, 59) dan perempuan (86); sekarang diam. Cek SFX terhadap jeda yang berubah di bawah.

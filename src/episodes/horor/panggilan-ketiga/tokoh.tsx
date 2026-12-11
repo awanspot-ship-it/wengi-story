@@ -5,13 +5,19 @@ import React from "react";
 // Merah sengaja TIDAK dipakai di sini: merah milik Laras.
 
 export type Titik = [number, number];
-export type Spek = { nama: "sumirah" | "bayu" | "warsi" | "darmo"; tinggi: number; badan: number; bungkuk: number; kepala: number };
+export type Spek = { nama: "sumirah" | "bayu" | "warsi" | "darmo" | "laras" | "laraskecil" | "ningsih"; tinggi: number; badan: number; bungkuk: number; kepala: number };
 export const SUMIRAH: Spek = { nama: "sumirah", tinggi: 0.98, badan: 0.9, bungkuk: 1, kepala: 1 };
 export const BAYU: Spek = { nama: "bayu", tinggi: 0.64, badan: 0.92, bungkuk: 2, kepala: 1.24 };
 export const WARSI: Spek = { nama: "warsi", tinggi: 0.87, badan: 0.98, bungkuk: 22, kepala: 1 };
 export const DARMO: Spek = { nama: "darmo", tinggi: 1.02, badan: 1.34, bungkuk: 0, kepala: 1.02 };
 
+// Khusus kilas balik: Laras semasa hidup (hamil), Laras kecil, dan Ningsih ibunya. Gelang merah = penanda Laras.
+export const LARAS_HIDUP: Spek = { nama: "laras", tinggi: 0.96, badan: 0.88, bungkuk: 0, kepala: 1 };
+export const LARAS_KECIL: Spek = { nama: "laraskecil", tinggi: 0.55, badan: 0.9, bungkuk: 0, kepala: 1.28 };
+export const NINGSIH: Spek = { nama: "ningsih", tinggi: 0.97, badan: 0.94, bungkuk: 3, kepala: 1 };
+
 export const AKSEN = {
+  larasDaster: "#cfc7d6", gelang: "#e0262b", ningsihKain: "#6d4f86",
   sumirahKain: "#1f8a86", sumirahMotif: "#c9b56a", sumirahKunci: "#e0b84e", // jarik toska + kancing kuningan tas
   bayuKaos: "#e8e6da", bantal: "#d9c9a2",
   warsiKain: "#9a5a22", warsiMotif: "#f0d28a", warsiTitik: "#3a1f0e", // batik sogan kawung: satu-satunya warna Warsi
@@ -151,6 +157,25 @@ const Kepala: React.FC<{ spek: Spek; isi: string; buka: number; warna: (w: strin
         <circle cx={-28} cy={-6} r={15} fill={isi} />
         <path d="M -34 6 C -40 16 -38 26 -44 34 M -24 10 C -26 20 -22 26 -26 36" stroke={isi} strokeWidth={2.4} strokeLinecap="round" fill="none" />
       </>
+    ) : spek.nama === "laras" || spek.nama === "laraskecil" ? (
+      // rambut panjang terurai (sama dengan wujud hantunya); si kecil dikuncir
+      spek.nama === "laras" ? (
+        <path d="M -26 -2 C -30 -36 8 -42 22 -28 C 26 -22 27 -16 26 -10 C 8 -22 -6 -14 -8 6 C -10 34 -16 62 -12 88 L -26 80 L -32 96 L -42 78 C -34 52 -36 24 -26 -2 Z" fill={isi} />
+      ) : (
+        <>
+          <path d="M -26 -2 C -30 -34 6 -40 20 -30 C 25 -26 28 -18 26 -12 C 10 -20 -6 -14 -12 4 C -16 10 -20 12 -26 10 Z" fill={isi} />
+          <path d="M -24 -8 C -46 -14 -52 14 -40 32 C -40 14 -34 6 -22 8 Z" fill={isi} />
+          <circle cx={-27} cy={-6} r={4.5} fill={warna(AKSEN.gelang)} />
+        </>
+      )
+    ) : spek.nama === "ningsih" ? (
+      // rambut dikepang satu di punggung
+      <>
+        <path d="M -26 -2 C -30 -34 6 -40 20 -30 C 25 -26 28 -18 26 -12 C 10 -20 -6 -14 -12 4 C -14 14 -20 18 -26 14 Z" fill={isi} />
+        {[0, 1, 2, 3].map((i) => (
+          <ellipse key={i} cx={-27 - i * 3} cy={16 + i * 15} rx={9 - i * 1.2} ry={11} fill={isi} />
+        ))}
+      </>
     ) : (
       <>
         {/* peci + kumis tebal */}
@@ -179,14 +204,16 @@ export const Orang: React.FC<{
 }> = ({ spek, pose = {}, x, y, s = 1, arah = 1, t, rim, rimDari = -1, rimTebal = 3.4, mulut = 0, lampu = 1, isiTokoh = SILUET, redup = 0.3, pola = "belang" }) => {
   const { lb, duduk, pinggul, condong, bahu, nafas, kepalaT, dekat, jauh, kDekat, kJauh } = rangka(spek, pose, t);
   const n = spek.nama;
-  const perempuan = n === "sumirah" || n === "warsi";
+  const laras = n === "laras" || n === "laraskecil";
+  const perempuan = n === "sumirah" || n === "warsi" || n === "ningsih" || laras;
+  const kain = n === "sumirah" ? AKSEN.sumirahKain : n === "warsi" ? AKSEN.warsiKain : n === "ningsih" ? AKSEN.ningsihKain : AKSEN.larasDaster;
 
   const gambar = (isi: string, bayang: boolean) => {
     const warna = (w: string) => (bayang ? isi : campurWarna(w, isiTokoh, redup));
     // baju bermotif: dua versi (lengan jauh lebih gelap)
     const bermotif = !bayang && (n === "bayu" || n === "darmo");
     const idP = (jauhkah: boolean) => `pola-${n}-${pola}-${Math.round(redup * 100)}-${jauhkah ? "j" : "d"}-${isiTokoh.slice(1)}`;
-    const baju = bermotif ? `url(#${idP(false)})` : isi;
+    const baju = bermotif ? `url(#${idP(false)})` : laras ? warna(AKSEN.larasDaster) : isi;
     const motif = (jauhkah: boolean) => {
       const w = (c: string) => campurWarna(c, isiTokoh, redup + (jauhkah ? 0.3 : 0));
       return (
@@ -240,10 +267,10 @@ export const Orang: React.FC<{
       const titik: Titik[] = [[pinggul[0] - 27 * lb, hy - 14], [pinggul[0] + 24 * lb, hy - 14], [pinggul[0] - 30 * lb, hy + 14]];
       [kDekat, kJauh].forEach((k) => {
         titik.push([k.lutut[0] - 13, k.lutut[1]], [k.lutut[0] + 13, k.lutut[1]], [k.lutut[0], k.lutut[1] + 10]);
-        titik.push([k.ujung[0] - 11, k.ujung[1] - 12], [k.ujung[0] + 11, k.ujung[1] - 12]);
+        if (!laras) titik.push([k.ujung[0] - 11, k.ujung[1] - 12], [k.ujung[0] + 11, k.ujung[1] - 12]); // daster Laras berhenti di lutut
       });
       const d = selubung(titik);
-      const dasar = warna(n === "sumirah" ? AKSEN.sumirahKain : AKSEN.warsiKain);
+      const dasar = warna(kain);
       const idK = `jarik-${n}-${Math.round(x)}-${Math.round(y)}`;
       return (
         <g>
@@ -348,6 +375,7 @@ export const Orang: React.FC<{
           {Lengan(jauh, true)}
           <g transform={`translate(0 ${bahu * 4})`}>
             <path d={`M ${-22 * lb} ${-106 - nafas} C ${-33 * lb} -76 ${(perempuan ? -18 : -29) * lb} -40 ${-25 * lb} 4 L ${23 * lb} 4 C ${(n === "darmo" ? 34 : perempuan ? 16 : 28) * lb} -36 ${33 * lb} ${-80 - nafas} ${21 * lb} ${-105 - nafas} C ${8 * lb} -117 ${-9 * lb} -117 ${-22 * lb} ${-106 - nafas} Z`} fill={baju} />
+            {n === "laras" ? <ellipse cx={17} cy={-36} rx={22} ry={31} fill={baju} /> : null}
             {n === "darmo" ? (
               <>
                 <ellipse cx={17 * lb} cy={-36} rx={20 * lb} ry={30} fill={baju} />
@@ -355,7 +383,7 @@ export const Orang: React.FC<{
               </>
             ) : null}
           </g>
-          <path d={`M ${-26 * lb} -12 L ${24 * lb} -12 L ${27 * lb} ${18 - 12 * duduk} C 0 ${26 - 14 * duduk} ${-14 * lb} ${24 - 12 * duduk} ${-29 * lb} ${20 - 12 * duduk} Z`} fill={n === "darmo" ? baju : n === "bayu" ? isi : warna(n === "sumirah" ? AKSEN.sumirahKain : AKSEN.warsiKain)} />
+          <path d={`M ${-26 * lb} -12 L ${24 * lb} -12 L ${27 * lb} ${18 - 12 * duduk} C 0 ${26 - 14 * duduk} ${-14 * lb} ${24 - 12 * duduk} ${-29 * lb} ${20 - 12 * duduk} Z`} fill={n === "darmo" ? baju : n === "bayu" ? isi : warna(kain)} />
           <Ruas a={[0, -104]} b={[kepalaT[0] - 2, kepalaT[1] + 16]} r1={11 * lb} r2={10 * Math.sqrt(lb)} isi={isi} />
           <g transform={`translate(${kepalaT[0]} ${kepalaT[1]}) rotate(${(pose.kepala ?? 0) + bahu * 5} -4 24) translate(-4 24) scale(${spek.kepala}) translate(4 -24)`}>
             <Kepala spek={spek} isi={isi} buka={mulut} warna={warna} />
@@ -363,6 +391,7 @@ export const Orang: React.FC<{
           </g>
           {Lengan(dekat, false)}
           {benda()}
+          {!bayang && laras ? <circle cx={dekat.ujung[0] - (dekat.ujung[0] - dekat.siku[0]) * 0.2} cy={dekat.ujung[1] - (dekat.ujung[1] - dekat.siku[1]) * 0.2} r={9.5} fill="none" stroke={AKSEN.gelang} strokeWidth={5.5} /> : null}
         </g>
       </>
     );

@@ -6,6 +6,7 @@ import { BAYU, Orang, Pose, SUMIRAH, WARSI } from "../tokoh";
 import { Gelang, KelambuDipan, LenganDekat, Pintu, TasMeja, Teplok, Tungku } from "./benda";
 import { campur, fase, ke, L, susun } from "./dasar";
 import { kataDi } from "./kata";
+import { KilasKecil } from "./kilas";
 import { bicara, Cahaya, Panggung, useDetik } from "./panggung";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 
@@ -158,6 +159,9 @@ export const Adegan3: React.FC = () => {
       </Panggung>
     );
   }
+  // "Anak Ningsih. Dari kecil..." -> kilas balik Laras kecil
+  const kecil = b[24][0] + kataDi("24", "anak", 1.4) - 0.2;
+  if (t >= kecil && t < b[24][0] + kataDi("24", "pergi", 5.8) - 0.15) return <KilasKecil t={t} mulai={kecil} jadwal={J3} />;
   const masukK = ke(t, warsi, b[20][0] + 0.2);
   const sx = L(1880, 1460, masukK);
   const kaget = ke(t, b[21][0] - 0.4, b[21][0] + 0.4);

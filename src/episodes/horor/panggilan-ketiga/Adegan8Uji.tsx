@@ -139,7 +139,7 @@ export const Adegan8Uji: React.FC = () => {
         </defs>
         <g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}>
           <foreignObject x={0} y={0} width={1920} height={1080}>
-            <Img src={staticFile("wengi/panggilan-ketiga/latar/L5_malam-gelap.jpg")} style={{ width: 1920, height: 1080, objectFit: "cover", filter: "brightness(1.45)" }} />
+            <Img src={staticFile("wengi/panggilan-ketiga/latar/L5_uji-lama.jpg")} style={{ width: 1920, height: 1080, objectFit: "cover", filter: "brightness(1.45)" }} />
           </foreignObject>
           <rect width={1920} height={1080} fill="#01020a" opacity={gelap} />
           <Kabut t={t} y={780} a={0.35} v={14} />

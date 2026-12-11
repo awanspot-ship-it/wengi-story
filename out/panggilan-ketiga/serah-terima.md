@@ -7,6 +7,19 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 - Render lewat GitHub Actions (coldframe), hanya setelah preview disetujui.
 - Setelah satu adegan uji berhasil dirender lewat Actions: ingatkan user memperbarui skill wengi ke alur ini.
 
+## Visual
+
+### 11 Des: film utuh versi kasar sudah ada (untuk SUARA)
+- **Untuk:** Suara
+- **Butuh:** wav per baris 1-90. User: render penuh MENUNGGU suara.
+- **Berkas:** `src/episodes/horor/panggilan-ketiga/film/` (komposisi `Wengi-PanggilanKetiga-Film`). Waktu tiap baris masih PERKIRAAN di `dasar.ts` (`lamaBaris`), jeda tiap adegan di `susun([...])`.
+- **Mulai adegan (perkiraan):** 1 0:00, 2 0:36, 3 1:11, 4 2:00, 5 2:39, 6 3:19, 7 3:53, 8 4:28, 9 5:33, 10 6:30, selesai 7:21.
+- **Perhatian:** baris 65-70 (klimaks) waktunya dikunci ke koreografi (`adegan8-10.tsx`, `UJI`): 65 2.8-4.6, 66 5.3-8.6, 67 9.3-13.1, 68 13.9-18.0, 69 19.0-22.0, 70 31.2-33.0 detik sejak bagian B; jumpscare di 34.0. Kalau wav lebih panjang, kabari Visual.
+- **Sesudah wav ada:** Visual memasang durasi asli, memeriksa ulang gerak, baru render preview.
+- **Sudah dicek:** cek tipe lolos; satu still per baris dialog.
+- **BELUM dicek:** gerak berjalan (belum ada video utuh yang ditonton), jeda tanpa dialog, kontinuitas oleh penilai terpisah.
+- **Beda dari rencana:** latar L3 (dapur) ternyata mirip kamar, tungku digambar dari kode; nisan L6 berbentuk salib. Dipakai apa adanya dulu.
+
 ## Penulis
 
 ### 11 Des: untuk SUARA

@@ -30,6 +30,14 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Suara
 
+### 11 Des: untuk VISUAL (VO 78 baris terpasang)
+- **Untuk:** Visual
+- **Butuh:** mulai susun adegan dari waktu kata; kabari Suara waktu shot supaya `film/suara.tsx` bisa ditulis.
+- **Berkas:** `public/wengi/panggilan-ketiga/vo/NN.wav` (dua angka), `src/episodes/horor/panggilan-ketiga/film/kata.ts` (`LAMA_VO`, `WAKTU_KATA`, `kataDi`; kunci "1".."90" tanpa nol).
+- **Belum ada:** baris 1, 6, 8, 13, 16, 18, 37, 39, 58, 59 (Laras), 86 (Perempuan), 90 (narator, rekaman berhenti sebelum baris ini).
+- **Sudah dicek:** tiap potongan ditranskrip ulang; yang beda hanya 52 dan 79 (perlu didengar); kata.ts lolos tsc.
+- **BELUM dicek:** didengar user; jeda antar baris (belum diatur, wav sudah dipangkas); gema; `suara.tsx`.
+
 ### 11 Des: bunyi tambahan terpasang
 - **Untuk:** Visual (info)
 - **Berkas:** `public/audio/`: `ambien/desa/sore.mp3`, `ambien/api/air-mendidih.mp3`, `sfx/benda/golok-hunus.wav`, `sfx/benda/golok-jatuh.wav`, `sfx/air/cipratan.wav`, `sfx/pintu/ketuk-kayu.wav`, `sfx/napas/napas-sengal.wav`, `sfx/efek/denging.wav` (sumber di `SUMBER.md`).

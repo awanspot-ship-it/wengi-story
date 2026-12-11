@@ -5,6 +5,7 @@ import { TanganLaras } from "../TanganLaras";
 import { BAYU, Orang, Pose, SUMIRAH, WARSI } from "../tokoh";
 import { Gelang, KelambuDipan, LenganDekat, Pintu, TasMeja, Teplok, Tungku } from "./benda";
 import { campur, fase, ke, L, susun } from "./dasar";
+import { kataDi } from "./kata";
 import { bicara, Cahaya, Panggung, useDetik } from "./panggung";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 
@@ -104,7 +105,7 @@ export const Adegan2: React.FC = () => {
   const dorong = t > b[14][0] && t < b[14][1] ? 1 : 0;
   const sum: Pose = campur({ ...P.sLutut, tangan: [58, -50], tangan2: [48, -62] }, { ...P.sLutut, tangan: [66, -78], condong: 14 }, dorong ? ke(t, b[14][0], b[14][0] + 0.4) : 0);
   const tegang: Pose = { lutut: 1, tangan: [40, -34], tangan2: [30, -40], condong: -6, kepala: -6, bahu: 0.6 };
-  const genggam = ke(t, b[15][0] + 2.0, b[15][0] + 3.4) * (1 - ke(t, J2.titik.sunyi + 1.5, J2.titik.sunyi + 1.9));
+  const genggam = ke(t, b[15][0] + kataDi("15", "tangan", 4.26) - 0.2, b[15][0] + kataDi("15", "tangan", 4.26) + 1.2) * (1 - ke(t, J2.titik.sunyi + 1.5, J2.titik.sunyi + 1.9));
   const napas = Math.sin(t * 3.4) * 3;
   const dekat = ke(t, b[16][0], b[18][1]);
   return (
@@ -113,7 +114,7 @@ export const Adegan2: React.FC = () => {
       { t: b[13][0] - 0.3, cx: 980, cy: 640, z: 2.0 },
       { t: b[14][0] - 0.3, cx: 1400, cy: 720, z: 1.9 },
       { t: b[15][0] - 0.2, cx: 1230, cy: 690, z: 1.4 },
-      { t: b[15][0] + 2.0, cx: 1465, cy: 762, z: 2.9, dorong: 0.03 },
+      { t: b[15][0] + kataDi("15", "tangan", 4.26) - 0.2, cx: 1465, cy: 762, z: 2.9, dorong: 0.03 },
       { t: J2.titik.sunyi + 1.7, cx: 1390, cy: 660, z: 1.9 },
       { t: b[18][0] - 0.2, cx: 1250, cy: 580, z: 2.1, dorong: 0.03 },
     ]}>
@@ -184,7 +185,7 @@ export const Adegan3: React.FC = () => {
       { t: b[23][0] - 0.3, ...W },
       { t: b[24][0] - 0.3, ...Sm },
       { t: b[25][0] - 0.3, ...W },
-      { t: b[25][0] + 3.2, ...dua },
+      { t: b[25][0] + kataDi("25", "sudah", 3.3) - 0.15, ...dua },
       { t: b[26][0] - 0.3, ...Sm },
       { t: b[27][0] - 0.3, ...W, z: 2.2, dorong: 0.025 },
     ]} atas={lengan ? <LenganDekat kain="#2c6b66" naik={0.55} /> : undefined}>

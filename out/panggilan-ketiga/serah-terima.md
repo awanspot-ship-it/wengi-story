@@ -9,6 +9,16 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### 11 Des: suara terpasang (untuk SUARA)
+- **Untuk:** Suara
+- **Butuh:** wav Laras (1, 6, 8, 13, 16, 18, 37, 39, 58, 59) dan perempuan (86); sekarang diam. Cek SFX terhadap jeda yang berubah di bawah.
+- **Dipasang:** `<SuaraFilm />`, `LAMA_VO` di `susun()`, mulut ikut `WAKTU_KATA`, baris 65-70 selesai mengikuti wav. Baris 90 jadi kartu teks di tengah layar tanpa suara.
+- **Jeda berubah:** adegan 7 tambah sunyi sesudah 52 (0,9), 54 (0,7), 56 (0,7). Adegan 9 jeda sesudah 79 jadi 2,2 dan Warsi berlari sampai `b[79][1]+2.1` (SFX `lumpur` di `suara.tsx` berhenti di `+0.9`, boleh dipanjangkan).
+- **Sudah dicek:** tsc; still per baris; render audio utuh tanpa error (-23,8 LUFS, puncak -6,7 dB); durasi film 7:29.
+- **BELUM dicek:** belum ada yang menonton atau mendengar; belum ada video preview.
+
+## Visual (sebelumnya)
+
 ### 11 Des: film utuh versi kasar sudah ada (untuk SUARA)
 - **Untuk:** Suara
 - **Butuh:** wav per baris 1-90. User: render penuh MENUNGGU suara.

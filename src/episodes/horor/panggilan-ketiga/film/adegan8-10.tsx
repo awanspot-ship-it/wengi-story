@@ -6,6 +6,7 @@ import { WajahKejut } from "../WajahKejut";
 import { BAYU, DARMO, Orang, Pose, SUMIRAH, Titik, WARSI } from "../tokoh";
 import { DuaGelang, GaliDekat, Gelang, Gundukan, LenganBersih, Lubang, Pintu, Selimut, TasMeja, Teplok } from "./benda";
 import { campur, fase, halus, Jadwal, ke, L, susun } from "./dasar";
+import { kataDi, LAMA_VO } from "./kata";
 import { Bidik, bicara, Cahaya, kamera, Kabut, Panggung, useDetik } from "./panggung";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 
@@ -27,7 +28,7 @@ const UJI: Record<number, [number, number]> = { 65: [2.8, 4.6], 66: [5.3, 8.6], 
 export const J8: Jadwal = {
   lama: +(B + 41.3).toFixed(2),
   titik: A8.titik,
-  baris: { ...A8.baris, ...Object.fromEntries(Object.entries(UJI).map(([n, [a, z]]) => [n, [a + B, z + B]])) },
+  baris: { ...A8.baris, ...Object.fromEntries(Object.entries(UJI).map(([n, [a, z]]) => [n, [a + B, a + B + (LAMA_VO[n] ?? z - a)]])) },
 };
 const KEJUT = 34.0;
 const TARIK = KEJUT + 0.6;
@@ -177,7 +178,7 @@ export const Adegan8: React.FC = () => {
 };
 
 // ================= 9: pengakuan =================
-export const J9 = susun([{ jeda: 3 }, 71, 72, 73, 74, 75, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 1 }, 80, { jeda: 2 }]);
+export const J9 = susun([{ jeda: 3 }, 71, 72, 73, 74, 75, 76, 77, { jeda: 1.4 }, 78, 79, { jeda: 2.2 }, 80, { jeda: 2 }]);
 
 export const Adegan9: React.FC = () => {
   const t = useDetik();
@@ -199,7 +200,7 @@ export const Adegan9: React.FC = () => {
     );
   }
   const u = { t, rim: "#7686cc", redup: 0.38 };
-  const lari = ke(t, b[79][0] + 0.7, b[79][1] + 1.6);
+  const lari = ke(t, b[79][0] + 0.7, b[79][1] + 2.1);
   const wx = L(1230, 280, lari);
   let w: Pose = campur(P.wMukaTutup, { ...P.wSimpuh, kepala: 10 }, ke(t, b[71][0] - 1, b[71][0]));
   if (t > b[72][0]) w = { ...P.wSimpuh, tangan: [34, -40], tangan2: [24, -42], kepala: 16, bahu: 0.6 };
@@ -208,7 +209,7 @@ export const Adegan9: React.FC = () => {
   const lutut: Pose = { lutut: 1, tangan: [38, -26], tangan2: [30, -30], kepala: 12 };
   let s = lutut;
   if (t > b[74][0]) s = { lutut: 1, tangan: [18, -54], tangan2: [10, -50], kepala: 20, bahu: 0.7 };
-  if (t > b[75][0] + 5) s = campur(lutut, { lutut: 1, tangan: [18, -54], tangan2: [10, -50], kepala: 30, bahu: 1, condong: 14 }, ke(t, b[75][0] + 5, b[75][0] + 6));
+  if (t > b[75][0] + kataDi("75", "kalau", 4.9)) s = campur(lutut, { lutut: 1, tangan: [18, -54], tangan2: [10, -50], kepala: 30, bahu: 1, condong: 14 }, ke(t, b[75][0] + kataDi("75", "kalau", 4.9), b[75][0] + kataDi("75", "kalau", 4.9) + 1));
   if (t > b[78][0] - 0.6) s = { tangan: [52, -70], tangan2: [8, 14], kepala: -4 };
   const Wm = { cx: 1260, cy: 740, z: 2.3 };
   const Sm = { cx: 1920, cy: 730, z: 2.2 };

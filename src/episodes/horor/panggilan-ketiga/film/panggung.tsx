@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { MerekWengi } from "../../logo-wengi-story";
 import { BARIS, Jadwal, ke, Waktu, WARNA } from "./dasar";
+import { WAKTU_KATA } from "./kata";
 
 export const LEBAR = 2546; // dunia 21:9
 export const TINGGI = 1080;
@@ -40,7 +41,12 @@ export const Cahaya: React.FC<{ x: number; y: number; r: number; a?: number; t: 
 };
 
 export const bicara = (t: number, j: Jadwal, ...nomor: number[]) =>
-  nomor.some((n) => j.baris[n] && t > j.baris[n][0] && t < j.baris[n][1] - 0.35) ? Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3)) : 0;
+  nomor.some((n) => {
+    const w = j.baris[n];
+    if (!w || t < w[0] || t > w[1]) return false;
+    const kata = WAKTU_KATA[n];
+    return kata ? kata.some(([, a, z]) => t - w[0] >= a - 0.03 && t - w[0] <= z + 0.06) : t < w[1] - 0.35;
+  }) ? Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3)) : 0;
 
 const WARNA_TEKS = { narator: "#f3e9d2", tokoh: "#ffc766", gaib: "#a9dcf5" };
 const pecah = (s: string) => {
@@ -52,10 +58,12 @@ const pecah = (s: string) => {
 };
 
 export const Teks: React.FC<{ t: number; jadwal: Jadwal }> = ({ t, jadwal }) => {
-  const aktif = Object.entries(jadwal.baris).find(([, [a, b]]) => t >= a && t <= b);
+  const aktif = Object.entries(jadwal.baris).find(([, [a, b]]) => t >= a && t <= b + 0.3);
   if (!aktif) return null;
   const [siapa, teks] = BARIS[+aktif[0]];
   const baris = pecah(teks);
+  // baris 90 tanpa suara (keputusan user): kartu penutup di tengah layar
+  if (aktif[0] === "90") return <text x={960} y={560} fontSize={58} textAnchor="middle" fill={WARNA_TEKS.narator} fontFamily="sans-serif">{teks}</text>;
   return (
     <g fontSize={44} textAnchor="middle" fill={WARNA_TEKS[siapa]} fontFamily="sans-serif" stroke="#000" strokeWidth={7} paintOrder="stroke">
       {baris.map((s, i) => (

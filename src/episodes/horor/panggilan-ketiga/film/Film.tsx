@@ -4,6 +4,7 @@ import { Adegan1, Adegan2, Adegan3, J1, J2, J3 } from "./adegan1-3";
 import { Adegan4, Adegan5, Adegan6, Adegan7, J4, J5, J6, J7 } from "./adegan4-7";
 import { Adegan10, Adegan8, Adegan9, J10, J8, J9 } from "./adegan8-10";
 import { FPS, Jadwal } from "./dasar";
+import { SuaraFilm } from "./suara";
 
 export const ADEGAN: [React.FC, Jadwal][] = [
   [Adegan1, J1], [Adegan2, J2], [Adegan3, J3], [Adegan4, J4], [Adegan5, J5],
@@ -21,6 +22,7 @@ const Film: React.FC = () => (
         </Series.Sequence>
       ))}
     </Series>
+    <SuaraFilm />
   </AbsoluteFill>
 );
 

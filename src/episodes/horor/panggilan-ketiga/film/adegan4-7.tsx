@@ -4,6 +4,7 @@ import { P } from "../gestur";
 import { BAYU, DARMO, Orang, Pose, SUMIRAH } from "../tokoh";
 import { KelambuDipan, Koper, LenganDekat, Pintu, Selimut, Teplok } from "./benda";
 import { campur, fase, ke, L, susun } from "./dasar";
+import { kataDi } from "./kata";
 import { bicara, Cahaya, Panggung, useDetik } from "./panggung";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
 
@@ -68,7 +69,7 @@ export const Adegan5: React.FC = () => {
   const bangun = ke(t, b[41][0] - 0.8, b[41][0]);
   const bayu: Pose = campur({ lesehan: 1, tangan: [30, -20], tangan2: [24, -22], kepala: 30, condong: -10 }, { lesehan: 1, tangan: [30, -22], tangan2: [24, -24], kepala: -8 }, bangun);
   const pagi = ke(t, J5.titik.pagi, J5.titik.pagi + 2);
-  const dekat = t > b[40][0] + 3.2 && t < b[40][1];
+  const dekat = t > b[40][0] + kataDi("40", "bantal", 3.2) - 0.15 && t < b[40][1];
   return (
     <Panggung latar="L1_malam" waktu="malam" t={t} jadwal={J5} terang={1.12} bidik={[
       { t: 0, cx: 1280, cy: 560, z: 1.1, dorong: 0.014 },
@@ -140,7 +141,7 @@ export const Adegan6: React.FC = () => {
 };
 
 // ================= 7: malam ketiga =================
-export const J7 = susun([{ jeda: 1.6 }, 52, 53, 54, 55, 56, 57, { jeda: 2.2, nama: "hening" }, 58, 59, { jeda: 1.2 }, 60, { jeda: 1.6 }]);
+export const J7 = susun([{ jeda: 1.6 }, 52, { jeda: 0.9 }, 53, 54, { jeda: 0.7 }, 55, 56, { jeda: 0.7 }, 57, { jeda: 2.2, nama: "hening" }, 58, 59, { jeda: 1.2 }, 60, { jeda: 1.6 }]);
 
 export const Adegan7: React.FC = () => {
   const t = useDetik();

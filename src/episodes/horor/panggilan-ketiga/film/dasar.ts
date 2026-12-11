@@ -1,6 +1,7 @@
 import { Pose, Titik } from "../tokoh";
+import { LAMA_VO } from "./kata";
 
-// Waktu PERKIRAAN (belum ada rekaman). Saat wav datang: ganti lamaBaris() dengan durasi asli.
+// Lama baris = durasi wav asli (kata.ts). Baris tanpa wav (Laras, perempuan, 90) masih taksiran lamaBaris().
 export const FPS = 30;
 export type Siapa = "narator" | "tokoh" | "gaib";
 export const BARIS: Record<number, [Siapa, string]> = {
@@ -111,7 +112,7 @@ export const susun = (butir: Butir[], sela = 0.45): Jadwal => {
   const titik: Jadwal["titik"] = {};
   for (const b of butir) {
     if (typeof b === "number") {
-      const d = lamaBaris(b);
+      const d = LAMA_VO[b] ?? lamaBaris(b);
       baris[b] = [+t.toFixed(2), +(t + d).toFixed(2)];
       t += d + sela;
     } else {

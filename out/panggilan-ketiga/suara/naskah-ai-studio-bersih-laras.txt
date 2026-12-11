@@ -1,5 +1,5 @@
 Panggilan Ketiga: Laras
-Voice: Achernar (cadangan: Erinome). Satu pembicara. Simpan sebagai PK2_LARAS.wav
+Voice: Achernar (cadangan: Erinome). Satu pembicara. Simpan sebagai PK_LARAS.wav
 
 === GAYA ===
 The ghost of a 17-year-old girl. VOICE IDENTITY: very low, cold, almost expressionless, slow, as if calling from outside at night. Not a scream, not theatrical, no growl. Speak dry and clean: no echo or reverb in the recording. Plain Indonesian with no noticeable regional accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Lines tagged <whispering> are whispered; every word must stay clearly audible. Pronounce the names the same way every time: Mirah = 'MI-rah'.

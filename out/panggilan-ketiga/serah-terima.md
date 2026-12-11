@@ -88,10 +88,11 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Suara
 
-### 11 Des malam: halaman rekam susulan (info Visual dan Penulis)
+### 11 Des malam: rekam ulang PENUH (info Visual dan Penulis)
 - **Untuk:** Visual, Penulis (info)
-- **Berkas:** `out/panggilan-ketiga/suara/rekam.html`: 47 baris belum bersuara (36 sisipan, 10 Laras gaib, 86). Rekaman user: `PK2_<TOKOH>.wav`.
-- **BELUM dicek:** wav belum ada; `kata.ts` dan `suara.tsx` (nomor berhuruf, bunyi adegan baru) dikerjakan sesudah wav masuk.
+- **Berkas:** `out/panggilan-ketiga/suara/rekam.html`: semua baris (kecuali 90), satu blok per tokoh, `PK_<TOKOH>.wav`. Alasan (user): suara susulan bisa beda dari rekaman lama.
+- **Akibat:** durasi semua baris akan berubah; Visual perlu cek ulang gerak dan baris 65-70 sesudah wav baru dipotong.
+- **BELUM dicek:** wav belum ada.
 
 ### 11 Des: untuk VISUAL (audio dan SFX siap dipasang)
 - **Untuk:** Visual

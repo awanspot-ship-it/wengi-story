@@ -1,5 +1,5 @@
 Panggilan Ketiga: Tetangga
-Voice: Laomedeia (cadangan: Pulcherrima). Satu pembicara. Simpan sebagai PK2_TETANGGA.wav
+Voice: Laomedeia (cadangan: Pulcherrima). Satu pembicara. Simpan sebagai PK_TETANGGA.wav
 
 === GAYA ===
 A middle-aged village woman, a neighbour, afraid of being overheard. VOICE IDENTITY: an ordinary, slightly nasal, quick-tongued middle-aged female voice, nervous and secretive, not old and not hoarse. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. She speaks in a hushed, secretive voice; lines tagged <whispering> are whispered. Every word must stay clearly audible.

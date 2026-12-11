@@ -1,5 +1,5 @@
 Panggilan Ketiga: Laras_Hidup
-Voice: Zephyr (cadangan: Aoede). Satu pembicara. Simpan sebagai PK2_LARAS_HIDUP.wav
+Voice: Zephyr (cadangan: Aoede). Satu pembicara. Simpan sebagai PK_LARAS_HIDUP.wav
 
 === GAYA ===
 A 17-year-old village girl who is alive, secretly pregnant and frightened. VOICE IDENTITY: a young, soft, warm, light female voice, hesitant and hopeful, natural and human; never cold, never ghostly, never childish. Clearly different from an adult woman. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Mirah = 'MI-rah'.

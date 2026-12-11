@@ -7,13 +7,20 @@ D = pathlib.Path(__file__).resolve().parent
 AKAR = D.parents[2]
 R, VO = D / "rekaman", AKAR / "public/wengi/panggilan-ketiga/vo"
 KATA = AKAR / "src/episodes/horor/panggilan-ketiga/film/kata.ts"
-MENIRU = [52, 54, 56]
+MENIRU = ["52", "54", "56"]
 
+# bunyi yang bukan naskah di rekaman (tag terbaca / desis / erangan): dianggap hening. Detik di PK_<tokoh>.wav.
+# Berlaku untuk rekaman 11 Des 18:00; kosongkan bila rekaman diganti.
+BUANG = {"LARAS": [(0, 3.7)], "SUMIRAH": [(65.5, 66.7)], "TETANGGA": [(0, 0.5)], "PEREMPUAN": [(0, 0.75)]}
+# detik dibuang dari awal potongan (seruan pendek sebelum kata pertama) dan baris yang jeda dalamnya dirapatkan
+POTONG_AWAL = {"6": 1.28, "56": 0.75, "60": 0.9}
+RAPATKAN = {"66": 0.3}  # baris 66 harus selesai sebelum 67 di klimaks yang waktunya terkunci
 naskah = {}
 for l in (D.parent / "naskah.md").read_text(encoding="utf-8").splitlines():
-    m = re.match(r"\|\s*(\d+)\s*\|\s*([A-Z]+)\s*\|(.*?)\|(.*?)\|\s*$", l)
+    m = re.match(r"\|\s*(\d+[a-z]?)\s*\|\s*([A-Z]+(?: \([a-z]+\))?)\s*\|(.*?)\|(.*?)\|\s*$", l)
     if m:
-        naskah[int(m[1])] = (("SUMIRAH" if int(m[1]) in MENIRU else m[2]), re.sub(r"^\([^)]*\)\s*", "", m[3].strip()))
+        tokoh = "LARAS_HIDUP" if m[2] == "LARAS (hidup)" else m[2].split(" (")[0]
+        naskah[m[1]] = (("SUMIRAH" if m[1] in MENIRU else tokoh), re.sub(r"^\([^)]*\)\s*", "", m[3].strip()))
 
 def polos(s): return re.sub(r"[^a-z0-9]", "", s.lower())
 def ff(*a): return subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *a], capture_output=True, text=True, check=True).stderr
@@ -46,7 +53,8 @@ potongan = {}
 for f in sorted(R.glob("PK_*.wav")):
     tokoh = f.stem[3:]
     kata = json.loads(f.with_suffix(".json").read_text(encoding="utf-8"))
-    nomor = [n for n in sorted(naskah) if naskah[n][0] == tokoh]
+    kata = [k for k in kata if not any(a <= (k["s"] + k["e"]) / 2 <= b for a, b in BUANG.get(tokoh, []))]
+    nomor = [n for n in naskah if naskah[n][0] == tokoh and n != "90"]  # urut film
     acuan, milik = [], []
     for n in nomor:
         for w in naskah[n][1].split():
@@ -59,7 +67,10 @@ for f in sorted(R.glob("PK_*.wav")):
             rentang[n] = (min(a, i[0]), max(b, i[1]))
     # baris tanpa kata yang cocok = tidak terekam
     ada = [n for n in nomor if n in rentang and rentang[n][0] < len(kata)]
-    hening, total = sunyi(f), lama(f)
+    hening, total = [], lama(f)
+    for a, b in sorted(sunyi(f) + BUANG.get(tokoh, [])):
+        if hening and a <= hening[-1][1] + 0.05: hening[-1] = (hening[-1][0], max(hening[-1][1], b))
+        else: hening.append((a, b))
     batas = []  # (akhir baris i, awal baris i+1)
     for p, q in zip(ada, ada[1:]):
         wa, wb = kata[rentang[p][1]], kata[rentang[q][0]]
@@ -82,14 +93,28 @@ for f in sorted(R.glob("PK_*.wav")):
 
 model = WhisperModel("small", device="cpu", compute_type="int8")
 LAMA, WAKTU, ragu = {}, {}, []
-for n in sorted(potongan):
+for lawas in [*VO.glob("*.wav"), *VO.glob("gema/*.wav")]: lawas.unlink()
+for n in [x for x in naskah if x in potongan]:
     f, a, b = potongan[n]
+    a += POTONG_AWAL.get(n, 0)
     pot, trim = ["-i", str(f)], f"atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS"  # input seek gagal di sebagian wav
     s = ff(*pot, "-af", trim + ",ebur128", "-f", "null", "-")
     gain = -19 - float(re.findall(r"^\s+I:\s+(-?[\d.]+)", s, re.M)[-1])
-    out = VO / f"{n:02d}.wav"
+    out = VO / f"{n.zfill(2)}.wav"
     ff("-y", *pot, "-af", f"{trim},volume={gain:.2f}dB,alimiter=limit=0.79:level=false,afade=t=in:d=0.02,afade=t=out:st={max(0, b - a - 0.08):.3f}:d=0.08",
        "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(out))
+    if n in RAPATKAN:
+        sisa = RAPATKAN[n]
+        buang = [(x + sisa / 2, y - sisa / 2) for x, y in sunyi(out) if y - x > sisa + 0.05 and x > 0.1 and y < lama(out) - 0.1]
+        if buang:
+            tepi = [0, *[t for pr in buang for t in pr], lama(out)]
+            bagian = "".join(f"[0]atrim={x:.3f}:{y:.3f},asetpts=PTS-STARTPTS[p{i}];" for i, (x, y) in enumerate(zip(tepi[::2], tepi[1::2])))
+            m_ = len(buang) + 1
+            tmp = out.with_suffix(".tmp.wav")
+            ff("-y", "-i", str(out), "-filter_complex", bagian + "".join(f"[p{i}]" for i in range(m_)) + f"concat=n={m_}:v=0:a=1", "-c:a", "pcm_s16le", str(tmp))
+            tmp.replace(out)
+    if n == "66":  # supaya selesai sebelum baris 67
+        tmp = out.with_suffix(".tmp.wav"); ff("-y", "-i", str(out), "-af", "atempo=1.06", "-c:a", "pcm_s16le", str(tmp)); tmp.replace(out)
     LAMA[str(n)] = round(lama(out), 2)
     segs, _ = model.transcribe(str(out), language="id", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
     dengar = [w for s in segs for w in (s.words or [])]
@@ -101,12 +126,15 @@ for n in sorted(potongan):
     for w, i in zip(acuan, sejajar(acuan, [x.word for x in dengar])):
         s_, e_ = (dengar[i[0]].start, dengar[i[1]].end) if i else (lalu, lalu)
         baris.append([polos(w), round(s_, 2), round(e_, 2)]); lalu = e_
+    pakai = {j for i in sejajar(acuan, [x.word for x in dengar]) if i for j in range(i[0], i[1] + 1)}
+    lebih = [x.word.strip() for j, x in enumerate(dengar) if j not in pakai]
+    if lebih: print("KATA LEBIH", n, lebih, "| naskah:", naskah[n][1])
     WAKTU[str(n)] = baris
 
 KATA.parent.mkdir(parents=True, exist_ok=True)
 isi = ",\n".join(f'  "{n}": {json.dumps(v, separators=(",", ":"))}' for n, v in WAKTU.items())
 KATA.write_text(f"""// DIBUAT SKRIP out/panggilan-ketiga/suara/potong_vo.py (milik Suara). Jangan disunting tangan.
-// LAMA_VO: lama wav public/wengi/panggilan-ketiga/vo/<no dua angka>.wav (detik). Kata memakai ejaan naskah.
+// LAMA_VO: lama wav public/wengi/panggilan-ketiga/vo/<nomor, minimal dua karakter>.wav (detik). Kata memakai ejaan naskah.
 export const LAMA_VO: Record<string, number> = {json.dumps(LAMA, separators=(",", ":"))};
 
 export const WAKTU_KATA: Record<string, [string, number, number][]> = {{
@@ -118,7 +146,7 @@ export const kataDi = (no: string, awalan: string, cadangan: number) =>
   WAKTU_KATA[no]?.find(([w]) => w.startsWith(awalan))?.[1] ?? cadangan;
 """, encoding="utf-8")
 print("\npotongan", len(LAMA), "total detik", round(sum(LAMA.values()), 1))
-print("belum ada:", [n for n in sorted(naskah) if str(n) not in LAMA])
+print("belum ada:", [n for n in naskah if n not in LAMA])
 print("PERLU DICEK (transkrip potongan beda dari naskah):")
 for r in ragu: print(" ", r)
 

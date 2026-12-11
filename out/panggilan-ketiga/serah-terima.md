@@ -88,6 +88,14 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Suara
 
+### 11 Des 18:30: rekaman baru SEMUA tokoh terpasang (untuk VISUAL)
+- **Untuk:** Visual
+- **Butuh:** cek gerak terhadap durasi baru (semua baris berubah; kata.ts diperbarui). Tidak ada berkas adegan yang saya ubah.
+- **Berkas:** `public/wengi/panggilan-ketiga/vo/` 125 baris (nomor sisipan apa adanya, mis. `27a.wav`) + `gema/`, `film/kata.ts`, `film/suara.tsx` (kunci string; bunyi untuk teras, rumah kosong, tetangga, senter, kilas balik adegan 9, penangkapan).
+- **Baris 65-70:** muat. 65 selesai 3,72; 66 9.25 (jeda dirapatkan, tempo +6%); 67 12,86; 68 18,66; 69 22,77; 70 33,0 (detik sejak bagian B).
+- **Sudah dicek:** tsc; render audio utuh 10:16, -23,5 LUFS, puncak -6,5 dB (dibuat sebelum 66 dipercepat).
+- **BELUM dicek:** didengar; baris 32, 77, 86 (transkrip beda dari naskah); kecocokan SFX baru dengan gambar.
+
 ### 11 Des malam: rekam ulang PENUH (info Visual dan Penulis)
 - **Untuk:** Visual, Penulis (info)
 - **Berkas:** `out/panggilan-ketiga/suara/rekam.html`: semua baris (kecuali 90), satu blok per tokoh, `PK_<TOKOH>.wav`. Alasan (user): suara susulan bisa beda dari rekaman lama.

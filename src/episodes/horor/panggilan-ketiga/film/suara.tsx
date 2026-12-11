@@ -4,11 +4,12 @@ import React from "react";
 import { Audio, Sequence, staticFile } from "remotion";
 import { ADEGAN } from "./Film";
 import { FPS } from "./dasar";
-import { LAMA_VO } from "./kata";
+import { kataDi, LAMA_VO } from "./kata";
 
 const VOL_VO = 0.65;
 const VO = "wengi/panggilan-ketiga/vo/";
-const GAIB = [1, 6, 8, 13, 16, 18, 37, 39, 52, 54, 56, 58, 59, 86];
+const GAIB = ["1", "6", "8", "13", "16", "18", "37", "39", "52", "54", "56", "58", "59", "86"];
+const berkas = (no: string) => `${no.padStart(2, "0")}.wav`;
 
 // [berkas, volume]
 const A = {
@@ -48,7 +49,7 @@ const redupDi = (r: Redup[] | undefined, t: number) =>
   (r ?? []).reduce((v, [a, z, k]) => v * (1 - (1 - k) * Math.max(0, Math.min(1, (t - a) / 0.3 + 1, (z - t) / 0.3 + 1))), 1);
 
 const susunBunyi = () => {
-  const vo: { no: number; t: number }[] = [];
+  const vo: { no: string; t: number }[] = [];
   const amb: Bunyi[] = [];
   const sfx: Bunyi[] = [];
   let awal = 0;
@@ -57,7 +58,7 @@ const susunBunyi = () => {
     awal += Math.ceil(j.lama * FPS) / FPS;
     const b = j.baris;
     const T = j.titik;
-    for (const [no, [a]] of Object.entries(b)) if (LAMA_VO[no]) vo.push({ no: +no, t: o + a });
+    for (const [no, [a]] of Object.entries(b)) if (LAMA_VO[no]) vo.push({ no, t: o + a });
     const am = (k: keyof typeof A, a = 0, z = j.lama, redup: Redup[] = [], kali = 1) =>
       amb.push({ src: A[k][0], vol: A[k][1] * kali, a: o + a, z: o + z, redup: redup.map(([p, q, r]) => [o + p, o + q, r]) });
     const fx = (k: keyof typeof S, a: number, lama?: number, kali = 1) =>
@@ -65,8 +66,9 @@ const susunBunyi = () => {
     const panggil = (...no: number[]): Redup[] => no.map((n) => [b[n][0] - 0.3, b[n][1] + 0.2, 0.1]);
 
     if (i === 0) {
-      am("desa", 0, j.lama, panggil(1, 6, 8), 0.7);
-      am("jangkrik", 0, j.lama, panggil(1, 6, 8), 0.7);
+      const redup: Redup[] = [...panggil(1, 6, 8), [b["4a"][0] - 0.3, b["4a"][1] + 0.3, 0.3]];
+      am("desa", 0, j.lama, redup, 0.7);
+      am("jangkrik", 0, j.lama, redup, 0.7);
       fx("papan", b[5][0], 1.2);
       fx("gerendel", b[5][0] + 1.4);
       fx("selimut", b[9][0] + 0.5);
@@ -80,14 +82,29 @@ const susunBunyi = () => {
       fx("kain", T.dalam + 0.1);
       fx("napas", T.dalam, Math.min(13.5, b[15][0] - T.dalam));
     } else if (i === 2) {
-      am("pagi");
-      am("didih", T.warsi);
+      am("pagi", 0, T.teras);
+      am("didih", T.warsi, T.teras);
+      am("desa", T.teras, T.kosong, [], 0.8);
+      am("jangkrik", T.teras, T.kosong, [], 0.5);
+      fx("kerikil", T.teras, b["27a"][1] - T.teras);
+      fx("derit", b["27l"][0] + 0.9);
+      fx("gerendel", b["27l"][1] + 0.2);
+      am("angin", T.kosong, j.lama);
+      am("pagi", T.kosong, j.lama, [], 0.35);
+      fx("derit", T.kosong);
+      fx("papan", T.kosong + 0.6, b["27m"][1] - T.kosong - 1);
+      fx("selimut", b["27o"][0] + kataDi("27o", "baju", 1.2) - 0.2);
       fx("ayam", 0.2);
       fx("kasur", 0.6);
     } else if (i === 3) {
-      am("desa");
+      const senter: [number, number] = [b["35c"][0] - 0.2, b["35d"][1] + 0.3];
+      am("desa", 0, j.lama, [[senter[0], senter[1], 0.1]]);
+      am("jangkrik", senter[0], senter[1]);
       fx("kerikil", 0, 2.8);
       fx("lumpur", T.pergi, 2);
+      fx("kerikil", b["35a"][0] - 0.4, 1.2);
+      fx("kerikil", b["35d"][0], 3.2);
+      fx("derit", b["35d"][0] + kataDi("35d", "siapa", 3.4) + 0.8);
     } else if (i === 4) {
       am("jangkrik", 0, T.pagi + 1, panggil(37, 39));
       am("angin", 0, T.pagi + 1, panggil(37, 39));
@@ -126,13 +143,24 @@ const susunBunyi = () => {
       fx("denging", B + 34.1);
       fx("seret", B + 34.6, 0.8);
     } else if (i === 8) {
-      const kilas: Redup[] = [[b[73][0], b[73][1], 0.25], [b[76][0] - 0.4, b[77][1] + 0.6, 0.25]];
+      const kilas: Redup[] = [
+        [b[71][0] + kataDi("71", "dia", 1.46) - 0.2, b["72h"][0] - 0.3, 0.35],
+        [b["72h"][1], b["72i"][0], 0.1], // hening sesudah pengakuan
+        [b["72a"][0] - 0.2, b["72g"][1] + 0.4, 0.25],
+        [b[73][0], b[73][1], 0.25],
+        [b[75][0] - 0.15, b[77][1] + 0.6, 0.25],
+      ];
+      fx("kain", b["72b"][0] - 0.2);
+      fx("lumpur", b["72d"][0] - 0.2, b["72e"][0] - b["72d"][0]);
+      fx("gerendel", b[75][0] + kataDi("75", "memanggil", 3.06) - 0.3);
       am("jangkrik", 0, j.lama, kilas, 0.8);
       am("angin", 0, j.lama, kilas);
       fx("ayam", b[79][0]);
-      fx("lumpur", b[79][0] + 0.7, b[79][1] + 0.9 - b[79][0]);
+      fx("lumpur", b[79][0] + 0.7, b[79][1] + 1.4 - b[79][0]);
     } else if (i === 9) {
       am("pagi", 0, T.malam);
+      const dibawa = b[81][0] + kataDi("81", "pak", 3.6) - 0.2;
+      fx("kerikil", dibawa, b["81b"][0] - dibawa);
       fx("ayam", 0.3);
       am("jangkrik", T.malam, T.tutup + 1, [[b[86][0] - 1.2, b[86][1] + 0.3, 0.15]]);
       am("angin", T.malam, T.tutup + 1);
@@ -153,8 +181,8 @@ export const SuaraFilm: React.FC = () => {
     <>
       {vo.map(({ no, t }) => (
         <Sequence key={`vo${no}`} from={f(t)} layout="none" name={`VO ${no}`}>
-          <Audio src={staticFile(`${VO}${String(no).padStart(2, "0")}.wav`)} volume={VOL_VO} />
-          {GAIB.includes(no) ? <Audio src={staticFile(`${VO}gema/${String(no).padStart(2, "0")}.wav`)} volume={VOL_VO} /> : null}
+          <Audio src={staticFile(`${VO}${berkas(no)}`)} volume={VOL_VO} />
+          {GAIB.includes(no) ? <Audio src={staticFile(`${VO}gema/${berkas(no)}`)} volume={VOL_VO} /> : null}
         </Sequence>
       ))}
       {amb.map((x, i) => {

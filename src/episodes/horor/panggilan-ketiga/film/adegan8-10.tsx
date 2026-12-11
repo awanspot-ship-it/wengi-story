@@ -195,7 +195,7 @@ export const Adegan9: React.FC = () => {
   const jendela = b[75][0] + kataDi("75", "kalau", 4.9) - 0.15;
   const padam = b[75][0] + kataDi("75", "hidup", 8.14);
   if (t >= kamar && t < halaman) return <KilasKamar t={t} mulai={kamar} jadwal={J9} />;
-  if (t >= halaman && t < b["72h"][0] - 0.3) return <KilasHalaman t={t} mulai={halaman} jadwal={J9} teriak={b[72][1] + 9} keluar={b[72][1] + 1.5} />;
+  if (t >= halaman && t < b["72h"][0] - 0.3) return <KilasHalaman t={t} mulai={halaman} jadwal={J9} teriak={b[72][1] + 1.4} keluar={b[72][1] + 1.5} />;
   if (t >= b["72a"][0] - 0.2 && t < b["72d"][0] - 0.2) return <KilasMotif t={t} mulai={b["72a"][0] - 0.2} jadwal={J9} />;
   if (t >= b["72d"][0] - 0.2 && t < b["72g"][1] + 0.4) return <KilasHadang t={t} mulai={b["72d"][0] - 0.2} jadwal={J9} />;
   if (t >= b[73][0] - 0.2 && t < b[73][1] + 0.3) return <KilasHalaman t={t} mulai={b[73][0] - 0.2} jadwal={J9} teriak={teriak} keluar={keluar} />;

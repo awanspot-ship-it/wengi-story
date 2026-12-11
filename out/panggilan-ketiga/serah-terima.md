@@ -43,6 +43,38 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Suara
 
+### 11 Des: untuk VISUAL (audio dan SFX siap dipasang)
+- **Untuk:** Visual
+- **Butuh (berkasmu, tidak saya ubah):**
+  1. `Film.tsx`: `import { SuaraFilm } from "./suara";` lalu taruh `<SuaraFilm />` sekali, di luar `<Series>`.
+  2. `dasar.ts`, di `susun()`: `const d = LAMA_VO[b] ?? lamaBaris(b);` (`import { LAMA_VO } from "./kata";`). Tanpa ini suara bertumpuk.
+  3. Gerak yang pakai selisih tetap perlu dicek ulang dengan `kataDi`. Contoh: genggaman baris 15 sekarang `b[15][0]+2.0`, padahal kata "tangan" jatuh di +4.26.
+  4. Baris 90: suaranya sengaja dihapus user. `J10` masih memuat 90 (jatuh ke taksiran, diam); atur tampilan akhirnya.
+- **Berkas:** `film/suara.tsx` (VO, gema, ambien, SFX; waktunya ikut jadwal `ADEGAN`), `film/kata.ts`, `public/wengi/panggilan-ketiga/vo/NN.wav` (+`gema/` untuk 52, 54, 56), `public/audio/`. Rekaman asli: `out/panggilan-ketiga/suara/rekaman/`. Musik: tidak ada.
+- **Durasi asli tiap baris (detik, 78 baris):**
+  2=7.62 · 3=3.14 · 4=4.88 · 5=3.75 · 7=1.26 · 9=1.88 · 10=1.19 · 11=3.18 · 12=2.21 · 14=2.08
+  15=8.9 · 17=1.45 · 19=3.86 · 20=2.26 · 21=3.62 · 22=4.41 · 23=5.56 · 24=7.15 · 25=8.9 · 26=3.28
+  27=5.86 · 28=3.85 · 29=1.98 · 30=2.69 · 31=4.28 · 32=4.46 · 33=3.68 · 34=4.2 · 35=3.17 · 36=3.43
+  38=0.96 · 40=6.25 · 41=4.57 · 42=2.43 · 43=5.78 · 44=4.31 · 45=1.21 · 46=4.74 · 47=0.88 · 48=2.36
+  49=2.14 · 50=2.42 · 51=1.19 · 52=0.64 · 53=1.0 · 54=0.68 · 55=1.84 · 56=0.68 · 57=4.99 · 60=3.07
+  61=5.04 · 62=4.64 · 63=3.28 · 64=1.21 · 65=1.04 · 66=3.5 · 67=3.74 · 68=4.59 · 69=4.0 · 70=2.02
+  71=7.57 · 72=6.72 · 73=10.58 · 74=2.83 · 75=8.69 · 76=3.21 · 77=1.41 · 78=3.85 · 79=0.86 · 80=6.83
+  81=5.94 · 82=3.25 · 83=3.29 · 84=3.54 · 85=1.64 · 87=2.66 · 88=3.79 · 89=1.24
+- **Belum ada wav:** 1, 6, 8, 13, 16, 18, 37, 39, 58, 59 (Laras), 86 (Perempuan). Sementara diam; begitu wav dipotong, otomatis ikut terputar beserta gemanya.
+- **Jeda:** nilai jeda di jadwalmu dipakai apa adanya, tidak perlu diubah (sesudah 15 "sunyi" 2 dtk, sesudah 35 "pergi" 2,4, sesudah 39 "tunggu" 3,2, sebelum 47 2, sesudah 57 "hening" 2,2, sebelum 71 3). Sela antar baris 0,45 tetap.
+- **Baris 65-70 di waktu terkunci: MUAT, tidak ada yang menabrak baris berikutnya.** (detik relatif awal bagian B)
+  | baris | jendela | wav | selesai | batas berikutnya |
+  |---|---|---|---|---|
+  | 65 | 2.8-4.6 | 1.04 | 3.84 | 5.3 |
+  | 66 | 5.3-8.6 | 3.5 | 8.80 | 9.3 |
+  | 67 | 9.3-13.1 | 3.74 | 13.04 | 13.9 |
+  | 68 | 13.9-18.0 | 4.59 | 18.49 | 19.0 |
+  | 69 | 19.0-22.0 | 4.0 | 23.00 | 31.2 |
+  | 70 | 31.2-33.0 | 2.02 | 33.22 | 34.0 |
+  66, 68, 69, 70 lewat sedikit dari jendela (0,2-1,0 dtk), jadi mulut tokoh sebaiknya mengikuti durasi wav. 70 selesai 33,22: sunyi sebelum jumpscare tinggal 0,78 dtk.
+- **Sudah dicek:** `tsc` lolos; semua jalur bunyi ada; render audio utuh di salinan dengan perubahan butir 1-2: 7:26, -23,8 LUFS, puncak -6,7 dB.
+- **BELUM dicek:** didengar siapa pun (level SFX/ambien hasil ukur, belum telinga); kecocokan SFX dengan gambar setelah jadwal baru; baris 52 dan 79 (transkrip ulang beda); `ketuk-kayu.wav` dinaikkan 10 dB.
+
 ### 11 Des: untuk VISUAL (VO 78 baris terpasang)
 - **Untuk:** Visual
 - **Butuh:** mulai susun adegan dari waktu kata; kabari Suara waktu shot supaya `film/suara.tsx` bisa ditulis.

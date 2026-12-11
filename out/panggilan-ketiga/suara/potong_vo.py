@@ -121,3 +121,6 @@ print("\npotongan", len(LAMA), "total detik", round(sum(LAMA.values()), 1))
 print("belum ada:", [n for n in sorted(naskah) if str(n) not in LAMA])
 print("PERLU DICEK (transkrip potongan beda dari naskah):")
 for r in ragu: print(" ", r)
+
+import subprocess, sys, pathlib
+subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("buat_gema.py"))], check=True)

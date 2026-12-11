@@ -90,3 +90,5 @@ Dibuat kode (`out/kebun-cemara/suara/buat_sintetik.py`), bukan rekaman. Hanya pe
 - `sfx/napas/napas-sengal.wav`: Breathless Woman (ID 1345), detik 5-19. https://bigsoundbank.com/breathless-woman-s1345.html
 - `sfx/efek/denging.wav`: Tinnitus (ID 1388), 4 detik. Buatan komputer, disetujui user. https://bigsoundbank.com/tinnitus-s1388.html
 Ambien sekitar -30 LUFS. Asli di out/panggilan-ketiga/suara/unduhan-bsb/; dibuat dengan out/panggilan-ketiga/suara/potong_sfx.py.
+
+`sfx/pintu/ketuk-kayu.wav` dinaikkan +10 dB (11 Des) karena terlalu pelan.

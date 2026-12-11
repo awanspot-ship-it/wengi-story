@@ -1,0 +1,30 @@
+Panggilan Ketiga: Narator
+Suara: Charon (pria, pencerita). Satu pembicara. Simpan sebagai narator.wav
+
+=== GAYA ===
+A medium-low, warm male voice, clear and engaging, like a storyteller telling a ghost story to friends at night. NOT whispering and NOT hushed: normal projected volume with natural intensity. Never whisper at any point, not even for quiet moments: always a normal, full, projected speaking voice. Show tension with slower pace and lower pitch, never by whispering or breathy voice. Speak Indonesian with a soft, pleasant Central Javanese accent (gentle, smooth and unhurried, with the slightly drawn-out melodic intonation of Javanese speakers). Not the Banyumasan "ngapak" accent. Start right away in a tone of controlled unease, as if you just noticed something is wrong. Pace: slow and weighty on suspense sentences, tighter on short sentences. Leave a natural pause at every full stop and a longer pause between paragraphs. "..." means a short natural breath pause: never read it aloud. You are the narrator, calm and flat with a faint chill. "Ia sudah menjawab" is cold and final. The very last paragraph is plain and matter-of-fact. Read the text exactly as written, do not add any words, and read every paragraph even when it repeats.
+
+=== TEKS ===
+Di Desa Karangsari namamu dipanggil tiga kali selepas magrib jangan dijawab.
+
+Dua puluh tahun Sumirah menaati pantangan itu.
+
+Ia sudah menjawab.
+
+Belimbing di belakang rumah itu berbuah ranum.
+
+Bayi itu lahir. Tidak ada tangis. Dan tangan yang menggenggam pergelangannya sedingin air sumur.
+
+Tangannya masih dingin seperti baru lepas dari genggaman.
+
+Malam kedua ia tahu persis siapa yang akan datang.
+
+Dingin dari jendela turun ke lehernya. Bantal itu tidak membuat apa pun lebih sunyi.
+
+Panggilan ketiga tidak datang. Hanya sesuatu yang menunggu sampai pagi.
+
+Laras dan bayinya dikuburkan sebelum matahari naik. Pak Lurah dibawa petugas dari kecamatan.
+
+Ia sudah menjawab.
+
+Kisah ini fiksi.

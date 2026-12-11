@@ -11,43 +11,62 @@ for l in (D.parent / "naskah.md").read_text(encoding="utf-8").splitlines():
         baris[int(no)] = (tokoh, teks, gaya.strip())
 assert sorted(baris) == list(range(1, 91)), "nomor baris tidak lengkap"
 
-UMUM = ("Speak Indonesian. The text contains only lines to be spoken, one line per paragraph. "
-        "Read every paragraph exactly as written, in order, even when the same words repeat. Do not add, skip or merge anything. "
-        'Leave a clear pause of about two seconds between paragraphs. "..." means a short breath pause: never read it aloud. ')
+# Blok GAYA mengikuti template references/gaya-ai-studio.md: satu paragraf per tokoh.
+TANPA_BISIK = ("NOT whispering and NOT hushed: normal projected volume with natural intensity. Never whisper at any point, not even for quiet moments: "
+               "always a normal, full, projected speaking voice. Show tension with slower pace and lower pitch, never by whispering or breathy voice. ")
+JAWA = ('Speak Indonesian with a soft, pleasant Central Javanese accent (gentle, smooth and unhurried, with the slightly drawn-out melodic intonation of Javanese speakers). '
+        'Not the Banyumasan "ngapak" accent. ')
+JEDA = 'Leave a natural pause at every full stop and a longer pause between paragraphs. "..." means a short natural breath pause: never read it aloud. '
+TUTUP = "Read the text exactly as written, do not add any words, and read every paragraph even when it repeats."
+
+def gaya(suara, bisik, logat, awal, tempo, tokoh):
+    return f"{suara} {bisik}{logat}Start right away {awal}. Pace: {tempo}. {JEDA}{tokoh} {TUTUP}"
 
 def no_dari(tokoh): return [n for n in sorted(baris) if baris[n][0] == tokoh]
 meniru = [52, 54, 56]
 
 BLOK = [
- ("narator", "NARATOR", "Charon", "pria, pencerita", no_dari("NARATOR"),
-  "A medium-low male storyteller voice with a soft Central Javanese accent (not Banyumasan ngapak). Calm, flat and slow, with a cold edge, telling a village ghost story. Normal projected volume, no whispering. The last paragraph is plain and matter-of-fact."),
- ("sumirah", "SUMIRAH", "Sulafat", "wanita 43, alto tenang dan hangat", sorted(no_dari("SUMIRAH") + meniru),
-  "A calm, warm alto voice of a 43-year-old Javanese village midwife with a refined Javanese accent. Restrained and sparing. Tension is shown by a slower, lower delivery. Her mood changes from paragraph to paragraph: follow the direction list below. The three paragraphs that say only \"Bayu...\" are different: a soft, eerie, toneless whisper, still clearly audible, as if something is imitating her."),
- ("bayu", "BAYU", "Leda", "anak laki-laki 9 tahun, nyaring tipis", no_dari("BAYU"),
-  "A 9-year-old Javanese village boy: thin, high, small voice, innocent, short sentences. Never sounds like an adult acting cute."),
- ("warsi", "WARSI", "Gacrux", "nenek 62, serak gemetar", no_dari("WARSI"),
-  "A 62-year-old Javanese village woman, a traditional birth attendant. Old, hoarse, trembling voice with a thick Javanese accent. Halting sentences, frightened and guilty."),
- ("darmo", "DARMO", "Algenib", "pria 52, bariton berat", no_dari("DARMO"),
-  "A 52-year-old Javanese village head. Heavy baritone, refined Javanese accent, authoritative. Friendly on the surface, threatening underneath. Mostly quiet and controlled. Only the paragraph that begins \"Lepas!\" is a terrified shout, and the last paragraph is broken and weak, sobbing."),
- ("laras", "LARAS", "Achernar", "hantu gadis 17, rendah dan dingin", [n for n in no_dari("LARAS") if n not in meniru],
-  "The ghost of a 17-year-old girl. Very low, cold, almost toneless voice, slow, no clear accent. A whisper is allowed but every word must stay clearly audible. No echo or effects: record dry."),
- ("perempuan", "PEREMPUAN", "Vindemiatrix", "perempuan tua di luar pintu", no_dari("PEREMPUAN"),
-  "An old Javanese woman calling from outside a door at night. Old, hoarse, slow. The three calls sound the same, patient and unnatural. Record dry, no effects."),
+ ("narator", "NARATOR", "Charon", "pria, pencerita", no_dari("NARATOR"), gaya(
+  "A medium-low, warm male voice, clear and engaging, like a storyteller telling a ghost story to friends at night.", TANPA_BISIK, JAWA,
+  "in a tone of controlled unease, as if you just noticed something is wrong", "slow and weighty on suspense sentences, tighter on short sentences",
+  'You are the narrator, calm and flat with a faint chill. "Ia sudah menjawab" is cold and final. The very last paragraph is plain and matter-of-fact.')),
+ ("sumirah", "SUMIRAH", "Sulafat", "wanita 43, alto tenang dan hangat", sorted(no_dari("SUMIRAH") + meniru), gaya(
+  "A calm, warm alto female voice, a 43-year-old village midwife who speaks little and holds herself together.",
+  'Normal projected volume. Never whisper, with ONE exception: the three paragraphs that say only "Bayu..." are a soft, eerie, toneless whisper, still clearly audible, as if something is imitating her. Everywhere else show tension with slower pace and lower pitch. ', JAWA,
+  "quietly stunned, as if she just heard a voice that should be gone", "unhurried and restrained, firmer on short commands",
+  'She is gentle and warm with her son ("Nak"), flat and sharp when questioning Mbok Warsi and Pak Lurah, panicked but held in when she says "Jangan jawab Nak", loud and breaking only on "Laras! Aku di sini!", and low and devastated when she admits she heard the girl and stayed silent.')),
+ ("bayu", "BAYU", "Leda", "anak laki-laki 9 tahun, nyaring tipis", no_dari("BAYU"), gaya(
+  "A 9-year-old village boy: a thin, high, small child's voice, innocent, never like an adult imitating a child.", TANPA_BISIK, JAWA,
+  "scared but quiet, holding a pillow", "simple and short, like a real child",
+  'Some lines are sleepy. "Iya Bu. Saya datang." is flat and distant, as if talking in his sleep. "Bu itu bukan orang." is frightened.')),
+ ("warsi", "WARSI", "Gacrux", "nenek 62, serak gemetar", no_dari("WARSI"), gaya(
+  "A 62-year-old village woman, a traditional birth attendant, with an old, hoarse, trembling voice.", TANPA_BISIK,
+  'Speak Indonesian with a thick Central Javanese village accent. Not the Banyumasan "ngapak" accent. ',
+  "nervous, as if she has just seen something she hoped was buried", "slow and halting, rushed when she is frightened",
+  "She begs and evades at first, panics when she shouts to stop the digging, then breaks down crying as she confesses. Her last line about Ningsih is soft and sorrowful.")),
+ ("darmo", "DARMO", "Algenib", "pria 52, bariton berat", no_dari("DARMO"), gaya(
+  "A 52-year-old village head with a heavy, calm baritone, authoritative.", TANPA_BISIK, JAWA,
+  "friendly on the surface with a threat underneath", "slow and controlled, never in a hurry",
+  'He sounds polite while threatening, colder each time. Only "Lepas! Siapa itu?!" is a terrified shout. The last paragraph is weak and broken, sobbing.')),
+ ("laras", "LARAS", "Achernar", "hantu gadis 17, rendah dan dingin", [n for n in no_dari("LARAS") if n not in meniru], gaya(
+  "The ghost of a 17-year-old girl: a very low, cold, almost toneless female voice.",
+  'The calls "Mirah..." are whispered, and a whisper is allowed elsewhere, but every word must stay clearly audible. Record dry, with no echo or effects. ',
+  "Speak Indonesian with no noticeable regional accent. ",
+  "calling from far outside a door at night", "very slow",
+  "Each call of the name comes closer and longer than the one before. The lines about her baby and the cold are hoarse and faint.")),
+ ("perempuan", "PEREMPUAN", "Vindemiatrix", "perempuan tua di luar pintu", no_dari("PEREMPUAN"), gaya(
+  "An old village woman with a hoarse, slow voice.", TANPA_BISIK + "Record dry, with no echo or effects. ", JAWA,
+  "calling from outside a door at night", "slow and patient",
+  "The three calls sound exactly the same, unnaturally patient.")),
 ]
 
-# arahan per paragraf (dari kolom gaya naskah, tanpa kata efek yang dibuat saat edit)
-EN = {1:"whisper, cold",6:"whisper, closer",8:"hoarse",13:"faint, quivering",16:"cold",18:"faint",37:"cold",39:"drawn out",58:"hoarse",59:"hoarse, faint"}
-
 kartu, semua = [], []
-for kunci, nama, suara, ket, nomor, gaya in BLOK:
+for kunci, nama, suara, ket, nomor, gaya_tokoh in BLOK:
     semua += nomor
-    arahan = []
-    for i, n in enumerate(nomor, 1):
-        g = EN.get(n) or baris[n][2]
-        g = re.sub(r",?\s*(bergaung|suara Sumirah)\s*,?", " ", g).strip(" ,")
-        arahan.append(f"{i}. {g}")
-    gaya_penuh = (UMUM + gaya + "\n\nDirection per paragraph (Indonesian notes, never read them aloud):\n" + "\n".join(arahan))
     teks = "\n\n".join(re.sub(r",\s*", " ", baris[n][1]) for n in nomor)
+    berkas = D / f"naskah-ai-studio-bersih-{kunci}.txt"
+    berkas.write_text(f"Panggilan Ketiga: {nama.title()}\nSuara: {suara} ({ket}). Satu pembicara. Simpan sebagai {kunci}.wav\n\n=== GAYA ===\n{gaya_tokoh}\n\n=== TEKS ===\n{teks}\n", encoding="utf-8")
+    gaya_penuh, teks = [x.strip() for x in re.split(r"=== (?:GAYA|TEKS) ===", berkas.read_text(encoding="utf-8"))[1:]]
     rinci = "".join(f"<tr><td>{n}</td><td>{html.escape(baris[n][1])}</td><td>{html.escape(baris[n][2])}</td></tr>" for n in nomor)
     kartu.append(f"""<section id="{kunci}">
 <h2>{nama.title()} <small>{len(nomor)} baris</small></h2>
@@ -70,7 +89,7 @@ button{{float:right;background:#8c2f25;color:#fff;border:0;border-radius:6px;pad
 label{{display:block;margin-top:14px;overflow:hidden;font-weight:600}}table{{border-collapse:collapse;font-size:14px}}td{{border-top:1px solid #3a332d;padding:4px 8px;vertical-align:top}}
 </style><h1>Panggilan Ketiga: halaman rekam</h1>
 <p>Google AI Studio, mode satu pembicara. Satu tokoh = satu kali generate = satu berkas wav. Tempel GAYA di kolom gaya, TEKS di kolom teks.</p>
-<ul><li>Dengarkan dulu: jumlah ucapan harus sama dengan jumlah baris, tanpa nomor atau catatan yang ikut terbaca.</li>
+<ul><li>Dengarkan dulu: jumlah ucapan harus sama dengan jumlah baris, tanpa kata tambahan.</li>
 <li>Rekam kering, tanpa gema atau musik. Gema dan jeda panjang saya buat saat edit.</li>
 <li>Kalau satu baris jelek, generate ulang satu tokoh itu, atau kirim baris itu saja dengan nama <code>tokoh-nomor.wav</code>.</li></ul>
 <nav>{nav}</nav>{''.join(kartu)}

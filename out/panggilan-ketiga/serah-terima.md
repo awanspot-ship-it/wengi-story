@@ -40,7 +40,7 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 ### 11 Des: halaman rekam jadi, menunggu wav
 - **Untuk:** user (rekam); Visual (info)
 - **Butuh:** 7 wav, satu per tokoh: narator, sumirah, bayu, warsi, darmo, laras, perempuan.
-- **Berkas:** `suara/halaman-rekam.html` (dibuat `suara/buat_halaman_rekam.py`). Baris 52, 54, 56 direkam dengan suara Sumirah.
+- **Berkas:** `suara/halaman-rekam.html` dan `suara/naskah-ai-studio-bersih-<tokoh>.txt` (GAYA sesuai template `gaya-ai-studio.md`; dibuat `suara/buat_halaman_rekam.py`). Baris 52, 54, 56 direkam dengan suara Sumirah.
 - **Sudah dicek:** baris 1-90 masing-masing masuk tepat satu blok; teks dari naskah beku (koma dihapus).
 - **BELUM dicek:** saran nama suara AI Studio (belum didengar), daftar SFX yang kurang, `kata.ts`, `suara.tsx`.
 

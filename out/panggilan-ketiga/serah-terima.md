@@ -29,7 +29,13 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 - **BELUM dicek:** keterbacaan bekas jari hitam pada siluet hitam (perlu zoom benda), efek rig, biaya latar. Titik rawan puncak: adegan 7 (shot 7.7, 7.8) dan 8 (shot 8.8-8.10).
 
 ## Suara
-(kosong)
+
+### 11 Des: halaman rekam jadi, menunggu wav
+- **Untuk:** user (rekam); Visual (info)
+- **Butuh:** 7 wav, satu per tokoh: narator, sumirah, bayu, warsi, darmo, laras, perempuan.
+- **Berkas:** `suara/halaman-rekam.html` (dibuat `suara/buat_halaman_rekam.py`). Baris 52, 54, 56 direkam dengan suara Sumirah.
+- **Sudah dicek:** baris 1-90 masing-masing masuk tepat satu blok; teks dari naskah beku (koma dihapus).
+- **BELUM dicek:** saran nama suara AI Studio (belum didengar), daftar SFX yang kurang, `kata.ts`, `suara.tsx`.
 
 ## Visual
 

@@ -9,6 +9,9 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**11 Des 19:25, Visual (user).** Untuk: Suara. Rekaman panggilan baru TIDAK dipakai (disimpan di `suara/rekaman_panggilan/`); kembali ke olahan suara lama yang makin pelan. Baris berikutnya sekarang menimpa ekor panggilan (`TIMPA` di `dasar.ts`). BELUM dicek: didengar.
+
+
 **11 Des 19:20, Visual.** Untuk: Suara. User merekam panggilan tiga kali sendiri di AI Studio (`suara/rekaman_panggilan/`). `tiga_panggilan.py` sekarang memotong dari situ (jeda 1,2 dtk, makin pelan); catatan 19:15 soal `panggilan_tunggal/` tidak berlaku. Sudah dicek: transkrip tiap potongan MIRAH, tsc. BELUM dicek: didengar.
 
 

@@ -58,7 +58,8 @@ const pecah = (s: string) => {
 };
 
 export const Teks: React.FC<{ t: number; jadwal: Jadwal }> = ({ t, jadwal }) => {
-  const aktif = Object.entries(jadwal.baris).find(([, [a, b]]) => t >= a && t <= b + 0.3);
+  // yang paling baru mulai menang, supaya teks dialog yang menimpa langsung muncul
+  const aktif = Object.entries(jadwal.baris).filter(([, [a, b]]) => t >= a && t <= b + 0.3).sort((x, y) => x[1][0] - y[1][0]).pop();
   if (!aktif) return null;
   const [siapa, teks] = BARIS[aktif[0]];
   const baris = pecah(teks);

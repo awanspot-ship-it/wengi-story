@@ -144,6 +144,9 @@ export const lamaBaris = (no: Nomor) => {
 export type Nomor = number | string; // sisipan: "4a", "27b", ...
 export type Butir = Nomor | { jeda: number; nama?: string };
 export type Jadwal = { lama: number; baris: Record<string, [number, number]>; titik: Record<string, number> };
+// panggilan ditimpa: baris berikutnya masuk sekian detik SEBELUM wav panggilan habis (wavnya tetap bunyi sampai selesai)
+const TIMPA: Record<string, number> = { "1": 0.6, "6": 0.65, "8": 0.1, "52": 0.65, "54": 0.65, "56": 0.3 };
+
 export const susun = (butir: Butir[], sela = 0.45): Jadwal => {
   let t = 0;
   const baris: Jadwal["baris"] = {};
@@ -151,8 +154,9 @@ export const susun = (butir: Butir[], sela = 0.45): Jadwal => {
   for (const b of butir) {
     if (typeof b !== "object") {
       const d = LAMA_VO[b] ?? lamaBaris(b);
-      baris[b] = [+t.toFixed(2), +(t + d).toFixed(2)];
-      t += d + sela;
+      const timpa = TIMPA[b];
+      baris[b] = [+t.toFixed(2), +(t + d - (timpa ?? 0)).toFixed(2)];
+      t += timpa === undefined ? d + sela : d - timpa;
     } else {
       if (b.nama) titik[b.nama] = +t.toFixed(2);
       t += b.jeda;

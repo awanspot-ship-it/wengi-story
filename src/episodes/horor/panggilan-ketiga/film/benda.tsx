@@ -119,50 +119,6 @@ export const Gundukan: React.FC<{ x: number; y: number; lebar: number }> = ({ x,
 // ===== tampak dekat (ruang layar) =====
 const Redupkan: React.FC<{ a?: number }> = ({ a = 0.72 }) => <rect width={1920} height={1080} fill="#02030a" opacity={a} />;
 
-// lengan dekat dengan bekas jari hitam; naik 0..1 = dari pergelangan sampai siku
-export const LenganDekat: React.FC<{ naik?: number; anak?: boolean; kain?: string; gelang?: number; telapak?: boolean }> = ({ naik = 0, anak = false, kain = "#1c3f44", gelang = 0 }) => {
-  const kulit = "#8a5c42";
-  const s = anak ? 0.82 : 1;
-  return (
-    <g>
-      <Redupkan />
-      <g transform={`translate(960 520) scale(${s}) rotate(-8)`}>
-        <path d="M -900 -120 L -430 -112 L -430 138 L -900 190 Z" fill={kain} />
-        <path d="M -440 -108 C -200 -96 80 -70 240 -62 C 300 -92 360 -108 430 -100 C 480 -96 500 -76 500 -62 L 640 -86 C 668 -90 672 -62 648 -54 L 520 -28 L 690 -30 C 716 -30 716 0 690 2 L 522 6 L 668 30 C 692 36 684 62 660 58 L 505 42 L 600 76 C 622 86 610 108 588 102 C 520 84 470 92 420 100 C 340 112 280 82 240 66 C 60 82 -200 118 -440 132 Z" fill={kulit} />
-        <path d="M -440 60 C -150 76 80 40 240 40 L 240 66 C 60 82 -200 118 -440 132 Z" fill="#000" opacity={0.25} />
-        {/* lima jari hitam melingkari pergelangan, lalu merambat ke siku */}
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path key={i} d={`M ${200 - i * 6} ${-62 + i * 31} C ${150 - i * 10} ${-66 + i * 31} ${100 - i * 14} ${-50 + i * 28} ${92 - i * 8} ${-46 + i * 27}`} stroke="#09070b" strokeWidth={22} strokeLinecap="round" fill="none" />
-        ))}
-        <path d="M 208 -66 C 232 -20 232 20 208 70" stroke="#09070b" strokeWidth={34} strokeLinecap="round" fill="none" />
-        {naik > 0 ? (
-          <g stroke="#0b080d" fill="none" strokeLinecap="round">
-            <path d={`M 190 -4 C 100 ${-16} ${200 - 380 * naik} -30 ${190 - 590 * naik} -10`} strokeWidth={54} opacity={0.92} />
-            <path d={`M 150 30 C 40 50 ${180 - 400 * naik} 40 ${170 - 560 * naik} 58`} strokeWidth={30} opacity={0.85} />
-            {Array.from({ length: Math.round(naik * 9) }, (_, i) => (
-              <path key={i} d={`M ${120 - i * 62} ${i % 2 ? -22 : 20} l -34 ${i % 2 ? -44 : 46} l -26 ${i % 2 ? -8 : 10}`} strokeWidth={7} />
-            ))}
-          </g>
-        ) : null}
-        {gelang > 0 ? <g opacity={gelang}><Gelang x={470} y={0} r={46} manik={13} /></g> : null}
-      </g>
-    </g>
-  );
-};
-
-// lengan bersih (adegan 10)
-export const LenganBersih: React.FC = () => (
-  <g>
-    <Redupkan a={0.6} />
-    {[{ y: 380, s: 1, kain: "#2b4d4f" }, { y: 700, s: 0.72, kain: "#dedbd0" }].map((l) => (
-      <g key={l.y} transform={`translate(960 ${l.y}) scale(${l.s})`}>
-        <path d="M -900 -110 L -430 -104 L -430 130 L -900 180 Z" fill={l.kain} />
-        <path d="M -440 -100 C -200 -88 80 -66 240 -60 C 330 -96 420 -104 500 -66 L 650 -74 C 676 -76 676 -48 652 -44 L 530 -26 L 680 -22 C 706 -20 704 8 680 8 L 530 10 L 650 34 C 674 42 664 66 642 60 L 500 44 C 430 98 340 104 240 62 C 60 78 -200 110 -440 124 Z" fill="#a47254" />
-      </g>
-    ))}
-  </g>
-);
-
 // tanah galian dari atas: tulang besar, tulang sangat kecil, gelang
 export const GaliDekat: React.FC<{ singkap: number }> = ({ singkap }) => (
   <g>
@@ -198,7 +154,6 @@ export const DuaGelang: React.FC<{ dekat: number }> = ({ dekat }) => (
     <Redupkan a={0.55} />
     {[-1, 1].map((sisi) => (
       <g key={sisi} transform={`translate(${960 + sisi * (330 - 140 * dekat)} 520)`}>
-        <path d="M -130 70 C -100 10 100 10 130 70 C 100 150 -100 150 -130 70 Z" fill={sisi < 0 ? "#a47254" : "#6a5a48"} />
         <Gelang x={0} y={30} r={104} manik={25} />
       </g>
     ))}

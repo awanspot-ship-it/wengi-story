@@ -4,7 +4,7 @@ import { P } from "../gestur";
 import { TanganLaras } from "../TanganLaras";
 import { WajahKejut } from "../WajahKejut";
 import { BAYU, DARMO, Orang, Pose, SUMIRAH, Titik, WARSI } from "../tokoh";
-import { DuaGelang, GaliDekat, Gelang, Gundukan, LenganBersih, Lubang, Pintu, Selimut, TasMeja, Teplok } from "./benda";
+import { DuaGelang, GaliDekat, Gelang, Gundukan, Lubang, Pintu, Selimut, TasMeja, Teplok } from "./benda";
 import { campur, fase, halus, Jadwal, ke, L, susun } from "./dasar";
 import { kataDi, LAMA_VO } from "./kata";
 import { Bidik, bicara, Cahaya, kamera, Kabut, Panggung, useDetik } from "./panggung";
@@ -171,7 +171,7 @@ export const Adegan8: React.FC = () => {
           </g>
         ) : null}
         {t > 24.8 && t < 32.8 ? <TanganLaras pangkal={[430, 700]} pergelangan={tangan.p} arah={tangan.arah} lengkung={tangan.lengkung} t={T} /> : null}
-        <Orang spek={SUMIRAH} pose={sum} x={sx} y={POS.sumirah.y} s={POS.sumirah.s} arah={-1} mulut={bicara(T, J8, 62, 64, 67, 69)} {...u} />
+        <Orang spek={SUMIRAH} bekas={0.9} pose={sum} x={sx} y={POS.sumirah.y} s={POS.sumirah.s} arah={-1} mulut={bicara(T, J8, 62, 64, 67, 69)} {...u} />
         <Orang spek={BAYU} pose={t < 19 ? P.bLampu : { ...P.bLampu, kepala: -10, bahu: 0.4 }} x={POS.bayu.x} y={POS.bayu.y} s={POS.bayu.s} arah={-1} lampu={lampu} {...u} rim="#c98a45" />
         <Kabut t={T} y={POS.sumirah.y + 20} warna="#8fa0d8" a={0.4} v={26} />
       </g>
@@ -213,7 +213,7 @@ export const Adegan9: React.FC = () => {
         <Pintu warna="#15161c" />
         <Teplok x={1190} y={615} t={t} nyala={0.5} r={240} />
         <Orang spek={BAYU} pose={{ lesehan: 1, tangan: [30, -22], tangan2: [24, -24], kepala: -8 }} x={430} y={790} s={S} arah={1} mulut={bicara(t, J9, 76)} {...u} />
-        <Orang spek={SUMIRAH} pose={{ duduk: 1, tangan: [30, -12], tangan2: [22, -14], kepala: t > b[77][0] ? 18 : -6 }} x={700} y={LANTAI} s={S} arah={t > b[77][0] - 0.2 ? -1 : 1} mulut={bicara(t, J9, 77)} {...u} />
+        <Orang spek={SUMIRAH} bekas={0.9} pose={{ duduk: 1, tangan: [30, -12], tangan2: [22, -14], kepala: t > b[77][0] ? 18 : -6 }} x={700} y={LANTAI} s={S} arah={t > b[77][0] - 0.2 ? -1 : 1} mulut={bicara(t, J9, 77)} {...u} />
       </Panggung>
     );
   }
@@ -251,14 +251,14 @@ export const Adegan9: React.FC = () => {
       <Cahaya x={2060} y={800} r={280} t={t} a={0.9} />
       <Orang spek={WARSI} pose={w} x={wx} y={865} s={1.04} arah={lari > 0 ? -1 : 1} mulut={bicara(t, J9, 71, 72, "72h", "72i", 79)} {...u} />
       <Orang spek={DARMO} pose={{ ...P.dTerduduk, kepala: t > b[80][0] ? 14 : 24 }} x={1450} y={908} s={1.18} arah={1} mulut={bicara(t, J9, 80)} {...u} />
-      <Orang spek={SUMIRAH} pose={s} x={1950} y={958} s={1.3} arah={-1} mulut={bicara(t, J9, 74, 75, 78, "80a")} {...u} />
+      <Orang spek={SUMIRAH} bekas={0.9} pose={s} x={1950} y={958} s={1.3} arah={-1} mulut={bicara(t, J9, 74, 75, 78, "80a")} {...u} />
       <Orang spek={BAYU} pose={P.bLampu} x={2140} y={1004} s={1.4} arah={-1} lampu={0.9} {...u} rim="#c98a45" />
     </Panggung>
   );
 };
 
 // ================= 10: pagi pemakaman, lalu panggilan baru =================
-export const J10 = susun([{ jeda: 1.2 }, 81, "81a", "81b", { jeda: 1.6, nama: "lengan" }, 82, 83, { jeda: 1.2, nama: "malam" }, { jeda: 1 }, 84, 85, { jeda: 1.2 }, 86, 87, 88, { jeda: 3, nama: "pergi" }, 89, { jeda: 2.2, nama: "tutup" }, { jeda: 1 }, 90, { jeda: 2 }]);
+export const J10 = susun([{ jeda: 1.2 }, 81, "81a", "81b", { jeda: 3, nama: "lengan" }, 82, 83, { jeda: 1.2, nama: "malam" }, { jeda: 1 }, 84, 85, { jeda: 1.2 }, 86, 87, 88, { jeda: 3, nama: "pergi" }, 89, { jeda: 2.2, nama: "tutup" }, { jeda: 1 }, 90, { jeda: 2 }]);
 
 const NenekDiCelah: React.FC<{ t: number; a: number }> = ({ t, a }) => (
   <g opacity={a}>
@@ -289,14 +289,15 @@ export const Adegan10: React.FC = () => {
     return (
       <Panggung latar="L6_pagi" waktu="pagi" t={t} jadwal={J10} masuk={1} keluar={0} bidik={[
         { t: 0, cx: 1500, cy: 640, z: 1.15, dorong: 0.02 },
+        { t: J10.titik.lengan + 0.6, cx: 1840, cy: 770, z: 2.8, dorong: 0.02 },
         { t: b[82][0] - 0.3, cx: 1260, cy: 720, z: 2.3 },
         { t: b[83][0] - 0.3, cx: 1750, cy: 700, z: 2.3 },
-      ]} atas={t > J10.titik.lengan - 0.2 && t < b[82][0] - 0.3 ? <LenganBersih /> : undefined}>
+      ]}>
         <Gundukan x={1470} y={890} lebar={230} />
         <Gundukan x={1620} y={930} lebar={110} />
         <Orang spek={WARSI} pose={{ ...P.wSimpuh, kepala: t > b[82][0] ? 8 : 20 }} x={1240} y={915} s={1.18} arah={1} mulut={bicara(t, J10, 82)} {...u} />
-        <Orang spek={SUMIRAH} pose={t > b[83][0] ? { ...tunduk, kepala: 14 } : tunduk} x={1790} y={920} s={1.2} arah={-1} mulut={bicara(t, J10, 83)} {...u} />
-        <Orang spek={BAYU} pose={{ tangan: [10, 8], kepala: 12 }} x={1910} y={945} s={1.25} arah={-1} {...u} />
+        <Orang spek={SUMIRAH} pose={t > b[83][0] ? { ...tunduk, kepala: 14 } : tunduk} x={1790} y={920} s={1.2} arah={-1} bekas={0.9 * (1 - ke(t, J10.titik.lengan + 1.3, J10.titik.lengan + 2.4))} mulut={bicara(t, J10, 83)} {...u} />
+        <Orang spek={BAYU} pose={{ tangan: [10, 8], kepala: 12 }} x={1910} y={945} s={1.25} arah={-1} bekas={0.45 * (1 - ke(t, J10.titik.lengan + 1.3, J10.titik.lengan + 2.4))} {...u} />
       </Panggung>
     );
   }

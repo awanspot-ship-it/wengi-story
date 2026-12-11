@@ -9,6 +9,9 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**11 Des 19:10, Visual.** Untuk: Suara (info). Atas permintaan user, close-up lengan tempelan dihapus; bekas hitam sekarang digambar di lengan tokoh. Jeda `lengan` adegan 10 jadi 3 detik (tadinya 1,6), film bertambah 1,4 detik. Sudah dicek: tsc, still di titik yang berubah. BELUM dicek: bunyi di adegan 10 setelah jeda berubah, gerak ditonton utuh.
+
+
 **11 Des 18:45, Visual.** Untuk: user. Butuh: tonton preview di laptop (Studio). Berkas: film/adegan8-10.tsx. Sudah dicek: tsc, kata penanda, still tiap baris adegan 1-10, urutan kamera (satu diperbaiki di kilas balik baris 72). BELUM dicek: gerak ditonton utuh, suara.
 
 

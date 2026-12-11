@@ -2,9 +2,9 @@ import React from "react";
 import { Laras } from "../Hantu";
 import { P } from "../gestur";
 import { BAYU, DARMO, Orang, Pose, SUMIRAH, TETANGGA } from "../tokoh";
-import { KelambuDipan, Koper, LenganDekat, Pintu, Selimut, Teplok } from "./benda";
+import { KelambuDipan, Koper, Pintu, Selimut, Teplok } from "./benda";
 import { campur, fase, ke, L, susun } from "./dasar";
-import { kataDi } from "./kata";
+
 import { bicara, Cahaya, Panggung, useDetik } from "./panggung";
 import { KilasSenter } from "./sisipan";
 import { BayangJendela, LANTAI, S, umum } from "./rumah";
@@ -60,7 +60,7 @@ export const Adegan4: React.FC = () => {
       { t: b["35e"][0] - 0.2, ...Tg, z: 3.0 },
       { t: b["35e"][0] + 1.2, ...Sm, z: 3.0, dorong: 0.03 },
     ]}>
-      <Orang spek={SUMIRAH} pose={s} x={sx} y={925} s={1.2} arah={1} mulut={bicara(t, J4, 29, 31, 33, "35b")} {...u} />
+      <Orang spek={SUMIRAH} bekas={0.6} pose={s} x={sx} y={925} s={1.2} arah={1} mulut={bicara(t, J4, 29, 31, 33, "35b")} {...u} />
       {tetangga ? (
         <Orang spek={TETANGGA} pose={tg} x={tx} y={930} s={1.2} arah={-1} mulut={bicara(t, J4, "35a", "35c", "35e")} {...u} />
       ) : (
@@ -88,7 +88,6 @@ export const Adegan5: React.FC = () => {
   const bangun = ke(t, b[41][0] - 0.8, b[41][0]);
   const bayu: Pose = campur({ lesehan: 1, tangan: [30, -20], tangan2: [24, -22], kepala: 30, condong: -10 }, { lesehan: 1, tangan: [30, -22], tangan2: [24, -24], kepala: -8 }, bangun);
   const pagi = ke(t, J5.titik.pagi, J5.titik.pagi + 2);
-  const dekat = t > b[40][0] + kataDi("40", "bantal", 3.2) - 0.15 && t < b[40][1];
   return (
     <Panggung latar="L1_malam" waktu="malam" t={t} jadwal={J5} terang={1.12} bidik={[
       { t: 0, cx: 1280, cy: 560, z: 1.1, dorong: 0.014 },
@@ -101,7 +100,6 @@ export const Adegan5: React.FC = () => {
       { t: b[42][0] - 0.3, cx: 570, cy: 660, z: 1.9 },
       { t: b[43][0] - 0.3, cx: 1100, cy: 560, z: 1.15, dorong: 0.018 },
     ]} atas={<>
-      {dekat ? <LenganDekat kain="#2c6b66" naik={0.62} /> : null}
       {pagi > 0 ? <rect width={1920} height={1080} fill="#f4ecd6" opacity={pagi * 0.9} /> : null}
     </>}>
       {bayang > 0 ? <BayangJendela t={t} a={bayang * 0.85} leher={leher} /> : null}
@@ -111,7 +109,7 @@ export const Adegan5: React.FC = () => {
       <KelambuDipan t={t} geser={1} a={0.18} />
       <Orang spek={BAYU} pose={bayu} x={390} y={790} s={S} arah={1} mulut={bicara(t, J5, 41)} {...u} />
       <Selimut x={380} y={786} lebar={190} naik={1 - bangun} />
-      <Orang spek={SUMIRAH} pose={s} x={660} y={LANTAI} s={S} arah={t > b[41][0] - 0.2 && t < b[43][0] ? -1 : 1} mulut={bicara(t, J5, 38, 42)} {...u} />
+      <Orang spek={SUMIRAH} bekas={0.75} pose={s} x={660} y={LANTAI} s={S} arah={t > b[41][0] - 0.2 && t < b[43][0] ? -1 : 1} mulut={bicara(t, J5, 38, 42)} {...u} />
     </Panggung>
   );
 };
@@ -153,7 +151,7 @@ export const Adegan6: React.FC = () => {
       <Koper x={612} y={762} s={0.9} />
       <Koper x={905} y={766} s={0.8} />
       <Orang spek={BAYU} pose={bayu} x={700} y={760} s={0.8} arah={1} mulut={bicara(t, J6, 50)} {...u} />
-      <Orang spek={SUMIRAH} pose={s} x={820} y={758} s={0.8} arah={t >= b[51][0] - 0.3 ? -1 : 1} mulut={bicara(t, J6, 45, 47, 48, 51)} {...u} />
+      <Orang spek={SUMIRAH} bekas={0.75} pose={s} x={820} y={758} s={0.8} arah={t >= b[51][0] - 0.3 ? -1 : 1} mulut={bicara(t, J6, 45, 47, 48, 51)} {...u} />
       <Orang spek={DARMO} pose={d} x={1130} y={885} s={1.08} arah={-1} mulut={bicara(t, J6, 44, 46, 49)} {...u} />
     </Panggung>
   );
@@ -184,7 +182,6 @@ export const Adegan7: React.FC = () => {
   const muncul = ke(t, hening + 0.6, hening + 2);
   const bayang = ke(t, b[52][0] - 0.2, b[52][0] + 0.8) * (1 - muncul);
   const garis = ke(t, 0.2, 1.4) * (1 - ke(t, b[53][0], b[53][0] + 0.5));
-  const tanganKecil = t > b[59][0] + 2.4 && t < b[59][1] + 0.6;
   return (
     <Panggung latar="L1_malam" waktu="malam" t={t} jadwal={J7} terang={1.05} bidik={[
       { t: 0, cx: 1840, cy: 720, z: 2.4, dorong: 0.02 },
@@ -198,8 +195,9 @@ export const Adegan7: React.FC = () => {
       { t: hening + 0.6, cx: 640, cy: 620, z: 1.45, dorong: 0.02 },
       { t: b[58][0] - 0.1, cx: 470, cy: 560, z: 2.0, dorong: 0.02 },
       { t: b[59][0] - 0.2, cx: 700, cy: 630, z: 1.35 },
+      { t: b[59][0] + 2.4, cx: 1150, cy: 735, z: 2.9, dorong: 0.02 },
       { t: b[60][0] - 0.3, cx: 980, cy: 640, z: 2.3, dorong: 0.02 },
-    ]} atas={tanganKecil ? <LenganDekat anak kain="#dedbd0" /> : undefined}>
+    ]}>
       {bayang > 0 ? <BayangJendela t={t} a={bayang * 0.8} /> : null}
       <Pintu warna="#0b0e1e" />
       {garis > 0 ? (
@@ -222,8 +220,8 @@ export const Adegan7: React.FC = () => {
         </g>
       ) : null}
       {muncul > 0 ? <KelambuDipan t={t} geser={0.2} a={0.1 * muncul} /> : null}
-      <Orang spek={SUMIRAH} pose={s} x={sx2} y={LANTAI} s={S} arah={t < b[57][1] + 0.5 ? -1 : t < b[58][0] ? 1 : -1} mulut={bicara(t, J7, 53, 55, 60)} {...u} />
-      <Orang spek={BAYU} pose={bayu} x={bx} y={by} s={S} arah={1} mulut={bicara(t, J7, 57)} {...u} />
+      <Orang spek={SUMIRAH} bekas={0.9} pose={s} x={sx2} y={LANTAI} s={S} arah={t < b[57][1] + 0.5 ? -1 : t < b[58][0] ? 1 : -1} mulut={bicara(t, J7, 53, 55, 60)} {...u} />
+      <Orang spek={BAYU} bekas={0.45 * ke(t, b[59][0] + 2.4, b[59][0] + 3.4)} pose={bayu} x={bx} y={by} s={S} arah={1} mulut={bicara(t, J7, 57)} {...u} />
     </Panggung>
   );
 };

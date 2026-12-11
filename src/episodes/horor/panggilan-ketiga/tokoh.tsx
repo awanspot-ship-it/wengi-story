@@ -248,7 +248,8 @@ export const Orang: React.FC<{
   spek: Spek; pose?: Pose; x: number; y: number; s?: number; arah?: 1 | -1; t: number;
   rim?: string; rimDari?: 1 | -1; rimTebal?: number; mulut?: number; lampu?: number;
   isiTokoh?: string; redup?: number; pudar?: boolean; pola?: PolaBayu; // motif kaos Bayu
-}> = ({ spek, pose = {}, x, y, s = 1, arah = 1, t, rim, rimDari = -1, rimTebal = 3.4, mulut = 0, lampu = 1, isiTokoh = SILUET, redup = 0.3, pudar = false, pola = "belang" }) => {
+  bekas?: number; // bekas jari hitam di lengan dekat, 0..1 = pergelangan sampai siku
+}> = ({ spek, pose = {}, x, y, s = 1, arah = 1, t, rim, rimDari = -1, rimTebal = 3.4, mulut = 0, lampu = 1, isiTokoh = SILUET, redup = 0.3, pudar = false, pola = "belang", bekas = 0 }) => {
   const { lb, duduk, pinggul, condong, bahu, nafas, kepalaT, dekat, jauh, kDekat, kJauh } = rangka(spek, pose, t);
   const n = spek.nama;
   const laras = n === "laras" || n === "laraskecil";
@@ -323,7 +324,21 @@ export const Orang: React.FC<{
           ) : null}
           <Ruas a={a.pangkal} b={a.siku} r1={12 * k} r2={9.6 * k} isi={kl} />
           <Ruas a={a.pangkal} b={ujungBaju} r1={12.4 * k} r2={10 * k} isi={w} />
-          <Ruas a={a.siku} b={a.ujung} r1={9.6 * k} r2={lelaki ? 6 : 7} isi={lelaki ? kl : w} />
+          <Ruas a={a.siku} b={a.ujung} r1={9.6 * k} r2={lelaki ? 6 : 7} isi={lelaki || (!jauhkah && bekas > 0) ? kl : w} />
+          {!bayang && !jauhkah && bekas > 0 ? (() => {
+            const di = (f: number, geser = 0): Titik => {
+              const dx = a.siku[0] - a.ujung[0], dy = a.siku[1] - a.ujung[1], p = Math.hypot(dx, dy) || 1;
+              return [a.ujung[0] + dx * f - (dy / p) * geser, a.ujung[1] + dy * f + (dx / p) * geser];
+            };
+            const garis = (titik: Titik[]) => "M " + titik.map((q) => q.join(" ")).join(" L ");
+            const atas = 0.2 + 0.72 * bekas;
+            return (
+              <g stroke="#150a12" fill="none" strokeLinecap="round">
+                {[0.1, 0.22, 0.34].map((f) => <path key={f} d={garis([di(f, -7), di(f + 0.06, 6)])} strokeWidth={3.4} />)}
+                <path d={garis([di(0.1, 1), di(atas * 0.5, -3), di(atas * 0.75, 3), di(atas, -1)])} strokeWidth={3} />
+              </g>
+            );
+          })() : null}
           <g transform={`translate(${a.ujung[0]} ${a.ujung[1]}) rotate(${arahTangan})`}>
             <path d="M -6 -6 C 0 -8 6 -7.5 10 -5.5 C 15 -4 17 -1 14.5 0.5 L 9 0 C 12.5 2.5 13 6 8.5 6.5 C 2 8 -3 7 -6 6 Z" fill={kl} />
           </g>

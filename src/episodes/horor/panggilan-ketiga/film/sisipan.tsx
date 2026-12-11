@@ -109,8 +109,6 @@ const BajuBayi: React.FC<{ nama: number }> = ({ nama }) => (
     </g>
     <path d="M 1096 504 C 1180 560 1240 640 1330 690 L 1420 620" stroke="#c02a2e" strokeWidth={4} fill="none" />
     <path d="M 1380 660 L 1470 580" stroke="#9aa0a8" strokeWidth={8} strokeLinecap="round" />
-    <path d="M 0 880 C 240 800 420 820 560 760 C 610 740 650 770 610 810 C 520 900 300 1000 0 1080 Z" fill="#7a4e36" />
-    <path d="M 1920 900 C 1700 830 1560 840 1430 800 C 1380 785 1350 820 1390 850 C 1500 930 1700 1010 1920 1080 Z" fill="#7a4e36" />
   </g>
 );
 

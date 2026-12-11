@@ -3,7 +3,7 @@ import { Laras } from "../Hantu";
 import { P } from "../gestur";
 import { TanganLaras } from "../TanganLaras";
 import { BAYU, Orang, Pose, SUMIRAH, WARSI } from "../tokoh";
-import { Gelang, KelambuDipan, LenganDekat, Pintu, TasMeja, Teplok, Tungku } from "./benda";
+import { Gelang, KelambuDipan, Pintu, TasMeja, Teplok, Tungku } from "./benda";
 import { campur, fase, ke, L, susun } from "./dasar";
 import { kataDi } from "./kata";
 import { KilasKecil } from "./kilas";
@@ -155,11 +155,10 @@ export const Adegan3: React.FC = () => {
   if (t < warsi) {
     const bangun = ke(t, 0.6, 1.6);
     const pose = campur({ duduk: 1, tangan: [44, -22], tangan2: [38, -26], kepala: 26, bahu: 0.6, condong: 8 }, { duduk: 1, tangan: [52, -40], tangan2: [40, -34], kepala: 16 }, bangun);
-    const dekat = t > b[19][0] + 1.7;
     return (
-      <Panggung latar="L2_pagi" waktu="pagi" t={t} jadwal={J3} keluar={0} masuk={1} bidik={[{ t: 0, cx: 740, cy: 610, z: 2.1, dorong: 0.02 }]}
-        atas={dekat ? <LenganDekat kain="#2c6b66" gelang={ke(t, J3.titik.gelang - 0.2, J3.titik.gelang + 0.5)} /> : undefined}>
-        <Orang spek={SUMIRAH} pose={{ ...pose, pegang: "tas" }} x={690} y={712} s={0.76} arah={1} {...u} />
+      <Panggung latar="L2_pagi" waktu="pagi" t={t} jadwal={J3} keluar={0} masuk={1} bidik={[{ t: 0, cx: 740, cy: 610, z: 2.1, dorong: 0.02 }, { t: b[19][0] + 1.7, cx: 745, cy: 635, z: 3.2, dorong: 0.03 }]}>
+        <Orang spek={SUMIRAH} pose={{ ...pose, pegang: "tas" }} x={690} y={712} s={0.76} arah={1} bekas={0.15} {...u} />
+        {t > J3.titik.gelang - 0.2 ? <g opacity={ke(t, J3.titik.gelang - 0.2, J3.titik.gelang + 0.5)}><Gelang x={721} y={628} r={11} manik={3.2} /></g> : null}
       </Panggung>
     );
   }
@@ -180,7 +179,6 @@ export const Adegan3: React.FC = () => {
   if (t >= b[23][0]) w = campur(w, { condong: 6, tangan: [44 + gemetar, -60], tangan2: [30, -56], kepala: 12, bahu: 0.5 }, ke(t, b[23][0], b[23][0] + 0.6));
   if (t >= b[27][0]) w = { condong: 14, tangan: [24 + gemetar, -128], tangan2: [34, -60], kepala: 16, bahu: 0.8 };
   const wx = L(1090, 1030, kaget);
-  const lengan = t > b[26][0] + 1.0 && t < b[26][1] + 0.3;
   const W = { cx: 1100, cy: 580, z: 1.95 };
   const Sm = { cx: 1400, cy: 550, z: 1.95 };
   const dua = { cx: 1190, cy: 600, z: 1.45 };
@@ -198,10 +196,10 @@ export const Adegan3: React.FC = () => {
       { t: b[25][0] + kataDi("25", "sudah", 3.3) - 0.15, ...dua },
       { t: b[26][0] - 0.3, ...Sm },
       { t: b[27][0] - 0.3, ...W, z: 2.2, dorong: 0.025 },
-    ]} atas={lengan ? <LenganDekat kain="#2c6b66" naik={0.55} /> : undefined}>
+    ]}>
       <Tungku x={860} y={885} t={t} />
       <Orang spek={WARSI} pose={w} x={wx} y={LANTAI} s={S} arah={t < b[20][0] - 0.3 ? -1 : 1} mulut={bicara(t, J3, 21, 23, "24b", 25, 27)} {...u} />
-      <Orang spek={SUMIRAH} pose={sum} x={sx} y={LANTAI} s={S} arah={-1} mulut={bicara(t, J3, 20, 22, 24, "24a", 26)} {...u} />
+      <Orang spek={SUMIRAH} bekas={t < b[26][0] ? 0.2 : 0.2 + 0.4 * ke(t, b[26][0], b[26][1])} pose={sum} x={sx} y={LANTAI} s={S} arah={-1} mulut={bicara(t, J3, 20, 22, 24, "24a", 26)} {...u} />
       {t >= b[20][0] && t < b[22][0] ? <Gelang x={sx - 70 * 1.59} y={LANTAI - 262 * 1.59 + 14} r={20} manik={5.5} /> : null}
     </Panggung>
   );

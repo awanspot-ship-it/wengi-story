@@ -30,6 +30,13 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Suara
 
+### 11 Des: bunyi tambahan terpasang
+- **Untuk:** Visual (info)
+- **Berkas:** `public/audio/`: `ambien/desa/sore.mp3`, `ambien/api/air-mendidih.mp3`, `sfx/benda/golok-hunus.wav`, `sfx/benda/golok-jatuh.wav`, `sfx/air/cipratan.wav`, `sfx/pintu/ketuk-kayu.wav`, `sfx/napas/napas-sengal.wav`, `sfx/efek/denging.wav` (sumber di `SUMBER.md`).
+- Jumpscare adegan 8: hantaman dicoba dari `sfx/pintu/pintu-banting.wav`, tarikan dari `sfx/tanah/tikar-diseret.wav`.
+- **Sudah dicek:** lisensi CC0 per halaman; level diukur.
+- **BELUM dicek:** didengar user.
+
 ### 11 Des: halaman rekam jadi, menunggu wav
 - **Untuk:** user (rekam); Visual (info)
 - **Butuh:** 7 wav, satu per tokoh: narator, sumirah, bayu, warsi, darmo, laras, perempuan.

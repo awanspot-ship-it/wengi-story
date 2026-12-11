@@ -79,3 +79,14 @@ Dibuat kode (`out/kebun-cemara/suara/buat_sintetik.py`), bukan rekaman. Hanya pe
 
 ## Kebun Cemara: turunan (10 Des 2026)
 - `sfx/kendaraan/motor-pergi-kanan.wav` = turunan stereo dari `sfx/kendaraan/motor.wav` (BigSoundBank 0281, CC0): gas naik, geser ke kanan, menjauh. Dibuat `out/kebun-cemara/suara/buat_motor_pergi.py`. -19,5 LUFS.
+
+## Panggilan Ketiga (diunduh 11 Des 2026, disetujui user; CC0, BigSoundBank)
+- `ambien/desa/sore.mp3`: Countryside #2 (ID 0898). https://bigsoundbank.com/campaign-2-s0898.html
+- `ambien/api/air-mendidih.mp3`: Boiling water (ID 0149). https://bigsoundbank.com/boiling-water-s0149.html
+- `sfx/benda/golok-hunus.wav`: Knife blade #6 (ID 2579), pengganti golok. https://bigsoundbank.com/knife-blade-6-s2579.html
+- `sfx/benda/golok-jatuh.wav`: Iron bar falling #1 (ID 0234, DenisChardonnet), pengganti golok. https://bigsoundbank.com/iron-bar-falling-1-s0234.html
+- `sfx/air/cipratan.wav`: Splash, small #4 (ID 1532). https://bigsoundbank.com/splash-small-4-s1532.html
+- `sfx/pintu/ketuk-kayu.wav`: Door (ID 0015). https://bigsoundbank.com/porte-s0015.html
+- `sfx/napas/napas-sengal.wav`: Breathless Woman (ID 1345), detik 5-19. https://bigsoundbank.com/breathless-woman-s1345.html
+- `sfx/efek/denging.wav`: Tinnitus (ID 1388), 4 detik. Buatan komputer, disetujui user. https://bigsoundbank.com/tinnitus-s1388.html
+Ambien sekitar -30 LUFS. Asli di out/panggilan-ketiga/suara/unduhan-bsb/; dibuat dengan out/panggilan-ketiga/suara/potong_sfx.py.

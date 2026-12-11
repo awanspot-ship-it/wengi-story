@@ -39,3 +39,5 @@ Dicatat Penulis, 11 Des 2026. Mengalahkan bawaan di berkas peran.
 ## Gaya tokoh (11 Des, user)
 - Tokoh hidup BERWARNA (kulit halus, baju berwarna); leher sama dengan muka, telinga sedikit lebih gelap. Alasan user: berharap membantu view. Laras gaib tetap hitam.
 - Versi siluet terakhir: commit fadf96f.
+
+- 11 Des (user): panggilan "Mirah" (1, 6, 8) dan "Bayu" (52, 54, 56) dibunyikan 3 kali; malam kedua tetap seperti naskah.

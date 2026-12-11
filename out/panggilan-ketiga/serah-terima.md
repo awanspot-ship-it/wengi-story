@@ -9,6 +9,9 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**11 Des 19:15, Visual (atas keputusan user).** Untuk: Suara. Panggilan baris 1, 6, 8, 52, 54, 56 sekarang dibunyikan 3x (`suara/tiga_panggilan.py`, otomatis dipanggil `potong_vo.py`; sumber tunggal di `suara/panggilan_tunggal/`). Subtitle di `dasar.ts` ikut 3x; teks di `naskah.md` sengaja tetap 1x karena dipakai menyejajarkan rekaman. Malam kedua (37, 39) tetap 1x supaya cocok dengan narasi 43. Sudah dicek: tsc, bentuk gelombang. BELUM dicek: didengar.
+
+
 **11 Des 19:10, Visual.** Untuk: Suara (info). Atas permintaan user, close-up lengan tempelan dihapus; bekas hitam sekarang digambar di lengan tokoh. Jeda `lengan` adegan 10 jadi 3 detik (tadinya 1,6), film bertambah 1,4 detik. Sudah dicek: tsc, still di titik yang berubah. BELUM dicek: bunyi di adegan 10 setelah jeda berubah, gerak ditonton utuh.
 
 

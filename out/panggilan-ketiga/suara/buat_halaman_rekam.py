@@ -43,19 +43,18 @@ meniru = [52, 54, 56]
 def no_dari(t): return [n for n in sorted(baris) if baris[n][0] == t]
 
 BLOK = [
- ("NARATOR", "Charon", "Rasalgethi", no_dari("NARATOR"),
-  "Laki-laki pencerita: sedang-rendah, tenang, sedikit mengancam.",
-  style("A male narrator in his late 40s, telling a horror story. VOICE IDENTITY: a medium-low, warm, slightly husky male voice, mature and grounded; never high, never bright or cheerful. "
-        "A calm, knowing man who has seen what happened in that village, with a faint, controlled coldness under the warmth. Not a news reader, not a documentary, not a movie trailer. "
-        "Pace: slow and deliberate, with a natural pause at every full stop; slightly tighter on short sentences. Unease is shown by a lower pitch and a slower pace, never by drama or a raised voice.")),
+ ("NARATOR", "Gacrux", "Kore", no_dari("NARATOR"),
+  "PEREMPUAN, gaya sama dengan Kebun Cemara: alto rendah agak serak, dewasa, tenang tapi sedikit mengancam. Tidak berlogat. Harus jelas beda dari Sumirah (lebih bening dan hangat).",
+  style('A female narrator in her late 40s, telling a horror story. VOICE IDENTITY: a low, dark, husky alto with a slightly smoky texture, mature and grounded; never high, never thin, never shrill, never girlish, never bright or cheerful. She has character: a calm, knowing, slightly ominous woman who has seen what happened in that village and is not surprised by it, with a faint, controlled coldness under the warmth. Think of a quiet woman telling a ghost story by lamplight: intimate, steady and unsettling, not a news reader, not a documentary, not a horror-movie trailer. She stays close to Sumirah, a midwife who stayed silent when she should have answered, and feels what she feels, sometimes with quiet bitterness. Pace: slow and deliberate, letting words land, with a natural pause at every full stop; slightly tighter on short sentences. Unease is shown by a lower pitch, a slower pace, a darker tone and more weight, never by drama, gasps or a raised voice.',
+        logat="Speak standard Indonesian (bahasa Indonesia baku) with a neutral accent: no regional accent. ")),
  ("SUMIRAH", "Sulafat", "Despina", sorted(no_dari("SUMIRAH") + meniru),
   "Bidan desa 43 tahun, alto tenang dan hangat. Tiga \"Bayu...\" (52, 54, 56) adalah Laras yang meniru suaranya, jadi direkam di blok ini.",
-  style("A 43-year-old village midwife. VOICE IDENTITY: a calm, warm female alto, mature, sparing with words, holding herself together. Never high, never girlish, never theatrical.",
+  style("A 43-year-old village midwife. VOICE IDENTITY: a calm, warm, clear and smooth female voice, medium-low, not husky, mature, sparing with words, holding herself together. Never high, never girlish, never theatrical.",
         bisik="Clearly audible. Never whisper, with ONE exception: lines tagged <whispering> are a soft, eerie, toneless whisper, as if something is imitating her. ")),
  ("BAYU", "Leda", "Puck", no_dari("BAYU"),
   "Anak laki-laki 9 tahun, nyaring tipis. Coba ini dulu.",
   style("A 9-year-old village boy. VOICE IDENTITY: a thin, high, small child's voice, innocent, short simple sentences; never like an adult imitating a child.")),
- ("WARSI", "Gacrux", "Autonoe", no_dari("WARSI"),
+ ("WARSI", "Vindemiatrix", "Autonoe", no_dari("WARSI"),
   "Dukun bayi 62 tahun, serak, tua, gemetar, logat Jawa kental.",
   style("A 62-year-old village woman, a traditional birth attendant. VOICE IDENTITY: old, hoarse, trembling, halting, frightened and guilty.",
         logat="Speak Indonesian with a thick Central Javanese village accent, not the Banyumasan 'ngapak' accent. ")),
@@ -67,7 +66,7 @@ BLOK = [
   style("The ghost of a 17-year-old girl. VOICE IDENTITY: very low, cold, almost expressionless, slow, as if calling from outside at night. Not a scream, not theatrical, no growl. Speak dry and clean: no echo or reverb in the recording.",
         logat="Plain Indonesian with no noticeable regional accent. ",
         bisik="Lines tagged <whispering> are whispered; every word must stay clearly audible. ")),
- ("PEREMPUAN", "Vindemiatrix", "Callirrhoe", no_dari("PEREMPUAN"),
+ ("PEREMPUAN", "Callirrhoe", "Aoede", no_dari("PEREMPUAN"),
   "Perempuan tua yang memanggil dari luar di akhir film. Direkam kering.",
   style("An old village woman calling from outside a door at night. VOICE IDENTITY: old, hoarse, slow, patient in an unnatural way. The three calls sound the same. No echo or reverb in the recording.")),
 ]

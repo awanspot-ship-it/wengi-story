@@ -1,5 +1,5 @@
 Panggilan Ketiga: Warsi
-Voice: Gacrux (cadangan: Autonoe). Satu pembicara. Simpan sebagai PK_WARSI.wav
+Voice: Vindemiatrix (cadangan: Autonoe). Satu pembicara. Simpan sebagai PK_WARSI.wav
 
 === GAYA ===
 A 62-year-old village woman, a traditional birth attendant. VOICE IDENTITY: old, hoarse, trembling, halting, frightened and guilty. Speak Indonesian with a thick Central Javanese village accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.

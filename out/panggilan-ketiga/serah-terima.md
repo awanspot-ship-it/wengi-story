@@ -42,6 +42,14 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Penulis
 
+### 11 Des sore: naskah direvisi (untuk SUARA dan VISUAL)
+- **Untuk:** Suara, Visual
+- **Butuh:** Suara: rekam sisipan di `naskah.md` (4a, 24a-b, 27a-p, 34a, 35a-e, 72a-i, 80a, 81a-b) + Laras gaib yang masih kosong. Suara baru: Laras hidup, Tetangga. Visual: adegan 3A, 3B, tetangga, kilas balik Darmo.
+- **Sudah dicek:** disetujui user.
+- **BELUM dicek:** penilai naskah belum dijalankan; `shot.md` belum diperbarui; durasi masih perkiraan.
+
+## Penulis (sebelumnya)
+
 ### 11 Des: untuk SUARA
 - **Untuk:** Suara
 - **Butuh:** halaman rekam dari naskah beku; warna suara tiap tokoh; daftar bunyi; SFX, ambien, musik sesuai `references/rak-berkas.md`.

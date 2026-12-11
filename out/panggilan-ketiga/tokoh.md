@@ -15,3 +15,7 @@
 | Logat | Jawa halus | Jawa anak | Jawa kental | Jawa halus berwibawa | tanpa logat jelas |
 
 Catatan: Laras nyaris tidak punya dialog (hanya memanggil "Mirah" dan satu-dua kalimat pendek). Siluet dan bayangan di kain, tanpa wajah jelas. Bayu hanya perlu satu rig anak; Warsi dan Darmo bisa siluet bila perlu menghemat.
+
+Tambahan 11 Des:
+- **Laras (hidup)**, dipakai di kilas balik: suara gadis muda, hangat, ragu; jelas beda dari suara hantunya. Bergelang merah.
+- **Tetangga**: ibu paruh baya, bicara berbisik dan was-was.

@@ -29,3 +29,8 @@ Dicatat Penulis, 11 Des 2026. Mengalahkan bawaan di berkas peran.
 
 - Adegan 6 dipindah dari dalam rumah bidan ke **teras** (user: "pindah teras", 11 Des). Dialog tidak berubah; hanya Aksi di `naskah.md` dan shot 6.1-6.3. Menghemat satu lukisan sore (L1).
 - Master latar L5 (halaman rumah kosong) diterima sebagai acuan gaya; rasio 16:9, bukan 21:9.
+
+## Revisi cerita 11 Des (user)
+- User: "ayok dijelasin pelan pelan", "harusnya 12 menitan", alasan Pak Lurah harus terlihat ("jangan ada hole").
+- Motif Darmo: takut istri tahu, kalah pemilihan lurah, dipenjara. Ia melarang memanggil bidan.
+- Kekerasan terhadap Laras tidak diperagakan; hanya disebut sebagai kejahatan (baris 72i, 81a).

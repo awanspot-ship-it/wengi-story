@@ -1,30 +1,20 @@
 Panggilan Ketiga: Narator
-Voice: Gacrux (cadangan: Kore). Satu pembicara. Simpan sebagai PK_NARATOR.wav
+Voice: Gacrux (cadangan: Kore). Satu pembicara. Simpan sebagai PK2_NARATOR.wav
 
 === GAYA ===
-A female narrator in her late 40s, telling a horror story. VOICE IDENTITY: a low, dark, husky alto with a slightly smoky texture, mature and grounded; never high, never thin, never shrill, never girlish, never bright or cheerful. She has character: a calm, knowing, slightly ominous woman who has seen what happened in that village and is not surprised by it, with a faint, controlled coldness under the warmth. Think of a quiet woman telling a ghost story by lamplight: intimate, steady and unsettling, not a news reader, not a documentary, not a horror-movie trailer. She stays close to Sumirah, a midwife who stayed silent when she should have answered, and feels what she feels, sometimes with quiet bitterness. Pace: slow and deliberate, letting words land, with a natural pause at every full stop; slightly tighter on short sentences. Unease is shown by a lower pitch, a slower pace, a darker tone and more weight, never by drama, gasps or a raised voice. Speak standard Indonesian (bahasa Indonesia baku) with a neutral accent: no regional accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.
+A female narrator in her late 40s, telling a horror story. VOICE IDENTITY: a low, dark, husky alto with a slightly smoky texture, mature and grounded; never high, never thin, never shrill, never girlish, never bright or cheerful. She has character: a calm, knowing, slightly ominous woman who has seen what happened in that village and is not surprised by it, with a faint, controlled coldness under the warmth. Think of a quiet woman telling a ghost story by lamplight: intimate, steady and unsettling, not a news reader, not a documentary, not a horror-movie trailer. She stays close to Sumirah, a midwife who stayed silent when she should have answered, and feels what she feels, sometimes with quiet bitterness. Pace: slow and deliberate, letting words land, with a natural pause at every full stop; slightly tighter on short sentences. Unease is shown by a lower pitch, a slower pace, a darker tone and more weight, never by drama, gasps or a raised voice. Speak standard Indonesian (bahasa Indonesia baku) with a neutral accent: no regional accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Laras = 'LA-ras', Ningsih = 'NING-sih'.
 
 === TEKS ===
-<quiet, flat> Di Desa Karangsari, namamu dipanggil tiga kali selepas magrib, jangan dijawab.
+<quiet> Ningsih sahabatnya. Laras, anak Ningsih, lahir di tangan Sumirah sendiri.
 <long pause>
-<quiet> Dua puluh tahun, Sumirah menaati pantangan itu.
+<quiet> Dulu, gadis itu pernah datang ke pintunya.
 <long pause>
-<cold> Ia sudah menjawab.
+<cold> Itu janji yang diucapkan sambil menutup pintu.
 <long pause>
-<quiet> Belimbing di belakang rumah itu berbuah ranum.
+<quiet> Rumah itu tidak seperti ditinggal orang yang pergi ke kota.
 <long pause>
-<quiet, holding back> Bayi itu lahir. Tidak ada tangis. Dan tangan yang menggenggam pergelangannya sedingin air sumur.
+<quiet, holding back> Di bawah bantal, ada baju bayi yang belum selesai dijahit. Di kerahnya tersulam satu nama: Mirah.
 <long pause>
-<quiet> Tangannya masih dingin, seperti baru lepas dari genggaman.
+<calm> Pak Lurah ditahan atas perbuatannya pada Laras, dan karena membiarkannya mati.
 <long pause>
-<quiet> Malam kedua, ia tahu persis siapa yang akan datang.
-<long pause>
-<quiet, holding back> Dingin dari jendela turun ke lehernya. Bantal itu tidak membuat apa pun lebih sunyi.
-<long pause>
-<cold> Panggilan ketiga tidak datang. Hanya sesuatu yang menunggu, sampai pagi.
-<long pause>
-<calm> Laras dan bayinya dikuburkan sebelum matahari naik. Pak Lurah dibawa petugas dari kecamatan.
-<long pause>
-<cold> Ia sudah menjawab.
-<long pause>
-<flat> Kisah ini fiksi.
+<calm, heavy> Warga yang malam itu menutup pintu, hanya bisa menunduk.

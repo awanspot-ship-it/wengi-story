@@ -1,78 +1,26 @@
 Panggilan Ketiga: Sumirah
-Voice: Sulafat (cadangan: Despina). Satu pembicara. Simpan sebagai PK_SUMIRAH.wav
+Voice: Sulafat (cadangan: Despina). Satu pembicara. Simpan sebagai PK2_SUMIRAH.wav
 
 === GAYA ===
-A 43-year-old village midwife. VOICE IDENTITY: a calm, warm, clear and smooth female voice, medium-low, not husky, mature, sparing with words, holding herself together. Never high, never girlish, never theatrical. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible. Never whisper, with ONE exception: lines tagged <whispering> are a soft, eerie, toneless whisper, as if something is imitating her. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.
+A 43-year-old village midwife. VOICE IDENTITY: a calm, warm, clear and smooth female voice, medium-low, not husky, mature, sparing with words, holding herself together. Never high, never girlish, never theatrical. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Bayu = 'BA-yu', Warsi = 'WAR-si'.
 
 === TEKS ===
-<stunned, quiet> Cuma Ningsih yang memanggilku begitu. Dia sudah tiga tahun pergi.
+<pressing> Mbok itu bibinya. Masa ndak tahu dia di mana?
 <long pause>
-<quiet, trembling> Jangan buka pintu, Nak.
+<tense, quiet> Pelankan suaramu. Warsi sudah tahu?
 <long pause>
-<firm, quiet> Iya. Saya datang.
+<hurried, cutting in> Jangan. Jangan bilang ke aku.
 <long pause>
-<calm, warm> Tarik napas, Nak. Panjang.
+<quiet, heavy> Aku punya Bayu. Aku ndak mau urusan sama orang desa.
 <long pause>
-<firm> Dorong. Sekali lagi.
+<flat, evasive> Simpan saja. Pulanglah, sudah magrib.
 <long pause>
-<quiet, quivering> Siapa namamu, Nak?
+<quiet> Iya. Aku datang.
 <long pause>
-<flat, wary> Mbok, kenal gelang ini?
+<puzzled, quiet> Bajunya masih di sini. Tasnya juga.
 <long pause>
-<calm, pressing> Semalam ada yang minta tolong di rumah Ningsih. Dia memanggilku Mirah.
+<breaking, firm> Orang kabur ndak meninggalkan ini.
 <long pause>
-<quiet, probing> Laras. Anak Ningsih. Dari kecil ikut ibunya memanggilku Mirah. Pergi sama siapa dia?
+<quiet, urgent> Setahun lalu, Ibu dengar sesuatu dari rumah itu?
 <long pause>
-<flat> Bekasnya naik, Mbok. Dari malam sampai pagi.
-<long pause>
-<flat> Ada yang melahirkan, Pak Lurah.
-<long pause>
-<flat, sharp> Di rumah Ningsih. Siapa yang menyuruh rumah itu dikosongkan?
-<long pause>
-<quiet, sharp> Bulan terakhir saya lihat Laras, perutnya sudah besar.
-<long pause>
-<holding back, hoarse> Jangan malam ini.
-<long pause>
-<quiet, holding back> Tidur, Nak. Bukan siapa-siapa.
-<long pause>
-<flat> Atas dasar apa?
-<long pause>
-<flat, quiet> Baik, Pak Lurah.
-<long pause>
-<quiet, sharp> Dua puluh tahun saya di desa ini, Pak.
-<long pause>
-<flat, tired> Ke rumah nenekmu, Nak.
-<long pause>
-<whispering> Bayu...
-<long pause>
-<stunned> Itu suaraku.
-<long pause>
-<whispering> Bayu...
-<long pause>
-<panicked, holding back> Jangan jawab, Nak. Jangan jawab.
-<long pause>
-<whispering> Bayu...
-<long pause>
-<trembling, firm> Saya dengar. Saya dengar sekarang.
-<long pause>
-<firm, low> Belimbing ini berbuah bukan musimnya, Mbok. Sudah berapa lama dia di sini?
-<long pause>
-<quiet, devastated> Gelangnya sama.
-<long pause>
-<firm, trembling> Dia masih anak-anak, Pak Lurah. Bayi itu anak siapa?
-<long pause>
-<loud, breaking> Laras! Aku di sini! Aku dengar!
-<long pause>
-<quiet, devastated> Saya dengar, Mbok. Saya dengar waktu itu.
-<long pause>
-<quiet, devastated> Saya lihat dia hamil, saya diam. Dia memanggil, saya diam. Kalau saya jawab waktu itu, dia masih hidup.
-<long pause>
-<flat, stiff> Pantangan, Nak.
-<long pause>
-<firm, quiet> Mbok, lari ke pos polisi kecamatan. Sebelum subuh.
-<long pause>
-<quiet, bitter> Ningsih pasti lebih marah sama saya, Mbok.
-<long pause>
-<quiet, warm> Sudah, Nak. Tidur.
-<long pause>
-<firm, calm> Bukan. Tapi dia minta tolong. Ikut Ibu, Nak.
+<firm, devastated> Dia punya saya, Pak Lurah. Terlambat, tapi dia punya saya.

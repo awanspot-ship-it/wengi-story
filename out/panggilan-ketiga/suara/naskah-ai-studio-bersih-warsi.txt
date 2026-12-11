@@ -1,30 +1,18 @@
 Panggilan Ketiga: Warsi
-Voice: Vindemiatrix (cadangan: Autonoe). Satu pembicara. Simpan sebagai PK_WARSI.wav
+Voice: Vindemiatrix (cadangan: Autonoe). Satu pembicara. Simpan sebagai PK2_WARSI.wav
 
 === GAYA ===
-A 62-year-old village woman, a traditional birth attendant. VOICE IDENTITY: old, hoarse, trembling, halting, frightened and guilty. Speak Indonesian with a thick Central Javanese village accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.
+A 62-year-old village woman, a traditional birth attendant. VOICE IDENTITY: old, hoarse, trembling, halting, frightened and guilty. Speak Indonesian with a thick Central Javanese village accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Laras = 'LA-ras'.
 
 === TEKS ===
-<hoarse, hurried> Bawa pergi, Nduk. Saya ndak pernah lihat.
+<hoarse, terrified> Jangan tanya saya, Nduk. Kalau Pak Lurah dengar, habis saya.
 <long pause>
-<hoarse, halting> Rumah itu kosong, to. Laras sudah setahun di kota.
+<hoarse, quiet, finally finding courage> Bayi itu anak Pak Lurah, Nduk.
 <long pause>
-<hoarse, pleading> Malam-malam, ndak pamit. Sudahlah, Nduk. Jangan jawab panggilan lagi. Itu bukan orang.
+<breaking> Laras dipaksa, lalu diancam supaya diam.
 <long pause>
-<hoarse, terrified> Kalau sudah sampai leher, orangnya dibawa, Nduk. Sudahlah.
+<hoarse, slow> Waktu saya bilang Laras hamil, Pak Lurah pucat.
 <long pause>
-<hoarse, panicked> Jangan digali, Nduk! Saya lihat Ibu bawa cangkul lewat rumah saya.
+<hoarse, breaking> Malam dia melahirkan, saya mau lari ke rumah Ibu.
 <long pause>
-<tearful, hoarse, breaking> Setahun. Saya cuma disuruh.
-<long pause>
-<hoarse, breaking> Maaf, Nduk. Saya sudah bilang ke Pak Lurah.
-<long pause>
-<hoarse, slow> Malam itu dia berdarah, Nduk. Banyak. Minta dipanggilkan Mirah.
-<long pause>
-<hoarse, breaking> Saya ndak berani. Pak Lurah bilang, kalau tidak ada yang tahu, tidak ada yang salah.
-<long pause>
-<hoarse, breaking> Dia teriak dari jendela, tiga kali. Pak Lurah keluar, bilang ke semua orang: jangan dijawab, itu bukan orang.
-<long pause>
-<hoarse> Iya, Nduk.
-<long pause>
-<hoarse, faint> Ningsih pasti marah sama saya.
+<pleading> Anak itu bisa mati, Pak!

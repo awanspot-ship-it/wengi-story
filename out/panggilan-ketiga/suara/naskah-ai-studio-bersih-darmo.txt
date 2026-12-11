@@ -1,30 +1,14 @@
 Panggilan Ketiga: Darmo
-Voice: Algenib (cadangan: Alnilam). Satu pembicara. Simpan sebagai PK_DARMO.wav
+Voice: Algenib (cadangan: Alnilam). Satu pembicara. Simpan sebagai PK2_DARMO.wav
 
 === GAYA ===
-A 52-year-old village head. VOICE IDENTITY: a heavy, calm baritone, authoritative, polite on the surface and threatening underneath. Slow and controlled; only the shouting line is loud. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines. Pronounce the names the same way every time: Sumirah = 'su-MI-rah', Mirah = 'MI-rah', Bayu = 'BA-yu', Laras = 'LA-ras', Warsi = 'WAR-si', Darmo = 'DAR-mo', Ningsih = 'NING-sih', Karangsari = 'ka-rang-SA-ri'.
+A 52-year-old village head. VOICE IDENTITY: a heavy, calm baritone, authoritative, polite on the surface and threatening underneath. These lines are from a year earlier: he is panicking and hiding something, keeping his voice down; only the line tagged <snapping> is loud. Speak Indonesian with a soft Central Javanese accent, not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence between lines. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order, even when the same words repeat. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet, sad or scared lines.
 
 === TEKS ===
-<falsely friendly, heavy> Bu Bidan! Katanya semalam Ibu keluyuran.
+<panicked, suppressed> Siapa saja yang tahu? Istri saya jangan sampai dengar.
 <long pause>
-<calm, pressing> Semalam tidak ada yang melahirkan di desa ini.
+<panicked> Dua bulan lagi pemilihan lurah. Habis saya, Mbok.
 <long pause>
-<friendly, cold> Saya. Mau roboh. Jangan ke sana lagi, nggih?
+<snapping> Jangan panggil bidan! Bidan pasti tanya bapaknya.
 <long pause>
-<heavy, cold> Anak gadis. Nanti banyak omongan.
-<long pause>
-<heavy, quiet> Ibu itu bidan, bukan polisi.
-<long pause>
-<calm, authoritative> Izin praktik Ibu saya tahan dulu. Sampai Ibu tenang.
-<long pause>
-<friendly, threatening> Bayu sekolahnya bagus di kecamatan. Kasihan kalau lewat jalan sepi.
-<long pause>
-<calm, cold> Makanya Ibu paham aturan desa.
-<long pause>
-<heavy, cold> Taruh cangkulnya.
-<long pause>
-<heavy, threatening> Tutup lagi. Atau saya yang menutupnya, sama Ibu dan Bayu.
-<long pause>
-<shouting, terrified> Lepas! Siapa itu?!
-<long pause>
-<sobbing, breaking, weak> Dia cuma anak yatim. Siapa yang mau mencarinya?
+<cold, terrified> Kalau dia bicara, saya yang masuk penjara.

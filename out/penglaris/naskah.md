@@ -1,6 +1,6 @@
 # Naskah: Penglaris
 
-Status: **DRAFT 2** (12 Des 2026), belum dicek subagent, belum dibekukan. Label fiksi hanya di akhir. Modus ironi: adegan 1-2 dari sisi warga, rahasia dibuka di adegan 3.
+Status: **DRAFT 2.1** (sisipan 79a, 105a dari audit AI lain; belum dicek subagent, belum dibekukan) (12 Des 2026), belum dicek subagent, belum dibekukan. Label fiksi hanya di akhir. Modus ironi: adegan 1-2 dari sisi warga, rahasia dibuka di adegan 3.
 
 ## ADEGAN 1: Pasar Kliwon, hari 1 subuh (tokoh: Suryo)
 Aksi: Pasar masih gelap, lampu petromaks. Suryo membuka kantor paguyuban dan memutar kunci brankas. Kosong. Sebutir kelereng hijau menggelinding dari bawah brankas. Telapak kaki kecil yang basah melintasi lantai kering menuju lorong.
@@ -158,6 +158,7 @@ Aksi: Kilas balik singkat, siluet: Januari, Karti berlutut, Joyo menaruh keleren
 | 77 | JOYO | (kilas balik) Yang kecil minta teman, Nduk. Jumat Kliwon. | parau, berat |
 | 78 | KARTI | Lepaskan dia, Mbah. Saya mohon. | memohon |
 | 79 | JOYO | Tidak ada yang bisa melepas. Hanya diganti. | parau, tenang |
+| 79a | JOYO | Kalau ada satu orang yang rela ikut seumur hidup, yang kecil berhenti mencari yang lain. | parau, tenang |
 | 80 | JOYO | Dulu saya bilang: susu, kelereng, jangan menghitung uang di depannya. Syaratnya cuma itu. Yang kamu tidak tanya, kamu juga tidak mau tahu. | parau, dingin |
 | 81 | KARTI | Pak Haji yang kirim saya ke sini... | pelan, ragu |
 | 82 | JOYO | Sulaiman tahu. Ia selalu tahu siapa yang akan dijadikan pengganti. | parau, dingin |
@@ -208,6 +209,7 @@ Aksi: Obor. Warga menggiring Dirman ke lapak 13. Haji di depan. Karti datang den
 | 103 | WARGA | Apa?! | kaget |
 | 104 | DIRMAN | (lirih) Ibu tahu... dari awal ibu tahu. | patah |
 | 105 | SURYO | (mengangkat buku) Ini catatan Pak Haji. Dua lembar bertanda tangan saya masuk di sini, setoran Bu Karti. Satu lagi di saku Dirman, upah dari Bu Karti. | tegas |
+| 105a | SURYO | Tadi saya dengar sendiri, Pak Haji bilang satu orang untuk satu pasar. Dirman mau dijadikan tumbal. | tegas, marah |
 | 106 | HAJI | Itu fitnah! Perempuan itu gila! | tinggi, tersinggung |
 | 107 | KARTI | (menggulirkan kelereng hijau) Le... keluar. | lirih, memanggil |
 | 108 | YEM | (lirih) Tuyul. | takut |

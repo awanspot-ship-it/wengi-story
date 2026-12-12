@@ -24,3 +24,7 @@ Dua potongan kecil lain (x1159-1272 y429-473, x1381-1409 y405-516) = bagian tira
 ## Belum
 - `hz` (garis horizon) dan garis tanah tiap latar: belum diukur; butuh keputusan satu garis per lokasi (lihat `skala tokoh` di references/latar-panorama.md).
 - L2, L2b, L4: tidak ada versi kosong, jadi benda dipasang manual dari benda hijau.
+
+## Benda hijau sudah dipotong (12 Des)
+`alat/potong_hijau.py` -> `public/wengi/penglaris/benda/*.png` (RGBA, terpangkas). 22 benda utama + kelereng (magenta) + `benda_kecil_1_*` (16 benda; 08a mangkuk susu, 08b keranjang dipisah manual) + `benda_kecil_2_01..09`. Urutan nomor = baris demi baris, kiri ke kanan; isi per nomor perlu dipetakan ke daftar `shot.md`.
+Catatan: petromaks kaca masih bernuansa hijau (disengaja dibiarkan, tampak seperti kaca lampu minyak); etalase kaca samping tembus (wajar).

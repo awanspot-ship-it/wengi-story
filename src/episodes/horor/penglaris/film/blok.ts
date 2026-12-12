@@ -29,7 +29,7 @@ const PANGGUNG: Record<string, Panggung> = {
       t("karti", karti(1960, 792, { arah: -1, pose: P.kGenggamUang, mimik: M.cemas })),
       t("haji", haji(960, 855, { arah: 1, pose: P.hTasbih, mimik: M.ramah }), "2.4"),
     ],
-    kerumunan: [kerumunan("pagi", 1640, 805, 420)],
+    kerumunan: [], // tanpa orang latar: tokoh cerita saja sudah cukup ramai
     shot: {
       "2.3": { pindah: { w2: { arah: -1 } }, kamTetap: true },
       "2.4": { pindah: { haji: { x: jalan(520, 960, 0.1, 0.55) }, w2: { arah: 1 } } },
@@ -60,7 +60,7 @@ const PANGGUNG: Record<string, Panggung> = {
       t("w1b", w1(1700, 850, { arah: -1, mimik: M.marah })),
       t("suryo", suryo(1330, 880, { arah: -1, mimik: M.dingin }), "7.2"),
     ],
-    kerumunan: [kerumunan("pagi", 1640, 790, 520, true)],
+    kerumunan: [], // tanpa orang latar: tokoh cerita saja sudah cukup ramai
     shot: { "7.3": { pindah: { dirman: { x: jalan(980, 1150, 0.25, 0.6) } } } },
   },
   "8": {
@@ -92,7 +92,7 @@ const PANGGUNG: Record<string, Panggung> = {
       t("karti", karti(1290, 862, { arah: -1, pose: { condong: 8, kepala: 22, tangan: [22, -34], tangan2: [26, -32] }, mimik: M.cemas })),
       t("haji", haji(720, 874, { arah: 1, pose: P.hTasbih, mimik: M.dingin }), "9.6"),
     ],
-    kerumunan: [kerumunan("pagi", 1000, 760, 430)],
+    kerumunan: [], // tanpa orang latar: tokoh cerita saja sudah cukup ramai
     shot: { "9.6": { pindah: { haji: { x: jalan(330, 720, 0, 0.25) } } } },
   },
   "11": {
@@ -202,7 +202,7 @@ const PANGGUNG: Record<string, Panggung> = {
       t("suryo", suryo(880, 730, { arah: -1, pose: { jongkok: 0.6, condong: 20, pegang: "uang", tangan: [56, -36] }, mimik: M.tenang })),
       t("yem", yem(1045, 790, { arah: -1, mimik: M.cemas })),
     ],
-    kerumunan: [kerumunan("pagi", 1650, 800, 720), kerumunan("pagi", 2200, 770, 420, true)],
+    kerumunan: [], // tanpa orang latar: tokoh cerita saja sudah cukup ramai
   },
 };
 

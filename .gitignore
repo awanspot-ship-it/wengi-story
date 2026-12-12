@@ -11,3 +11,6 @@ out/*
 .claude/settings.local.json
 coldframe-bundle
 coldframe-out
+
+# video hasil render, terlalu besar untuk git
+out/penglaris/render/

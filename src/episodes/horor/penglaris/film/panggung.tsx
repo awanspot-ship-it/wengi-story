@@ -186,12 +186,16 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s:
     return t <= j[1] - 0.4 ? 0.15 + 0.85 * Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3 + 0.6)) : 0;
   };
   const k: Konteks = { lok: s.lokasi, mulut: mulutBaris, t, p, dur: s.dur, lama: (n) => (s.jadwal[n] ? s.jadwal[n][1] - s.jadwal[n][0] : 0), mulai: (n) => s.jadwal[n]?.[0] ?? 0 };
-  const [cx, cy, z] = kameraDi(s.kam, p, t);
+  // potong kamera: tokoh tetap di panggung yang sama, hanya bidikan yang berganti
+  const ke = s.potong ? s.potong.reduce((n, x, i) => (t >= x.dari ? i : n), 0) : 0;
+  const potong = s.potong?.[ke];
+  const kam = potong?.kam ?? s.kam;
+  const [cx, cy, z] = ke ? kameraDi(kam, Math.min(1, (t - potong!.dari) / ((s.potong![ke + 1]?.dari ?? s.dur) - potong!.dari)), t - potong!.dari) : kameraDi(kam, p, t);
   const dunia = `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
   const href = staticFile(`wengi/penglaris/latar/${s.lokasi}_${s.waktu}.jpg`);
   const latar = latarKode ? latarKode(s, t) : <image href={href} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" />;
   // shot dekat bertokoh: latar di belakang tokoh diburamkan, kecuali shot yang fokusnya benda (blur: false)
-  const zMin = Array.isArray(s.kam[0]) ? Math.min((s.kam as [Kam, Kam])[0][2], (s.kam as [Kam, Kam])[1][2]) : (s.kam as Kam)[2];
+  const zMin = Array.isArray(kam[0]) ? Math.min((kam as [Kam, Kam])[0][2], (kam as [Kam, Kam])[1][2]) : (kam as Kam)[2];
   const blur = s.blur ?? (zMin >= 2.2 && !!s.aktor?.length);
   const buram = latarKode ? latar : blur ? <image href={href.replace(".jpg", "_blur.jpg")} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" /> : latar;
   const terdepan = Math.min(...(s.aktor ?? []).map((a) => angka(a.y, p)), 2000);

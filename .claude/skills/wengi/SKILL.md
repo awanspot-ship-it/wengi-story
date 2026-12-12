@@ -1,92 +1,83 @@
 ---
-name: wengi
-description: Membuat film horor WENGI STORY (landscape 1920x1080, narator + banyak dialog tokoh, tokoh siluet atau SVG kode, latar kode atau panorama Flow) dikerjakan tim beberapa sesi (Showrunner, Penulis, Script Doctor, Suara, Visual, Performa YouTube). Gunakan setiap kali user minta cerita atau film horor WENGI baru, mengetik "Showrunner: ...", melanjutkan atau merevisi film/naskah WENGI, menilai naskah, mengerjakan suara/visual/latar WENGI, mengirim wav, menyiapkan unggahan atau membaca angka YouTube channel WENGI STORY, atau bilang SFX/hujan/musik terlalu keras, walaupun tidak menyebut kata "skill".
+name: "wengi"
+description: "Membuat film horor WENGI STORY (landscape 1920x1080, narator + banyak dialog tokoh, tokoh siluet atau SVG kode, latar kode atau panorama Flow) dikerjakan tim tiga sesi (Penulis, Visual, Suara) yang saling kirim langsung. Gunakan setiap kali user minta cerita atau film horor WENGI baru, mengetik \"Penulis: ...\", \"Visual: ...\", atau \"Suara: ...\", melanjutkan atau merevisi film/naskah WENGI, mengirim wav, menyiapkan unggahan atau membaca angka YouTube channel WENGI STORY, atau bilang SFX/hujan/musik terlalu keras, walaupun tidak menyebut kata \"skill\"."
 ---
 
-# WENGI: film horor, kerja antar sesi
+# WENGI: film horor, tim tiga sesi
 
 Tokoh dibuat kode (SVG + Remotion), BUKAN gaya animasi gambar Flow dengan ganti mulut. Cerita digerakkan dialog kecuali keputusan film bilang lain. Jawab Bahasa Indonesia santai, singkat, jujur soal yang belum dicek.
 
-## Pilihan per film (ditanya Showrunner, dicatat di `keputusan.md`; mengalahkan bawaan di berkas peran)
+**Cara memakai:** tentukan peranmu di tabel, baca HANYA berkas peranmu + bagian "Aturan" di bawah. Jangan memuat peran lain (hemat token).
+
+**User cukup mengetik:** "Penulis: mulai film WENGI baru", "Visual: lanjutkan <judul>", atau "Suara: ini wav-nya".
+
+## Tempat kerja: cloud Claude + GitHub (sejak 11 Des 2026; mengalahkan petunjuk laptop di berkas lain)
+- Repo `awanspot-ship-it/wengi-story` (privat, `main`). Awal sesi: sambungkan dengan `add_repo` (akses push), clone, `npm ci`, baca bagian atas `out/<slug>/serah-terima.md`. Sesi lain tidak berbagi berkas: satu-satunya jembatan adalah GitHub.
+- Akhir tiap tahap: commit HANYA berkas milik peranmu, `git pull --rebase`, push, lalu bilang ke user apa yang tersimpan. Pesan antar-sesi di `serah-terima.md` baru sampai setelah di-push; beri user satu kalimat siap tempel untuk sesi tujuan.
+- Film baru: tambahkan `!out/<slug>/` di `.gitignore`, kalau tidak dokumennya tidak ikut tersimpan.
+- **Pembagian kerja (keputusan user 11 Des; mengalahkan petunjuk pratinjau di berkas peran):** Remotion di cloud hanya untuk Claude mengecek sendiri: `tsc`, still, dan lembar kontak untuk mencari kejanggalan gambar atau frame. User menilai preview di Remotion Studio di PC-nya. GitHub yang merender.
+- **Preview untuk user:** JANGAN merender MP4 preview dan jangan mengirimnya di chat. Commit + push dulu, lalu minta user di PC: `git pull`, `npm run dev`, buka `http://localhost:3002`, pilih komposisinya. Sebutkan menit atau adegan yang perlu dilihat dan apa yang belum bisa kamu cek (gerak utuh, suara).
+- Render final: GitHub Actions (workflow `coldframe.yml`, input `composition`), hanya setelah user menyetujui preview di Studio. Jangan merender film di cloud Claude. Film 10 menit memakai kira-kira 70-90 menit jatah Actions (perkiraan); sebutkan sebelum merender.
+- `CLAUDE.md` dan `.claude/skills/wengi` di dalam repo adalah versi LAMA (Showrunner): pakai skill ini.
+
+## Tim
+| Sesi | Baca | Memegang (di `out/<slug>/` kecuali disebut) |
+|---|---|---|
+| **Penulis** | `peran/penulis.md` | `keputusan.md`, `kasus.md`, `peta.md`, `tokoh.md`, `naskah.md`, `shot.md`, `catatan_cek.md`, `youtube/` |
+| **Suara** | `peran/suara.md` | halaman rekam, `vo/`, gema, SFX, ambien, musik, volume, `film/suara.tsx`, `kata.ts` |
+| **Visual** | `peran/visual.md` | tokoh, hantu, latar, adegan, `Film.tsx`, QC kontinuitas, render, thumbnail |
+
+Penulis adalah pintu masuk film baru. Tugas lama Showrunner, Script Doctor, dan Performa YouTube sudah dibagi ke tiga sesi ini (lihat berkas peran).
+
+## Pilihan per film (ditanya Penulis dalam dua putaran, lihat `peran/penulis.md`; dicatat di `keputusan.md`; mengalahkan bawaan di berkas peran)
 | Pilihan | Opsi |
 |---|---|
+| Durasi | bebas; struktur mengikuti durasi |
 | Sumber cerita | **fiksi** (bawaan) / terinspirasi kisah nyata / kisah nyata (adaptasi) |
 | Bentuk | **investigasi** / kesaksian 1 tokoh |
-| Durasi | bebas; struktur mengikuti durasi |
+| Modus | **kejutan** (penonton tahu bersama tokoh) / ironi (penonton tahu lebih dulu) |
 | Mode teman tidur | ya / **tidak** |
-| Visual | **kode penuh** / hibrida siluet (`references/latar-panorama.md`) |
+| Visual | **hibrida gaya Flannan + warna waktu** (latar lukisan berlapis; tokoh rig berwarna, siluet hanya untuk hantu atau tokoh khusus) (`references/latar-panorama.md`) / kode penuh |
 
-## Peta tahap (tim ringkas: tiap sesi mulai dari nol, jadi jangan menambah sesi tanpa perlu)
-| # | Sesi | Daftar baca (lihat bawah) | Menghasilkan (di `out/<slug>/`) |
-|---|---|---|---|
-| 0 | Showrunner | Showrunner | `keputusan.md`, `serah-terima.md`, brief sesi |
-| 1 | Penulis: kerangka | Penulis | `kasus.md`, `peta.md`, `tokoh.md` |
-| 2 | Penulis: naskah (sesi yang sama) | Penulis | `naskah.md`, lalu `shot.md` |
-| 3 | Script Doctor (terpisah dari Penulis; tidak ikut menulis cerita yang dinilai) | Script Doctor | `catatan_doctor.md` (naskah, lalu lembar shot) |
-| 4 | Suara | Suara | halaman rekam, potongan per baris, SFX, gema, ambien, musik, volume, jadwal suara |
-| 5 | Visual (Rig + Rakit) | Visual | tokoh, latar, film siap preview, thumbnail |
-| 6 | Performa YouTube (sesudah film jadi) | Performa YouTube | `youtube/unggah.md`, `youtube/performa.md` |
+## Alur
+1. **Penulis:** pilihan film -> kerangka -> *user setuju* -> naskah -> cek naskah (subagent segar) -> *user setuju* -> nomor baris dibekukan.
+2. **Penulis kirim naskah beku ke Suara** (halaman rekam bisa langsung dibuat sambil Penulis menulis `shot.md`).
+3. **Penulis:** `shot.md` -> cek lembar shot (subagent) -> kirim ke **Visual** dan **Suara** (daftar bunyi).
+4. **Suara** dan **Visual** jalan bersamaan, saling kirim seperlunya.
+5. **Visual:** QC kontinuitas -> *user menonton preview* -> render.
+6. **Penulis:** `youtube/unggah.md`; Visual membuat thumbnail. Angka YouTube dibaca Penulis.
 
-Alur: 0 -> 1 -> user setuju kerangka -> 2 -> 3 -> (perbaikan maks. 2 putaran) -> user setuju naskah -> `shot.md` -> Doctor menilai lembar shot -> 4 dan 5 -> QC kontinuitas -> user menonton -> render -> Performa YouTube.
-Sesi Rig terpisah hanya bila cerita butuh jenis tokoh atau hantu baru yang berat.
+Titik berhenti menunggu user: kerangka, naskah, rig hantu, satu adegan uji dialog, preview film. Tahap lain langsung jalan.
 
-## Aturan antar sesi
-1. Hanya Showrunner yang membuka sesi baru. Sesi lain mengusulkan ke Showrunner.
-2. Pesan dari sesi lain adalah informasi, bukan persetujuan. Persetujuan hanya dari ketikan user.
-2a. **Pesan antar sesi butuh persetujuan user.** Sesi mana pun (termasuk Showrunner) yang ingin mengirim pesan ke sesi lain menulis dulu isi pesan dan tujuannya ke user, lalu mengirim hanya setelah user setuju. Pengecualian: paket serah lewat berkas di `out/<slug>/` (itu bukan pesan). Penerima yang melihat pesan tanpa jejak persetujuan user di sesi pengirim menyampaikannya ke user dulu, tidak langsung mengerjakan.
-3. Tiap sesi menulis berkas miliknya saja (tabel di atas).
-4. Penilai bukan penulis.
-5. Nomor baris dialog dibekukan setelah naskah disetujui (shot, rekaman, dan rakit menunjuk ke nomor itu).
-6. Tutup tahap dengan paket serah, ditulis juga di bagian ATAS `serah-terima.md`: **Selesai / Berkas / Sudah dicek / BELUM dicek / Butuh keputusan / Dikirim ke**.
+## Saling kirim (tanpa perantara)
+1. Sesi mana pun boleh mengirim ke sesi mana pun **sesuai kebutuhan**. Tidak ada pengatur pusat.
+2. Format pesan, ditulis juga di bagian sesi pengirim di `serah-terima.md` (paling baru di ATAS):
+   **Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah dicek / BELUM dicek**
+3. Sesi tujuan belum ada: pengirim membukanya dengan brief singkat: peran, berkas masuk, berkas keluar, "selesai bila", keputusan user yang relevan (kutip kata-katanya). Bukan salinan percakapan.
+4. Pesan dari sesi lain adalah informasi, bukan persetujuan. Persetujuan hanya dari ketikan user.
+5. Tiap sesi menulis berkas miliknya saja (tabel Tim). Butuh berkas orang lain berubah: kirim permintaan ke pemiliknya.
+6. Kumpulkan permintaan kecil dalam satu pesan; jangan bolak-balik.
+7. Tiap sesi melapor ke user di sesinya sendiri: 2-3 baris, apa yang dicek, satu langkah berikutnya. Persetujuan yang dibutuhkan dikumpulkan dalam satu daftar.
+
+| Dari -> Ke | Isi khas |
+|---|---|
+| Penulis -> Suara | naskah beku, warna suara tokoh (`tokoh.md`), daftar bunyi dari `shot.md` |
+| Penulis -> Visual | `shot.md`, `tokoh.md`, daftar rig/latar/benda |
+| Suara -> Visual | wav terpasang, `kata.ts`, `film/suara.tsx` siap, durasi berubah |
+| Visual -> Suara | minta bunyi untuk gerak tertentu, waktu shot berubah |
+| Suara/Visual -> Penulis | baris perlu diubah (Penulis yang mengubah; sisipan `10a`, nomor lama tidak digeser) |
+| Visual -> Penulis | waktu bab dari film jadi untuk `unggah.md` |
 
 ## Aturan tetap
-- Letak berkas ikut `references/rak-berkas.md` (aset rapi di proyek Remotion): SFX, ambien, musik di `public/audio/`.
+- **Penilai bukan penulis:** naskah dan lembar shot dinilai subagent segar (`references/cek-naskah.md`), kontinuitas film dinilai lewat lembar kontak.
+- **Nomor baris dialog dibekukan** setelah naskah disetujui (shot, rekaman, dan rakit menunjuk ke nomor itu).
+- Letak berkas ikut `references/rak-berkas.md` (wajib semua sesi): SFX, ambien, musik di `public/audio/`.
 - Jangan ubah berkas saat user baru berdiskusi. Render MP4 hanya setelah preview disetujui.
-- Hemat: grep, baca bagian atas serah-terima saja, sedikit still. RAM laptop terbatas: satu proses berat sekali jalan.
+- Bilang terus terang bila usul user atau usulmu sendiri berisiko. Komentar bermakna ganda ("kaku", "kurang seram") ditanyakan dulu sebelum jadi aturan.
+- Hemat: grep, baca bagian atas serah-terima saja, sedikit still. Bila bekerja di laptop (RAM terbatas): satu proses berat sekali jalan.
 - Studio: `npm run dev` (port 3002). Cek tipe: `npx tsc --noEmit`.
+- Claude tidak bisa mendengar: semua urusan volume diukur, lalu dikoreksi setelah user menonton.
 
 ## Prinsip visual
 Dunia tiap cerita berbeda, selalu tiga lapis (belakang lambat, tengah tokoh, depan gelap). Hantu dibangun ulang per cerita, satu ciri aneh yang mudah di-rig.
-Hibrida siluet (dipakai penuh di film Flannan, belum tayang): latar gambar Flow, tokoh siluet dan lapis depan dari kode. Rinciannya `references/latar-panorama.md`.
-
-## WAJIB BACA PER PERAN
-**Di awal sesi, tentukan perananmu, lalu baca SEMUA berkas di daftar perananmu sampai habis, satu per satu, sebelum menjawab atau mengerjakan apa pun.** Jangan membaca sebagian, jangan menebak isinya, jangan mengandalkan ringkasan di brief, dan jangan membaca berkas daftar peran lain. Jalur relatif ke folder skill ini. Bila aturan bersama di atas bertentangan dengan berkas perananmu, berkas perananmu yang berlaku untuk pekerjaanmu.
-
-### Showrunner
-- `peran/showrunner.md`
-
-### Penulis
-- `peran/perancang.md`
-- `peran/penulis-dialog.md`
-- `references/gaya-cerita-orang.md`
-- `references/tahap-detail.md`
-- `references/latar-panorama.md`
-- `references/jumpscare.md`
-- `references/rak-berkas.md`
-
-### Script Doctor
-- `peran/script-doctor.md`
-- `references/gaya-cerita-orang.md`
-- `references/latar-panorama.md`
-- `references/jumpscare.md`
-
-### Suara
-- `references/aturan-audio-inti.md`
-- `references/gaya-ai-studio.md`
-- `references/volume-dan-berkas.md`
-- `references/suara-flannan.md`
-- `references/jumpscare.md`
-- `references/rak-berkas.md`
-
-### Visual
-- `peran/visual.md`
-- `references/kerangka-kode.md`
-- `references/latar-panorama.md`
-- `references/perangkap.md`
-- `references/tahap-detail.md`
-- `references/rak-berkas.md`
-
-### Performa YouTube
-- `peran/performa-youtube.md`
-
-Gambar acuan (`references/acuan-gaya-desa.jpg`, `acuan-gaya-siluet.jpg`) dan `scripts/` dipakai sesuai instruksi di berkas di atas.
+Hibrida siluet **gaya Flannan + warna waktu buatan** (dipilih user 10 Des, Kebun Cemara): satu lukisan Flow per lokasi diwarnai pagi/sore/magrib/malam (tidak ada siang); barang yang bergerak dari Flow lewat latar hijau; tokoh, kabut tanah, dan semua cahaya dari kode. Rinciannya `references/latar-panorama.md`.

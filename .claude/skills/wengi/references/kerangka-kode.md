@@ -1,6 +1,6 @@
 # Kerangka kode film
 
-Ikuti `src/episodes/horor/kang/` sebagai contoh lengkap (Sinden = versi siluet).
+Ikuti `src/episodes/horor/kang/` sebagai contoh lengkap (Sinden = versi siluet). Mode hibrida gaya Flannan: `src/episodes/horor/kebuncemara/` (latar `<Img>` ikut kamera lewat `GambarDunia`, lapis SVG di atasnya; `film/dasar.ts` = tabel latar {berkas, hz, waktu, kabutY} + `WARNA_WAKTU` + `skala()`; barang PNG lewat `Benda` di `film/benda3.tsx`; posisi tetap sebagai konstanta di atas `shot.tsx`).
 
 ## Berkas
 - `kalimat.ts` (dibuat skrip): `[mulai, selesai, teks]` per kalimat, waktu ASLI VO.

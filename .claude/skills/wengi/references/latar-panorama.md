@@ -1,91 +1,85 @@
 # Latar panorama Flow + tokoh siluet (mode hibrida)
 
-**Status:** dipakai penuh di film Flannan (8 Des), belum tayang. Tetap uji SATU adegan dulu, nilai bersama user, baru generate sisanya. User yang membuat gambar di Flow.
+**Status (10 Des 2026, Kebun Cemara):** gaya bawaan = **lukisan Flannan + warna waktu buatan**. Gaya wayang (9 Des) dan monokrom realistis sudah dicoba lalu ditinggalkan user. Uji SATU latar master dulu, nilai bersama user, baru generate sisanya. User yang membuat gambar di Flow.
 
 ## Pembagian
-- **Latar:** gambar Flow. **Tokoh dan lapis depan:** kode.
-- **Siluet:** hitam, profil samping, satu aksen warna, rahang kecil mengikuti suara (`peran/visual.md`). Penanda pembicara = rahang + gestur (kepala, tangan, condong badan). Hantu boleh punya satu aksen warna dingin sebagai pembeda.
+- **Latar:** gambar Flow, SATU gambar per lokasi (bukan per waktu).
+- **Warna waktu:** skrip `scripts/warnai_waktu.py` (abu gambar dipetakan ke palet). Bulan, matahari, semua lampu: kode.
+- **Barang yang bergerak/dipakai tokoh:** gambar Flow yang dipotong dari latar hijau (bagian "Barang dari Flow").
+- **Tokoh, kabut tanah, cahaya, benda yang muncul/berubah bentuk:** kode.
 
-## Latar per lokasi (dibuat SESUDAH `shot.md`, hanya yang diminta shot)
-| Jenis | Pakai untuk | Catatan |
+## Gaya Flannan (bawaan)
+Acuan: `references/acuan-gaya-flannan.jpg` (desa Jawa malam dari film Flannan). Ciri: lukisan matte, sapuan kuas gouache lembut, siluet jelas, detail sedang, kabut berlapis, palet indigo-abu. Sudut tepi gelap.
+
+### Warna waktu: bukan natural (keputusan user 10 Des)
+**Tidak ada adegan siang.** Tiap waktu punya satu warna buatan:
+| Waktu | Rasa | Dipakai untuk |
 |---|---|---|
-| Tampak utama (drone panorama) | pembuka, pindah lokasi, penanda waktu | tanpa tokoh, atau hanya titik kecil |
-| Tampak depan (panorama setinggi mata) | semua adegan | satu gambar dipotong jadi 4-6 shot |
-| Interior, close-up | bila shot memintanya | benda kecil boleh digambar kode |
-| Sudut balik | momen POV tertentu saja | siluet tidak butuh shot bolak-balik |
+| pagi | hijau-toska pucat, dingin | sesudah kejadian, polisi, penggalian |
+| sore | jingga tembaga | datang, pembuka, jalan raya |
+| magrib | merah darah-magenta | menjelang kejadian (Harjo datang lagi) |
+| malam | indigo (versi "A") | malam biasa, kamar, rumah |
+| malam-gelap | indigo lebih pekat (versi "B") | titik kejut dan puncak (kebun adegan 5 & 8) |
+`python -I scripts/warnai_waktu.py latar.jpg L3_magrib.jpg magrib`. Malam pertama terlalu terang (kesan senja biru): user minta lebih gelap, lalu memilih A untuk umum + B untuk puncak. Versi lebih gelap lagi menenggelamkan siluet di tanah gelap.
+Penulis menulis waktu per adegan dengan empat pilihan ini; lokasi sama + waktu beda = gambar yang sama.
 
-## Acuan gaya (pilihan user)
-**Acuan gaya baku (pilihan user, 9 Des 2026): `references/acuan-gaya-desa.jpg`** (panorama desa malam: lukisan digital kaya, bambu, sawah berundak, rumah joglo berlampu, rumah warga berjendela amber, pohon kamboja, kabut). Lampirkan INI di prompt master gaya. Jangan memakai hasil film lain (mis. mercusuar Flannan, `out/flannan/.../acuan-gaya`) sebagai acuan: user menilai gaya itu jelek untuk film berikutnya. Hasil latar yang sudah disetujui di film yang SAMA boleh ditambahkan sebagai acuan kedua untuk menjaga keseragaman. `references/acuan-gaya-siluet.jpg` adalah versi lama yang lebih polos; jangan dipakai bila `acuan-gaya-desa.jpg` ada. Ciri yang dicari: 2D datar dan bersih, bentuk siluet sederhana, gradasi indigo malam, pita kabut terang di cakrawala, tanah depan gelap, satu aksen amber, bidang lapang. Di setiap prompt tulis lampiran itu "style reference only" (jangan tiru komposisi dan bendanya).
-Ditolak user (Flannan): lukisan minyak/gouache berkuas, detail realistis, pernak-pernik ("ga cocok sama karakter kita").
+### Wajib dari kode
+- **Kabut tanah** (`KabutTanah`), warnanya ikut waktu (`WARNA_WAKTU[w].kabut`), kekuatan dikurangi (gambar Flannan sudah berkabut).
+- **Semua cahaya** (lentera, lampu teras/meja, layar HP, senter, bulan): gambar Flow tanpa lampu menyala, tanpa bulan/matahari.
+- **Benda yang muncul/berubah** (bibit, lubang yang ditutup, buntalan, uang beterbangan, bayangan di balik kelambu, selimut): kode.
+
+### Pohon lokal
+Cemara lereng Jawa Tengah = **cemara gunung (Casuarina junghuhniana, daun menjuntai)**, bukan cemara Eropa lancip. Selalu tulis di prompt.
+Kampung = **desa masa kini** (bata diplester, genteng/seng, pagar besi); rumah kayu tua hanya bila cerita memintanya, dan sebut "the ONLY old wooden house".
 
 ## Alur di Flow
-1. Satu prompt **master gaya** (melampirkan acuan), nilai dulu.
-2. Prompt turunan **melampirkan master**.
+1. **Master dulu** (lokasi paling penting), lampiran 1: `acuan-gaya-flannan.jpg` ("style reference only ... do NOT copy its village"). Nilai bersama user.
+2. Lokasi lain: lampiran 1 = **hasil master** sebagai acuan gaya. **Tanpa sketsa** (keputusan user 10 Des: prompt saja cukup, hasil lebih bebas dan bagus). Visual mengukur ulang posisi dari hasil (`grid_dunia.py`).
+3. Sketsa hanya bila komposisi kacau (tidak ada tanah kosong, pintu/jendela/kasur salah tempat). Interior yang dipakai banyak adegan paling mungkin butuh.
+4. Unduh **4K** untuk latar (kamera zoom 1,2-2,6x; 2K hanya tajam tanpa zoom). Barang di latar hijau cukup ukuran biasa.
+5. Prompt dikumpulkan di satu HTML (kartu per gambar: lampiran, nama simpan, catatan, tombol salin) di `out/<film>/latar-flannan/prompt-flow.html`.
 
-Pelajaran dari percobaan user (8 Des):
-- `follow strictly / closely` membuat Flow menyalin bentuk kaku sketsa. Pakai **"rough placement guide"**.
-- Lampiran cenderung disalin komposisinya. Sudut balik: tulis tegas "do NOT reproduce its composition, camera turned 180 degrees", dan sebut bahwa kiri dan kanan tertukar.
-- Masih menyalin: generate tanpa lampiran dulu, baru samakan gayanya.
-
-## Sketsa tata letak (sebelum generate)
-`scripts/garis_bantu.py` (asli dari user) membuat dua gambar di folder tempat dijalankan:
-- `garis-bantu-perspektif.png`: panduan produksi (horizon, bingkai zoom, skala tokoh).
-- `sketsa-tata-letak-flow.png`: lampiran Flow tanpa teks ("rough placement guide").
-
-Jalankan dari `out/<slug>/latar/`. Isinya masih **desa Jawa** (ZONA dan bentuk sketsa tertulis di dalam skrip): untuk film lain, salin ke folder film lalu ubah salinannya.
-
-## Resep prompt yang terbukti (dari user; menghasilkan panorama desa acuan). Pakai struktur ini
-1. Satu kalimat soal lampiran: sketsa = "rough layout sketch" (horizon, posisi, ukuran zona); acuan = "style reference only".
-2. `Ultra-wide panoramic master background for a silhouette shadow-play horror film.` + tempat, tahun, waktu, sudut kamera.
-3. Isi **dari kiri ke kanan per zona** (far left / left-center / center / right-center / far right), tiap zona satu benda utama yang jelas.
-4. `Behind the scene:` langit, benda jauh, bulan.
-5. `Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes. Strict limited palette: <3-4 warna> and warm amber only from <sumber>. A soft band of fog along the horizon. Clear depth layers. Foreground edges and corners fade into pure black.`
-6. `Calm, still, eerie, dreamlike, quiet enough to fall asleep to.`
-7. `Wide 21:9 panorama, highly detailed, sharp, no people, no characters, no animals, no text, no watermark, keep open empty ground in front of every zone for characters.`
-
-Kata "gouache-like" boleh; yang membuat Flannan ditolak dulu adalah tanpa acuan, tanpa pembagian zona, dan penuh detail kecil realistis.
-
-## Kerangka prompt
-Kerangka awal, BUKAN prompt yang sudah diuji. Ganti isi `<...>`, dan catat di sini versi yang terbukti bagus.
-
-Master:
+## Resep prompt (TERBUKTI di Kebun Cemara)
 ```
-Wide flat 2D illustrated background, 16:9, style reference only from the attached image (do NOT copy its composition or objects). <place>, <time of day>, <weather>. <art style and palette>. Camera: <aerial drone view / eye level>. Clear horizon line. Open walkable ground in the lower third. No people, no animals, no text.
-```
-Turunan:
-```
-Same art style, palette and lighting as the attached master image. New view: <place>, eye-level camera. The attached sketch is only a rough placement guide. Must be clearly visible: <key objects>. No people, no text.
-```
-Sudut balik:
-```
-Same art style as the attached image, but do NOT reproduce its composition: the camera is turned 180 degrees. What was on the left is now on the right. We now see <what is behind>. No people, no text.
-```
+The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
 
-## Upscale (tugas tim desain/Rig, SEBELUM latar dipasang)
-```
-python -I .claude/skills/wengi/scripts/upscale.py <gambar atau folder> --keluar public/wengi/<slug>/latar
-```
-- Bawaan tinggi 2160 (21:9 ±5100x2160). User cukup mengirim hasil Flow apa adanya; tim yang memperbesar. Lebih baik lagi kalau unduhannya versi terbesar.
-- Real-ESRGAN lokal (`D:/projek/realesrgan/app`), satu proses sekali jalan; tutup Studio dulu.
-- Sesudahnya bandingkan potongan zoom 2x sebelum dan sesudah. Kabut atau tekstur kuas jadi licin/pecah: coba `--foto`.
+Ultra-wide panoramic background for a silhouette shadow-play horror film. <tempat>, eye-level camera, arranged from left to right:
+far left: ...;
+left-center and center: ... with a low pale fog bank lying on it;
+right-center and far right: ....
+Behind the scene: misty layered hills and a pale hazy sky, lightest near the horizon.
 
-## Teknis
-- Upscale panorama ke 4K. **Zoom biasa sampai 2x, tampak dekat sampai ±3,5x** (latar agak lembut, diterima user); supaya tajam di 1080p pada zoom 2x, tinggi gambar perlu ±2160 (21:9 = 5040x2160; 16:9 = 3840x2160). Lebih kecil dari itu akan agak lembut. Tampak dekat tetap di adegan yang sama, bukan gambar sisipan terpisah. Upscale tidak menambah detail asli, jadi cek ketajaman di zoom terbesar.
-- Satu proses berat sekali jalan.
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable silhouettes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. Soft bands of fog. The areas behind the open ground are clearly lighter than black, so solid black human silhouettes read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Village houses are present-day Javanese village houses (plastered brick, clay tile or zinc roofs, iron fences); the only old wooden house is the one named in the prompt. The pine trees are Javanese mountain casuarina (cemara gunung, Casuarina junghuhniana): slender trunks with soft drooping needle clusters, NOT Christmas-tree firs.
+Calm, still, eerie, dreamlike, quiet enough to fall asleep to.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.
+```
+Interior: "seen straight on from the side like a shadow puppet stage"; dinding belakang terang dari jendela supaya siluet terbaca.
+
+## Barang dari Flow (teknik bus, disetujui 10 Des)
+Barang yang **bergerak, dibuka-tutup, atau muncul di sebagian shot saja** (bus, motor, bangku, peti, meja berlaci) dibuat begini, jadi gayanya sama dengan latar:
+1. Generate latar **dengan** barangnya (berdiri bebas, tidak menempel benda lain/tidak tertutup; kendaraan tepat dari samping).
+2. **Edit** hasil itu: "remove <barang> completely ... change nothing else" -> latar bersih (dipakai sebagai latar).
+3. Barang saja di **hijau #00FF00** (lampiran: hasil no. 1): "pure #00FF00 everywhere, no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque".
+4. Dua keadaan (laci/peti tertutup dan terbuka): buat yang tertutup, lalu yang terbuka dengan lampiran **hasil yang tertutup** ("same size, same position in the frame") supaya proporsinya sama. Bandingkan lebar badan keduanya; yang badannya melar ditolak.
+5. `python -I scripts/potong_hijau.py hijau.jpg barang.png`, lalu warnai per waktu: `warnai_waktu.py barang.png barang_sore.png sore --benda`.
+6. Letak barang di dunia: bandingkan gambar dengan barang vs gambar bersih (selisih piksel) -> kotak barang -> x tengah, alas y, lebar.
+Kendaraan yang ditumpangi tokoh: JANGAN dari Flow, gambar kode bersama penumpangnya (`peran/visual.md`, jebakan). Kendaraan lain: sebut model ("Honda Supra Fit, Indonesian underbone moped") dan **"side stand and center stand both folded up, riding position"**; Flow cenderung menurunkan standar. Kendaraan yang ditumpangi: tanpa orang (pengendara = rig).
+Tetap kode: yang menyala (HP, lampu), yang menutupi badan pas (selimut), bayangan di balik kain.
 
 ## Skala tokoh (WAJIB untuk Visual)
-Pada panorama setinggi mata: **tinggi tokoh ≈ (posisi kaki − horizon) × 1,03** (piksel, y ke bawah), sehingga kepala orang dewasa berdiri jatuh di sekitar garis horizon. Anak, tokoh duduk, dan sosok sangat tinggi dikalikan sesuai tinggi aslinya.
-**Tidak berlaku** untuk drone, sudut dari atas atau bawah, dan lantai yang menanjak (dermaga bertangga): ukur terhadap benda di gambar (pintu ±2 m).
+Panorama setinggi mata: **tinggi tokoh ≈ (kaki − hz) × 1,03** (koordinat dunia). Tiap latar punya `hz` sendiri di `film/dasar.ts`. Tanpa sketsa, ukur `hz` dari benda yang tingginya diketahui (pintu ±2 m, halte, bus, kasur): orang dewasa ±0,85 tinggi pintu.
+`python -I scripts/grid_dunia.py latar.jpg kisi.jpg` lalu baca: lantai/teras, tangga, pintu, jendela, kasur, jalan.
+Tidak berlaku untuk drone: ukur terhadap benda (halte, rumah) lalu hitung ukuran tokoh/motor dari sana.
 
-Cek di gambar jadi, sebelum merakit:
-```
-python scripts/cek_skala.py latar.jpg --horizon 0.46 --kaki 0.25,0.80 0.60,0.92
-```
-Nilai di bawah 1 dibaca sebagai pecahan lebar/tinggi gambar, selain itu piksel. Hasil: `<nama>_garis.jpg` berisi garis horizon dan kotak tinggi tokoh di tiap titik kaki.
+## Teknis
+- Dunia 2546 x 1080 (21:9). Latar <2546 diperbesar ke ukuran itu; 4K dibiarkan (ukuran tampil diatur kode, jadi lebih tajam).
+- Flow tidak memberi 4K: `python -I scripts/upscale.py <gambar> --keluar <folder>` di laptop (Real-ESRGAN lokal, `--foto` untuk daun halus). Di sandbox cloud torch tidak bisa diunduh.
+- Zoom biasa 1,2-1,6x, tampak dekat sampai ±2,6x (drone ke rumah). Tampak dekat tetap di adegan yang sama.
 
-## Terbang drone dari satu panorama (disetujui 8 Des)
-Untuk shot pembuka; shot tenang cukup zoom atau geser pelan. Tanpa video Flow.
-- Pisahkan objek utama jadi PNG dan buat latar bersih (contoh: `out/flannan/drone/pisah.py`).
-- Lapisan dengan kecepatan berbeda: langit hampir diam, cakrawala naik, laut meluncur, objek membesar makin cepat, kabut diterobos.
-- Zoom saja tidak terasa terbang. Wajib: geser samping dan benda dekat (karang) yang melintas lebih cepat daripada objek utama.
-- Contoh kode: `src/episodes/horor/flannan/Drone.tsx`.
+## Terbang drone dari satu panorama
+Kebun Cemara: cukup **zoom/geser pelan ke rumah** (keputusan user 9 Des), tanpa memisah rumah. Untuk terbang sungguhan: pisahkan objek utama jadi PNG + latar bersih, lapisan dengan kecepatan berbeda (`src/episodes/horor/flannan/Drone.tsx`).
+
+## Arsip: gaya yang ditinggalkan
+- Wayang (siluet hitam tanpa detail, 9 Des): siang tidak seram, pewarnaan ulang ke siang gagal.
+- Monokrom realistis + rig hitam (9 Des): tokoh terlihat seperti stiker; gradien di rig memperlihatkan sambungan (manekin).
+- Latar digambar kode penuh: ditolak ("mending gambar asli lebih detail").

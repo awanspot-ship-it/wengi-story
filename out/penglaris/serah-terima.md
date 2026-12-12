@@ -30,3 +30,11 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 - Berkas hasil Flow ada di `latar-flannan/kandidat_sesi1/` (18 JPG): master L1-A, L2-A, L2b-A, L3-A, L4-A; L1_kosong, L3_kosong (+cadangan); brankas (tertutup, buka_kosong, buka_isi), petromaks, depan_tiang, depan_karung, kerumunan_lapisan; dua berkas bernama acak ("Stall_wrapped_in_iron_chain" = lapak13_rantai, "Locked_wooden_doors_on_green" = gudang_pintu_rapat).
 - BELUM dicek isi gambarnya (daftar wajib master, kebersihan kosong). Prompt: `prompt-sesi1.txt`, `prompt-sesi2.txt`, `prompt-sesi3.txt`. Sesi 3 baru sebagian jalan (blok A sebagian).
 - Berikutnya: cek master vs daftar wajib, cek kosong vs master, lanjut blok sesi 3 yang belum ada (lapak13_simpul, gudang_pintu_celah, blok B, C, D), ukur posisi dari selisih piksel, upscale.
+
+### Hasil cek isi (12 Des 14:55)
+- MASTER SEMUA BAGUS dan memenuhi daftar wajib: L1-A_eab6ff47, L2-A_cf8fac58, L2b-A_a8fb4aa6, L3-A_e3a14ba5, L4-A_2ef01d72 (1584x672). Catatan kecil: L4 ada seulas asap tipis di pedupaan (nanti dihapus atau dibiarkan).
+- L1_kosong_42c72417 dan L3_kosong_3d424494 BERSIH (hanya benda yang disebut hilang). Pakai ini. Cadangan tidak perlu.
+- Benda (1024x1024 hijau): brankas_buka_kosong OK, brankas_buka_isi OK (3 rak), petromaks OK tapi kaca lampu bernuansa hijau (cek saat potong), depan_tiang OK, depan_karung OK, kerumunan_lapisan OK (berdiri melingkar penuh, bukan setengah lingkaran; masih bisa dipakai).
+- SALAH: brankas_tertutup masih tampak TERBUKA berisi uang (diganti nama jadi SALAH_...). Perlu dibuat ulang dari acuan buka_kosong: tutup pintunya.
+- Salah nama dari Agent: berkas lapak13 ternyata KEADAAN SIMPUL (rantai dua lapis, simpul besar, kelopak) -> diganti nama lapak13_simpul; lapak13_rantai (keadaan pertama) BELUM ada. Berkas pintu gudang tampak celah di daun kanan -> diganti nama gudang_pintu_celah; gudang_pintu_rapat BELUM ada.
+- BELUM ada: brankas_tertutup (benar), lapak13_rantai, gudang_pintu_rapat, seluruh blok B (L3), C (selimut, pintu rumah), D (benda kecil, sisipan).

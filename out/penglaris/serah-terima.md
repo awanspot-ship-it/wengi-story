@@ -43,3 +43,30 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 - Semua aset Flow lengkap dan sudah dicek mata. Daftar pilihan akhir + catatan: `latar-flannan/terpilih.md`. Hasil mentah: `kandidat_sesi1/`, `kandidat_sesi3/`.
 - Catatan: tirai_sibak batang gorden kepanjangan (potong), petromaks kaca hijau, sisipan uang bertulisan BANK INDONESIA (putusan user), kerumunan melingkar penuh.
 - Langkah Visual berikutnya: ukur posisi, potong hijau, upscale, warna waktu, rig tokoh.
+
+## SERAH TERIMA VISUAL - 12 Des 15:05 (baca ini dulu di sesi baru)
+**Untuk:** Visual (sesi baru). **Film:** Penglaris.
+**Kalimat siap tempel:** "Visual: lanjutkan film Penglaris. Baca bagian paling bawah `out/penglaris/serah-terima.md` dan `out/penglaris/latar-flannan/terpilih.md`."
+
+**Sudah selesai**
+- Naskah beku (141 baris), `shot.md` draft 6 (136 shot, kamera dalam batas panorama, belum dicek subagent segar; tanya user dulu karena ini putaran ke-3+).
+- Seluruh aset Flow dibuat dan dicek mata. Pilihan akhir tiap nama: `latar-flannan/terpilih.md`. Mentah: `kandidat_sesi1/`, `kandidat_sesi3/`. Prompt yang dipakai: `prompt-sesi1/2/3.txt`, `prompt-sesi3-perbaikan.txt`.
+- User sedang UPSCALE x4 di Google Colab (Real-ESRGAN_x4plus) untuk 7 latar: L1-A, L1_kosong, L2-A, L2b-A, L3-A, L3_kosong, L4-A (1584x672 jadi 6336x2688). Hasil akan dikirim user ke chat. Bila nama berkas tetap, pasangkan langsung.
+
+**Langkah berikutnya (urutan)**
+1. Cek hasil upscale (tajam, bidang bersih, ukuran tepat x4, tidak di-crop).
+2. Ukur posisi benda L1 dan L3 dari selisih piksel master vs kosong (ukur di versi 1584, skalakan x4). Benda hasil Flow bukan potongan master, jadi letak dan ukuran diukur dari selisih. Catat `hz` (garis tanah) tiap latar.
+3. Potong latar hijau (`potong_hijau.py`; kelereng magenta), sisipan dan kotak kontak (benda_kecil_1 isi 16, benda_kecil_2 isi 9) dipotong per benda. Petromaks: kaca bernuansa hijau, periksa. Tirai_sibak: potong batang gorden jadi selebar tirai_tutup. Etalase: kaca samping tembus hijau, biarkan transparan.
+4. Warna waktu (`warnai_waktu.py`: pagi, sore, magrib, malam, malam-gelap; subuh = pagi-gelap).
+5. Rig tokoh BERWARNA (wajah dan mulut tampak) lewat skill `anthropic-skills:rig-humanoid-samping`; hanya Si Kecil siluet hitam, dua titik putih besar sebagai mata, tanpa mulut; Mbah Joyo rig berwarna. Daftar rig di `shot.md` bagian E.
+6. Adegan Remotion di `src/episodes/horor/penglaris/`; preview dinilai user di Remotion Studio; render hanya di GitHub Actions setelah user setuju.
+
+**Putusan user yang masih terbuka**
+- `sisipan_tanda_tangan` bertulisan BANK INDONESIA 100 (diminta polos): boleh atau minta ulang?
+- Skill Penulis: usulan aturan baru lewat `propose_skills` setelah lembar shot dinilai bagus (8 aturan kandidat ada di `catatan_cek.md`).
+- `youtube/unggah.md` belum dibuat; teks thumbnail Panggilan Ketiga belum dijawab.
+
+**Aturan user yang harus dijaga**
+- Latar berlapis; hanya benda yang berubah, bergerak, atau berada di depan tokoh dipisah (benda statis tetap di lukisan).
+- Rig berwarna kecuali Si Kecil. Kamera memanfaatkan panorama 2546x1080, zoom maksimum 4x (tidak pecah), batas tengah kamera 960/z sampai 2546-960/z, kecepatan pan <= 180 px/s dunia, zoom <= 0.15 z/s.
+- Diskusi dulu sebelum mengubah berkas cerita. Jangan render MP4 preview. Jawab santai dan singkat.

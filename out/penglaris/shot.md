@@ -1,6 +1,6 @@
 # Lembar shot: Penglaris
 
-Status: **DRAFT 2** (12 Des 2026), berdasar `naskah.md` BEKU baris 1-141. Sudah dicek subagent 1 putaran (`catatan_cek.md`, 15 temuan, semua dikerjakan di draft ini); belum dicek putaran 2.
+Status: **DRAFT 3, SIAP DIKIRIM** (12 Des 2026), berdasar `naskah.md` BEKU baris 1-141. Dicek subagent 2 putaran (`catatan_cek.md`); temuan putaran 2 dikerjakan di draft ini. Putaran lembar shot maksimal 2.
 Mode: hibrida siluet. Wajah tidak pernah terlihat; ekspresi = gestur. Waktu hanya pagi / sore / magrib / malam / malam-gelap (tidak ada siang). Naskah menyebut "subuh": dibuat sebagai **pagi-gelap** = pewarnaan pagi digelapkan + satu pita langit pucat di satu sisi panorama + kabut tanah. Kolom durasi belum ada: baru bisa diisi setelah wav narasi.
 
 **Aturan transisi (satu aturan, dipakai semua adegan):**
@@ -24,14 +24,14 @@ Mode: hibrida siluet. Wajah tidak pernah terlihat; ekspresi = gestur. Waktu hany
 
 **Total: 5 lukisan, 10 kombinasi warna** (L1 x5, L2 x2, L2b x1, L3 x1, L4 x1). Hujan di 17.7-17.8 adalah overlay dari kode di atas L2 malam. Bila terlalu mahal: L3 dan L4 digabung jadi satu interior gelap berbeda isi (keputusan di Visual).
 
-**Benda yang bergerak atau dibuka-tutup (latar hijau, dibuat Visual):** kelereng hijau (satu benda, dipakai sepanjang film), brankas (pintu terbuka, engsel dan lubang kunci utuh), kunci besar, kaleng uang Yem, **amplop upah (cokelat tebal)** dan **amplop cicilan (kain diikat)** harus tampak beda, **lembar uang bertanda tangan** (close-up 9.2, tanda tangan terbaca), gulungan uang dan kain penutupnya (3), kain basah (3B), buku kas Suryo (saku kemeja), buku hitam Haji (dibuka/ditutup/diselipkan ke baju, jatuh dan dipungut di 16.8), tasbih, kantong kain biji sawi, mangkuk susu, mangkuk dan sendok (17), gelas (14), nasi bungkus daun, bakul (4.5, juga benda depan transisi 5.1), selimut Rani (ditarik), obor, kentongan, tali pengikat Dirman, pintu rumah Karti (dibuka dari dalam di 13B).
+**Benda yang bergerak atau dibuka-tutup (latar hijau, dibuat Visual):** kelereng hijau (satu benda, dipakai sepanjang film), brankas (pintu terbuka, engsel dan lubang kunci utuh), kunci besar, kaleng uang Yem, **amplop upah (cokelat tebal)** dan **amplop cicilan (kain diikat)** harus tampak beda, **lembar uang bertanda tangan** (close-up 9.2, tanda tangan terbaca), gulungan uang dan kain penutupnya (3), kain basah (3B), buku kas Suryo (saku kemeja), buku hitam Haji (dibuka/ditutup/diselipkan ke baju, jatuh dan dipungut di 16.8), tasbih, kantong kain biji sawi, mangkuk susu, mangkuk dan sendok (17), gelas (14), nasi bungkus daun, bakul (4.5, juga benda depan transisi 5.1), selimut Rani (ditarik), obor, kentongan, tali pengikat Dirman, pintu rumah Karti (dibuka dari dalam di 13B), **tongkat Karti (17.1), gembok besar dan lentera kecil Karti (9B), pintu samping kecil dan tirai di L3, lembaran-lembaran di meja Haji**.
 **Dari kode:** telapak kaki kecil basah (jejak muncul satu per satu), bayangan Si Kecil di dinding, kabut tanah, hujan, cahaya (petromaks, teplok, obor).
 
 ## B. Daftar bunyi (untuk Suara; diturunkan dari kolom "Suara" dan "Jembatan")
 
 | Bunyi | Adegan (shot) | Catatan |
 |---|---|---|
-| Ambien subuh: jangkrik, angin, petromaks mendesis | 1, 3B, 13B | pagi-gelap; **tanpa ayam di adegan 1** (baris 1); 13B tambah **kokok ayam jauh** (penanda subuh, beda dari 13) |
+| Ambien subuh: jangkrik, petromaks mendesis (adegan 1 **tanpa angin**; 3B dan 13B boleh ada angin pelan) | 1, 3B, 13B | pagi-gelap; **tanpa ayam di adegan 1** (baris 1); 13B tambah **kokok ayam jauh** (penanda subuh, beda dari 13) |
 | Ambien pasar pagi (kerumunan, tawar-menawar) | 2, 4, 7, 9, 17.1, 18 | agak sepi (krismon) |
 | Ambien pasar sore | 12, 5.1 | lebih rendah dari pagi |
 | Ambien pasar malam (angin, jauh sunyi) | 8, 13, 15, 16 | |
@@ -66,6 +66,7 @@ Mode: hibrida siluet. Wajah tidak pernah terlihat; ekspresi = gestur. Waktu hany
 | Sendok dan mangkuk | 17.4, 17.8 | |
 | Batuk lemah | 17.2, 17.6 | |
 | Hujan malam | 17.7, 17.8 | overlay hujan |
+| Napas tokoh (tertahan, bergetar, berat, tarikan) | 9.4, 9B.5, 13.2, 13.4, 14.10, 15.10, 17.3 | tanpa bisik; napas saja |
 | Langkah (tanah, lantai kayu, kerumunan) | seluruh adegan | per lantai |
 
 Tidak ada musik melodi; bila dipakai, tunggal rendah, ditentukan Suara.
@@ -79,7 +80,7 @@ Denah: kantor di kiri; brankas di dinding tengah kantor; lorong ke belakang di t
 
 | Shot | Baris | Ukuran | Isi visual | Posisi | Kamera | Transisi masuk | Suara | Mulut |
 |---|---|---|---|---|---|---|---|---|
-| 1.1 | 1 | jauh | Pasar gelap, lapak tertutup terpal; **petromaks berayun padahal tak ada angin**; Suryo kecil berjalan sendiri ke kantor | Suryo: kiri-tengah -> depan kantor (kiri) | maju pelan | langsung buka (bukan layar hitam) | ambien subuh naik dari hening; **satu bunyi kelereng jauh** | narator |
+| 1.1 | 1 | jauh | Pasar gelap, lapak tertutup terpal; **petromaks berayun padahal tak ada angin**; Suryo kecil berjalan sendiri ke kantor | Suryo: kiri-tengah -> depan kantor (kiri) | maju pelan | langsung buka (bukan layar hitam) | ambien subuh (jangkrik, petromaks mendesis, **tanpa angin**) naik dari hening; **satu bunyi kelereng jauh** | narator |
 | 1.2 | 2 | setengah badan | Suryo menepuk buku kas di saku kemeja dengan puas, lalu memutar kunci pintu kantor | depan pintu kantor | diam | cut | kunci pintu kantor | narator |
 | 1.3 | 3-4 | badan penuh | Suryo memutar kunci brankas **sampai selesai**; pintu terbuka dan **dalamnya kosong terlihat**; bahu terangkat, kepala miring; ia menoleh ke tangan sendiri | Suryo depan brankas | diam | cut | kunci selesai, pintu terbuka | Suryo: bahu naik, kepala miring (heran) |
 | 1.4 | 5 | benda | Tangan Suryo meraba engsel dan lubang kunci: utuh, tanpa goresan | brankas | diam | cut | hening pendek | narator |
@@ -210,7 +211,7 @@ Denah (dilihat dari lorong L1): pintu gudang di ujung lorong kiri belakang; **is
 
 | Shot | Baris | Ukuran | Isi visual | Posisi | Kamera | Transisi masuk | Suara | Mulut |
 |---|---|---|---|---|---|---|---|---|
-| 9B.1 | - | jauh | Ambang gudang gelap; siluet Dirman terikat di tiang di dalam bayangan; Karti menyelinap dengan bungkusan dari kanan lorong | Dirman dalam bayangan tengah; Karti kanan -> ambang | maju pelan | fade (waktu beda, lokasi sama) | angin gudang, karung bergesek | - |
+| 9B.1 | - | jauh | Ambang gudang gelap, **gembok besar tergantung terbuka di gerendel (pintu hanya dirapatkan, Haji menjaga kuncinya tapi lalai)**; **lentera kecil di tangan Karti menerangi tali di pergelangan Dirman (terbaca)**; siluet Dirman terikat di tiang di dalam bayangan; Karti menyelinap dengan bungkusan dari kanan lorong | Dirman dalam bayangan tengah; Karti kanan -> ambang | maju pelan | fade (waktu beda, lokasi sama) | angin gudang, karung bergesek | - |
 | 9B.2 | 66 | setengah badan | Siluet Dirman mengangkat kepala, tubuh condong ke arah langkah | Dirman tiang | diam | cut | tali berderit | Dirman: kepala terangkat |
 | 9B.3 | 67 | benda | Nasi bungkus daun diletakkan di ambang dekat kaki Dirman | lantai ambang | diam | cut | daun | Karti: tangan menaruh |
 | 9B.4 | 68-69 | setengah badan | Dirman menunduk ke bungkusan, lalu menoleh ke arah Karti; kepala miring | Dirman tiang | diam | cut | ambien | Dirman: kepala miring |
@@ -243,8 +244,8 @@ Denah: tungku kiri, tikar Joyo tengah kanan, Karti bersujud depan kiri. Joyo sil
 | 11.2 | 79 | badan penuh | **Kilas balik (kabut masuk, sepia-redup):** Karti berlutut Januari; Joyo menaruh kelereng ke telapaknya; bayangan kecil naik dari tanah | Karti-Joyo tengah | maju pelan | kabut masuk | kelereng di telapak | Joyo: tangan terulur, kepala tegak |
 | 11.3 | 80 | setengah badan | **Kabut keluar, kembali ke sekarang:** Karti bersujud, dahi di tanah, kedua tangan menangkup | Karti depan kiri | diam | kabut keluar | dupa | Karti: dahi di tanah, tangan menangkup |
 | 11.4 | 81-82 | setengah badan | Joyo duduk tegak, tangan di lutut, kepala menunduk; tungku menyala di sebelahnya | Joyo tengah kanan | diam | cut | api tungku | Joyo: kepala menunduk, tangan diam |
-| 11.5 | 83 | benda | **(sisipan gaya kilas balik)** Mangkuk susu dan kelereng di telapak tangan Joyo, bergeser pelan | tangan Joyo | diam | cut | kelereng di telapak | Joyo: tangan terulur |
-| 11.6 | 84-85 | badan penuh | Karti mengangkat wajah ke Joyo; Joyo menggeleng pelan | Karti-Joyo | diam | cut | angin | Karti: kepala terangkat; Joyo: menggeleng |
+| 11.5 | 83 | benda | **(sisipan gaya kilas balik)** Mangkuk susu dan kelereng di telapak tangan Joyo, bergeser pelan | tangan Joyo | diam | kabut masuk (warna kilas balik) | kelereng di telapak | Joyo: tangan terulur |
+| 11.6 | 84-85 | badan penuh | Karti mengangkat wajah ke Joyo; Joyo menggeleng pelan | Karti-Joyo | diam | kabut keluar (kembali ke sekarang) | angin | Karti: kepala terangkat; Joyo: menggeleng |
 
 Jembatan 11 -> 12: api tungku turun; ambien sore naik di akhir 11.6.
 
@@ -299,9 +300,9 @@ Denah (sudah ditanam di 5.1): pintu depan kanan, etalase kayu tinggi kiri depan 
 | 14.1 | - | jauh | Suryo di depan meja Haji; Haji masuk ke ruang dalam lewat tirai kanan-belakang | Suryo meja; Haji -> tirai | diam | fade (waktu beda) | tasbih menjauh | - |
 | 14.2 | 102 | benda | Tangan Suryo membuka buku hitam di antara lembaran, jari menelusuri satu baris "K. dua lembar bertanda" | meja | diam | cut | halaman | Suryo: kepala menunduk |
 | 14.3 | - | setengah badan | Suryo menyelipkan buku ke balik baju lalu **menggeser tumpukan lembaran ke atas bekas tempat buku**; kepala menoleh ke tirai | Suryo meja | diam | cut | kain, kertas | Suryo: kepala menoleh |
-| 14.4 | 103-104 | badan penuh | Haji keluar dari tirai membawa gelas, menaruhnya di meja; Suryo menerima, menunduk pamit, berjalan ke pintu kanan; **Haji mengantar sampai pintu dan membelakangi meja** | Haji tengah -> pintu kanan; Suryo -> pintu kanan | diam | cut | gelas diletakkan, pintu berderit | Suryo: tangan menangkup; Haji: tangan membuka |
+| 14.4 | 103-104 | badan penuh | Haji keluar dari tirai membawa gelas, menaruhnya di meja; Suryo menerima, menunduk pamit, berjalan ke pintu kanan; **Haji mengantar sampai pintu, menutup pintu, lalu membawa gelas kembali ke rak belakang (jeda pendek: kamera mengikuti ke kiri)** | Haji tengah -> pintu kanan -> rak belakang; Suryo -> keluar pintu kanan | geser pelan ke kiri | cut | gelas diletakkan, pintu berderit | Suryo: tangan menangkup; Haji: tangan membuka |
 | 14.5 | - | jauh | **Haji membelakangi di rak belakang menata barang**; di kiri pintu samping terbuka sedikit; Suryo menyelinap masuk dan jongkok di balik etalase kayu (hanya ujung kepala siluet terlihat) | Haji rak belakang; Suryo pintu samping kiri -> etalase kiri depan | diam | cut | pintu samping pelan | - |
-| 14.6 | 105 | setengah badan | Karti masuk dari pintu kanan, kedua tangan terbuka memohon; **Haji berbalik dari rak dan berdiri di depan etalase kanan (tidak di meja)** | Karti kanan depan; Haji tengah | diam | cut | pintu kanan | Karti: tangan terbuka; Haji: berbalik |
+| 14.6 | 105 | setengah badan | Karti masuk dari pintu kanan, kedua tangan terbuka memohon; **Haji berbalik dari rak, berdiri di tengah toko menghadap ke kanan (ke Karti), membelakangi etalase kiri tempat Suryo jongkok; Suryo tersembunyi dari Haji, bukan dari kamera** | Karti kanan depan; Haji tengah | diam | cut | pintu kanan | Karti: tangan terbuka; Haji: berbalik |
 | 14.7 | 106 | setengah badan | Haji menghadap Karti, tangan di balik punggung, tasbih berhenti | Haji tengah | diam | cut | tasbih berhenti | Haji: tangan di punggung |
 | 14.8 | 107 | setengah badan | Karti menutup mulut dengan tangan, mundur setengah langkah | Karti kanan | diam | cut | napas | Karti: tangan menutup mulut |
 | 14.9 | 108 | setengah badan | Haji mencondongkan badan ke Karti, kepala miring | Haji-Karti | diam | cut | tasbih | Haji: tubuh condong |
@@ -345,11 +346,11 @@ Denah: sama dengan 15; lingkaran warga terbuka ke tengah; **Si Kecil naik dari t
 Jembatan 16 -> 17: dengung turun perlahan; ambien pasar pagi pelan naik di akhir 16.8.
 
 ### ADEGAN 17: montase L1 pagi, L2 malam, L2b pagi-gelap; beberapa bulan kemudian (pengecualian: cut antar-potongan)
-Denah L2: dipan Hartono kiri (ia menatap ke kanan); Karti terbaring di dipan kanan (dipan yang dulu dipakai Rani); Rani duduk di tepi dipan Karti.
+Catatan montase: potongan **tidak berurutan waktu** (17.4a pagi-gelap = hari lain; sisanya malam). Denah L2: dipan Hartono kiri (ia menatap ke kanan); Karti terbaring di dipan kanan (dipan yang dulu dipakai Rani); Rani duduk di tepi dipan Karti.
 
 | Shot | Baris | Ukuran | Isi visual | Posisi | Kamera | Transisi masuk | Suara | Mulut |
 |---|---|---|---|---|---|---|---|---|
-| 17.1 | 129 | jauh | L1 pagi: lapak 13 dengan rantai dan simpul kain; warga menutup pintu lapak saat Karti lewat; **Karti bahu bungkuk, langkah pelan, memakai tongkat** | lapak 13 kanan belakang; Karti kiri -> kanan | diam | fade (beberapa bulan kemudian) | ambien pasar pelan | narator |
+| 17.1 | 129 | jauh | L1 pagi: lapak 13 dengan rantai dan simpul kain; warga menutup pintu lapak saat Karti lewat; **Karti bahu bungkuk, langkah pelan, memakai tongkat, bayangan kecil menempel di bahunya (baris 125)** | lapak 13 kanan belakang; Karti kiri -> kanan | diam | fade (beberapa bulan kemudian) | ambien pasar pelan | narator |
 | 17.2 | 130 | setengah badan | L2 malam: Karti di dipan, kurus, batuk; bayangan kecil duduk di dadanya, tangan menghitung napas | dipan kanan | diam | cut | tap basah, batuk, hitungan tipis | narator |
 | 17.3 | 131 | badan penuh | Karti berbaring, tangan terulur ke Rani di tepi dipan | dipan kanan | diam | cut | napas lemah | Karti: tangan terulur |
 | 17.4a | - | jauh | **L2b pagi-gelap: Dirman lewat di gang di depan pintu rumah Karti, kepala lurus, tidak menoleh, tidak masuk** | gang kiri -> kanan | diam | cut | langkah di tanah | - |
@@ -375,7 +376,7 @@ Denah: lorong tengah, lapak 13 kanan belakang, Suryo di depan kantor kiri, Yem d
 
 ## D. Daftar untuk Visual
 
-**Tokoh yang perlu rig:** Karti (penuh), Rani (penuh), Pak Suryo (penuh), Haji Sulaiman (penuh), Dirman (penuh), **Mbok Yem (penuh: ±10 gestur di 8 adegan)**, **Hartono (ringan tapi punya pose: berbaring, kepala turun-naik, bahu terangkat, tangan terulur/gemetar)**; siluet saja: Mbah Joyo, Si Kecil (siluet kecil botak, mata besar tanpa kelopak atau dua titik putih; naik ke bahu Karti dan duduk di dada Karti dibuat sebagai **bayangan yang menempel**, bukan rig berjalan); warga (satu lapisan kerumunan siluet siap pakai + varian tangan menunjuk dan menutup telinga; kerumunan berobor = satu lapisan + 2-3 obor bergerak).
+**Tokoh yang perlu rig:** Karti (penuh), Rani (penuh), Pak Suryo (penuh), Haji Sulaiman (penuh), Dirman (penuh), **Mbok Yem (penuh: ±10 gestur di 8 adegan)**, **Hartono (ringan tapi punya pose: berbaring, kepala turun-naik, bahu terangkat, tangan terulur/gemetar)**; siluet saja: Mbah Joyo, Si Kecil (siluet kecil botak, mata besar tanpa kelopak atau dua titik putih; naik ke bahu Karti dan duduk di dada Karti dibuat sebagai **bayangan yang menempel**, bukan rig berjalan; butuh **rig ringan** untuk menoleh dan mengulurkan tangan di 16.3); warga (satu lapisan kerumunan siluet siap pakai + varian tangan menunjuk dan menutup telinga; kerumunan berobor = satu lapisan + 2-3 obor bergerak).
 **Pose penting:** Karti sujud, Karti merentangkan lengan, Karti bersandar tongkat, Suryo jongkok di balik etalase, Dirman diikat di tiang (kepala menunduk), Haji menggeser tasbih, Hartono bahu terangkat, Karti terbaring dengan bayangan di dada.
 **Latar dan benda:** bagian A.
 **Catatan produksi:** 11 suara tampil; tokoh baru tiap adegan paling banyak 2; ada 1 match cut (15.9 ke 16.1) dan tidak ada "lampu padam"; kolom durasi diisi setelah wav narasi.

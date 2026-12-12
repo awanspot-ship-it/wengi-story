@@ -16,140 +16,119 @@ const acak = (i: number) => {
   return v - Math.floor(v);
 };
 
-const Pepohonan: React.FC<{ y0: number; fill: string; tinggi: number; langkah: number; geser: number }> = ({ y0, fill, tinggi, langkah, geser }) => {
-  const pts: string[] = [`${-40},${y0 + 60}`];
-  for (let x = -40; x < W + 80; x += langkah) {
-    const i = Math.round(x / langkah) + geser;
-    pts.push(`${x},${y0 - tinggi * (0.35 + 0.65 * acak(i))}`);
-    pts.push(`${x + langkah * 0.5},${y0 - tinggi * (0.15 + 0.4 * acak(i + 99))}`);
-  }
-  pts.push(`${W + 80},${y0 + 60}`);
-  return <polygon points={pts.join(" ")} fill={fill} />;
-};
+export const LANTAI = 716; // tepi atas lantai datar (2D)
 
-const Kios: React.FC<{ x: number; y: number; w: number; h: number; fill: string; nyala?: boolean; atap?: number }> = ({ x, y, w, h, fill, nyala, atap = 18 }) => (
-  <g>
-    <rect x={x} y={y} width={w} height={h} fill={fill} />
-    <polygon points={`${x - 10},${y + 2} ${x + w / 2},${y - atap} ${x + w + 10},${y + 2}`} fill={fill} />
-    {nyala ? <rect x={x + w * 0.3} y={y + h * 0.25} width={w * 0.22} height={h * 0.3} fill="#ffb766" opacity={0.75} /> : null}
-  </g>
-);
-
-export const Pasar: React.FC<{ t: number; subuh?: number }> = ({ t, subuh = 0 }) => {
-  const kedip = 0.92 + 0.08 * Math.sin(t * 13) * Math.sin(t * 5.3);
-  const g = 1 - subuh * 0.35; // subuh lebih gelap
+const Papan: React.FC<{ x0: number; x1: number; y0: number; y1: number; lebar: number; dasar: string; garis: string; seed: number }> = ({ x0, x1, y0, y1, lebar, dasar, garis, seed }) => {
+  const n = Math.ceil((x1 - x0) / lebar);
   return (
     <g>
-      <defs>
-        <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#060a1c" />
-          <stop offset="0.45" stopColor="#1a2146" />
-          <stop offset="0.82" stopColor="#4a4a70" />
-          <stop offset="1" stopColor="#b98a86" />
-        </linearGradient>
-        <linearGradient id="tanah" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#262a3d" />
-          <stop offset="0.5" stopColor="#12141f" />
-          <stop offset="1" stopColor="#06070b" />
-        </linearGradient>
-        <radialGradient id="pendar" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#fff0c4" stopOpacity="0.95" />
-          <stop offset="0.12" stopColor="#ffd08a" stopOpacity="0.62" />
-          <stop offset="0.5" stopColor="#ff9a48" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#ff9a48" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="kabut" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c9b8c8" stopOpacity="0" />
-          <stop offset="0.6" stopColor="#c9b8c8" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#c9b8c8" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="tepiKiri" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#000" stopOpacity="1" />
-          <stop offset="1" stopColor="#000" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {/* ---- LAPIS BELAKANG (paralaks pelan) ---- */}
-      <rect x={0} y={0} width={W} height={HZ + 4} fill="url(#langit)" />
-      {Array.from({ length: 26 }, (_, i) => (
-        <circle key={i} cx={acak(i + 5) * W} cy={acak(i + 40) * (HZ - 170)} r={0.8 + acak(i) * 1.1} fill="#dfe6ff" opacity={0.18 + 0.4 * acak(i + 9)} />
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill={dasar} />
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i}>
+          <rect x={x0 + i * lebar} y={y0} width={lebar} height={y1 - y0} fill={i % 2 ? "#000" : "#fff"} opacity={0.035 + 0.05 * acak(i + seed)} />
+          <rect x={x0 + i * lebar - 1.5} y={y0} width={3} height={y1 - y0} fill={garis} opacity={0.85} />
+          {[0.18, 0.47, 0.76].map((r, k) => (
+            <rect key={k} x={x0 + i * lebar + lebar * (0.25 + 0.4 * acak(i * 3 + k + seed))} y={y0 + (y1 - y0) * r} width={1.5} height={26 + 40 * acak(i + k)} fill={garis} opacity={0.35} />
+          ))}
+        </g>
       ))}
-      <Pepohonan y0={HZ + 8} fill="#141a33" tinggi={118} langkah={46} geser={3} />
-      <Pepohonan y0={HZ + 18} fill="#0f1429" tinggi={76} langkah={34} geser={41} />
-      {/* deret atap pasar jauh */}
-      {[60, 210, 330, 1180, 1330, 1500, 1660, 1800].map((x, i) => (
-        <Kios key={i} x={x} y={HZ - 6 - (i % 3) * 8} w={90 + (i % 4) * 22} h={52 + (i % 3) * 10} fill="#0c1022" nyala={i % 3 === 0} />
-      ))}
-      <rect x={0} y={HZ - 40} width={W} height={92} fill="url(#kabut)" />
-      {/* ---- TANAH ---- */}
-      <rect x={0} y={HZ} width={W} height={H - HZ} fill="url(#tanah)" />
-      {/* garis perspektif lantai (conblock) menuju titik hilang */}
-      {Array.from({ length: 17 }, (_, i) => -1800 + i * 300).map((bx) => (
-        <line key={bx} x1={VPX} y1={HZ} x2={VPX + (bx - VPX) * 1.0} y2={H} stroke="#3a4060" strokeOpacity={0.16} strokeWidth={2} />
-      ))}
-      {[0.05, 0.12, 0.22, 0.36, 0.55, 0.8].map((u, i) => (
-        <line key={i} x1={0} y1={HZ + (H - HZ) * u} x2={W} y2={HZ + (H - HZ) * u} stroke="#3a4060" strokeOpacity={0.12} strokeWidth={2} />
-      ))}
-      {/* ---- LAPIS TENGAH ---- */}
-      {/* kantor paguyuban */}
-      <g>
-        <rect x={236} y={HZ - 40} width={560} height={330} fill={`rgb(${Math.round(32 * g)},${Math.round(39 * g)},${Math.round(68 * g)})`} />
-        <polygon points={`210,${HZ - 36} 516,${HZ - 118} 822,${HZ - 36}`} fill="#10142a" />
-        <rect x={210} y={HZ - 40} width={612} height={12} fill="#0a0d1d" />
-        {/* pintu terbuka, cahaya hangat dari dalam */}
-        <rect x={450} y={HZ + 56} width={124} height={234} fill="#1a0f0a" />
-        <rect x={456} y={HZ + 62} width={112} height={222} fill="#ffb866" opacity={0.5 * kedip} />
-        <polygon points={`456,${HZ + 62} 424,${HZ + 78} 424,${HZ + 290} 456,${HZ + 284}`} fill="#120a08" />
-        {/* jendela berterali */}
-        <rect x={632} y={HZ + 42} width={108} height={100} fill="#ffb866" opacity={0.42 * kedip} />
-        {[0, 1, 2, 3].map((i) => <rect key={i} x={640 + i * 28} y={HZ + 42} width={4} height={100} fill="#0a0d1d" />)}
-        <rect x={632} y={HZ + 90} width={108} height={4} fill="#0a0d1d" />
-        <rect x={632} y={HZ + 142} width={108} height={8} fill="#0a0d1d" />
-        {/* papan nama */}
-        <rect x={398} y={HZ - 6} width={236} height={40} rx={3} fill="#0e1126" stroke="#3a3f5e" strokeWidth={2} />
-        <text x={516} y={HZ + 22} textAnchor="middle" fontFamily="Poppins, sans-serif" fontWeight={700} fontSize={22} letterSpacing={4} fill="#cdbf9a" opacity={0.85}>PAGUYUBAN PASAR</text>
-        {/* undak teras */}
-        <rect x={400} y={HZ + 286} width={220} height={14} fill="#161a2c" />
-        <rect x={384} y={HZ + 298} width={252} height={14} fill="#10121f" />
-      </g>
-      {/* lapak tengah: tiang + terpal miring */}
-      {[900, 1100, 1300, 1500, 1700].map((x, i) => {
-        const tinggi = 232 - i * 8;
-        return (
-          <g key={i} opacity={0.96}>
-            <rect x={x} y={HZ + 56} width={9} height={tinggi} fill="#0a0c18" />
-            <rect x={x + 150} y={HZ + 56} width={9} height={tinggi} fill="#0a0c18" />
-            <polygon points={`${x - 26},${HZ + 62} ${x + 175},${HZ + 30} ${x + 190},${HZ + 62}`} fill="#0b0e1d" />
-            <rect x={x + 6} y={HZ + 150} width={150} height={10} fill="#0e1120" />
-          </g>
-        );
-      })}
-      {/* genangan memantulkan cahaya */}
-      <ellipse cx={LAMPU.x} cy={812} rx={560} ry={110} fill="url(#pendar)" opacity={0.65 * kedip} />
-      {/* ---- PETROMAKS ---- */}
-      <rect x={LAMPU.x - 150} y={LAMPU.y - 52} width={300} height={10} fill="#0a0c18" />
-      <line x1={LAMPU.x} y1={LAMPU.y - 44} x2={LAMPU.x} y2={LAMPU.y - 16} stroke="#05060c" strokeWidth={3} />
-      <circle cx={LAMPU.x} cy={LAMPU.y + 6} r={430 * kedip} fill="url(#pendar)" opacity={0.85} />
-      <rect x={LAMPU.x - 14} y={LAMPU.y - 18} width={28} height={10} fill="#0a0c18" />
-      <ellipse cx={LAMPU.x} cy={LAMPU.y + 6} rx={14} ry={20} fill="#fff4cf" />
-      <path d={`M ${LAMPU.x - 17} ${LAMPU.y + 26} L ${LAMPU.x + 17} ${LAMPU.y + 26} L ${LAMPU.x + 11} ${LAMPU.y + 34} L ${LAMPU.x - 11} ${LAMPU.y + 34} Z`} fill="#0a0c18" />
     </g>
   );
 };
 
-// ---- LAPIS DEPAN GELAP (di atas tokoh) ----
+export const Pasar: React.FC<{ t: number; subuh?: number }> = ({ t, subuh = 0 }) => {
+  const kedip = 0.94 + 0.06 * Math.sin(t * 13) * Math.sin(t * 5.3);
+  const g = 1 - subuh * 0.3;
+  const lx = LAMPU.x;
+  return (
+    <g>
+      <defs>
+        <radialGradient id="kp-wall" cx={lx / W} cy={0.36} r={0.78}>
+          <stop offset="0" stopColor="#ffd9a0" />
+          <stop offset="0.28" stopColor="#c8581e" />
+          <stop offset="0.62" stopColor="#6a1a14" />
+          <stop offset="1" stopColor="#14060a" />
+        </radialGradient>
+        <radialGradient id="kp-lantai" cx={lx / W} cy={0} r={0.9}>
+          <stop offset="0" stopColor="#7a3a1c" />
+          <stop offset="0.5" stopColor="#2a0e0e" />
+          <stop offset="1" stopColor="#0a0408" />
+        </radialGradient>
+      </defs>
+      {/* langit tipis di atas dinding + atap joglo siluet */}
+      <rect x={0} y={0} width={W} height={H} fill="#1a0a10" />
+      <g opacity={g}>
+        {/* dinding gebyok: papan vertikal tebal, garis tegas (nuansa Jawa) */}
+        <rect x={0} y={90} width={W} height={LANTAI - 90} fill="url(#kp-wall)" />
+        <g opacity={0.55}>
+          <Papan x0={0} x1={W} y0={90} y1={LANTAI} lebar={96} dasar="transparent" garis="#1a0508" seed={4} />
+        </g>
+        {/* balok melintang atas & bawah */}
+        <rect x={0} y={90} width={W} height={34} fill="#2a0c0c" />
+        <rect x={0} y={124} width={W} height={5} fill="#c49a4a" opacity={0.55} />
+        <rect x={0} y={LANTAI - 40} width={W} height={40} fill="#240a0c" />
+        <rect x={0} y={LANTAI - 40} width={W} height={4} fill="#c49a4a" opacity={0.5} />
+        {/* ukiran lung-lungan sederhana di balok atas */}
+        {Array.from({ length: 24 }, (_, i) => (
+          <path key={i} d={`M ${i * 84 + 12} 107 q 14 -14 28 0 q 14 14 28 0`} stroke="#c49a4a" strokeWidth={2.2} fill="none" opacity={0.45} />
+        ))}
+        {/* pintu kantor paguyuban (kiri-tengah) */}
+        <g>
+          <rect x={560} y={210} width={230} height={LANTAI - 210 - 40} fill="#12060a" />
+          <rect x={548} y={198} width={254} height={14} fill="#3a1410" />
+          <rect x={560} y={210} width={230} height={LANTAI - 250} fill="none" stroke="#c49a4a" strokeWidth={3} opacity={0.5} />
+          <rect x={575} y={225} width={95} height={LANTAI - 280} fill="#5a1c14" opacity={0.55} />
+          <rect x={680} y={225} width={95} height={LANTAI - 280} fill="#5a1c14" opacity={0.55} />
+          <rect x={606} y={150} width={140} height={34} fill="#1c0a0c" stroke="#c49a4a" strokeOpacity={0.5} strokeWidth={2} />
+        </g>
+        {/* jendela berterali bercahaya (kanan) */}
+        <g>
+          <rect x={1260} y={230} width={230} height={250} fill="#ffcf7a" opacity={0.78 * kedip} />
+          {[1, 2, 3, 4].map((k) => <rect key={k} x={1260 + k * 46 - 3} y={230} width={6} height={250} fill="#1a0508" />)}
+          <rect x={1250} y={220} width={250} height={270} fill="none" stroke="#2a0c0c" strokeWidth={14} />
+          <rect x={1250} y={490} width={250} height={14} fill="#2a0c0c" />
+        </g>
+        {/* tiang jati dengan umpak */}
+        {[330, 1130, 1560].map((x) => (
+          <g key={x}>
+            <rect x={x - 22} y={90} width={44} height={LANTAI - 90} fill="#2a0e0c" />
+            <rect x={x - 22} y={90} width={5} height={LANTAI - 90} fill="#c49a4a" opacity={0.25} />
+            <rect x={x - 34} y={LANTAI - 34} width={68} height={34} fill="#150608" />
+          </g>
+        ))}
+      </g>
+      {/* lantai ubin datar (tanpa garis konvergen) */}
+      <rect x={0} y={LANTAI} width={W} height={H - LANTAI} fill="url(#kp-lantai)" />
+      {Array.from({ length: 3 }, (_, r) =>
+        Array.from({ length: 20 }, (_, c) => (
+          <rect key={`${r}-${c}`} x={c * 104 + (r % 2) * 52 - 40} y={LANTAI + 10 + r * 100} width={100} height={92} fill={(r + c) % 2 ? "#6a1218" : "#2a0c10"} opacity={0.2 * g} />
+        ))
+      )}
+      <rect x={0} y={LANTAI} width={W} height={5} fill="#000" opacity={0.6} />
+      {/* petromaks + pendar */}
+      <circle cx={lx} cy={LAMPU.y} r={170 * kedip} fill="#ffcf8a" opacity={0.2} />
+      <circle cx={lx} cy={LAMPU.y} r={70} fill="#ffe2a8" opacity={0.45 * kedip} />
+      <line x1={lx} y1={0} x2={lx} y2={LAMPU.y - 36} stroke="#08040a" strokeWidth={4} />
+      <rect x={lx - 16} y={LAMPU.y - 36} width={32} height={14} fill="#08040a" />
+      <rect x={lx - 13} y={LAMPU.y - 22} width={26} height={44} fill="#fff1c8" opacity={0.95} />
+      <rect x={lx - 16} y={LAMPU.y + 22} width={32} height={8} fill="#08040a" />
+    </g>
+  );
+};
+
 export const Depan: React.FC = () => (
   <g>
-    <rect x={0} y={0} width={86} height={H} fill="#040508" />
+    <rect x={0} y={0} width={86} height={H} fill="#0a0406" />
     <rect x={86} y={0} width={6} height={H} fill="#ffb86622" />
-    <rect x={0} y={0} width={W} height={46} fill="#030408" opacity={0.85} />
+    <rect x={0} y={0} width={W} height={46} fill="#080306" opacity={0.85} />
     <rect x={0} y={H - 120} width={W} height={120} fill="url(#bawahGelap)" />
     {/* tumpukan karung depan kanan */}
-    <ellipse cx={1830} cy={H - 20} rx={190} ry={86} fill="#040508" />
-    <ellipse cx={1740} cy={H - 66} rx={96} ry={50} fill="#040508" />
+    <ellipse cx={1830} cy={H - 20} rx={190} ry={86} fill="#0a0406" />
+    <ellipse cx={1740} cy={H - 66} rx={96} ry={50} fill="#0a0406" />
     <defs>
       <linearGradient id="bawahGelap" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#030408" stopOpacity="0" />
-        <stop offset="1" stopColor="#030408" stopOpacity="0.95" />
+        <stop offset="0" stopColor="#080306" stopOpacity="0" />
+        <stop offset="1" stopColor="#080306" stopOpacity="0.95" />
       </linearGradient>
       <radialGradient id="vinyet" cx="0.5" cy="0.5" r="0.75">
         <stop offset="0.55" stopColor="#000" stopOpacity="0" />

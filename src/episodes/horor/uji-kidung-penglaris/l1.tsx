@@ -118,6 +118,14 @@ export const LatarL1: React.FC<Props> = ({ waktu, t, brankas = "awal" }) => {
         <rect x={0} y={90} width={LEBAR} height={LANTAI - 90} fill="url(#l1-wall)" />
         <g opacity={0.55}><Papan lebar={96} /></g>
         <rect x={0} y={90} width={LEBAR} height={34} fill={P.balok} />
+        <rect x={0} y={LANTAI - 56} width={LEBAR} height={56} fill={P.balok} opacity={0.9} />
+        <rect x={0} y={LANTAI - 56} width={LEBAR} height={3} fill="#c49a4a" opacity={0.45} />
+        {Array.from({ length: 64 }, (_, i) => (
+          <g key={i} opacity={0.4} stroke="#c49a4a" strokeWidth={1.8} fill="none">
+            <path d={`M ${i * 42 + 21} ${LANTAI - 50} l 14 22 l -14 22 l -14 -22 Z`} />
+            <circle cx={i * 42 + 21} cy={LANTAI - 28} r={3} fill="#c49a4a" stroke="none" />
+          </g>
+        ))}
         <rect x={0} y={124} width={LEBAR} height={5} fill="#c49a4a" opacity={0.55} />
         {Array.from({ length: 31 }, (_, i) => (
           <path key={i} d={`M ${i * 84 + 12} 107 q 14 -14 28 0 q 14 14 28 0`} stroke="#c49a4a" strokeWidth={2.2} fill="none" opacity={0.45} />
@@ -141,11 +149,6 @@ export const LatarL1: React.FC<Props> = ({ waktu, t, brankas = "awal" }) => {
         <Lapak x={2058} l={240} />
       </g>
       <rect x={0} y={LANTAI} width={LEBAR} height={TINGGI - LANTAI} fill="url(#l1-lantai)" />
-      {Array.from({ length: 4 }, (_, r) =>
-        Array.from({ length: 27 }, (_, c) => (
-          <rect key={`${r}-${c}`} x={c * 104 + (r % 2) * 52 - 40} y={LANTAI + 10 + r * 100} width={100} height={92} fill={(r + c) % 2 ? P.ubin[0] : P.ubin[1]} opacity={0.2 * g} />
-        ))
-      )}
       <rect x={0} y={LANTAI} width={LEBAR} height={5} fill="#000" opacity={0.6} />
       <circle cx={LAMPU_X} cy={380} r={200 * kedip} fill="#ffcf8a" opacity={P.pendar} />
     </g>

@@ -2,13 +2,23 @@ import React from "react";
 import { Pose, Spek } from "../tokoh";
 import { Mimik } from "../wajah";
 import { BARIS } from "./naskah";
+import { LAMA_VO } from "./vo";
 
 export const FPS = 30;
 export const LEBAR = 2546; // dunia 21:9
 export const TINGGI = 1080;
 
-// Rekaman belum ada: lama baris diperkirakan dari jumlah kata. Setelah wav dipotong, isi VO di sini (detik).
-export const VO: Record<number, number> = {};
+// Baris yang sudah direkam memakai lama wav (vo.ts) + ruang 0,4 dtk (mulut berhenti di akhir suara).
+// Baris yang belum direkam diperkirakan dari jumlah kata.
+const JEDA_VO = 0.4;
+export const VO: Record<number, number> = Object.fromEntries(
+  Object.entries(LAMA_VO).filter(([k]) => /^\d+$/.test(k)).map(([k, v]) => [Number(k), v + JEDA_VO]),
+);
+/** baris yang dipakai dua shot: tiap shot memutar dan menulis bagiannya saja */
+export const BELAH: Record<string, { sufiks: "a" | "b"; teks: string }> = {
+  "15.4a": { sufiks: "a", teks: "Lepaskan Dirman. Dia tidak mencuri." },
+  "15.4b": { sufiks: "b", teks: "Saya yang memelihara tuyul itu, sejak Januari, karena utang rumah sakit suami saya. Dan saya diam waktu Dirman diikat. Itu dosa saya." },
+};
 export const lamaBaris = (n: number) => VO[n] ?? BARIS[n][1].split(/\s+/).length * (BARIS[n][0] === "NARATOR" ? 0.45 : 0.4) + 0.5;
 
 export type Lokasi = "L1" | "L2" | "L2b" | "L3" | "L4";
@@ -33,7 +43,8 @@ export type Aktor = {
   tanpaBayang?: boolean;
 };
 
-export type Konteks = { lok?: Lokasi; t: number; p: number; dur: number; lama: (n: number) => number; mulai: (n: number) => number };
+export type Konteks = { lok?: Lokasi; mulut?: (n: number) => number; // buka mulut baris n saat ini (0..1)
+  t: number; p: number; dur: number; lama: (n: number) => number; mulai: (n: number) => number };
 export type Efek = (k: Konteks) => React.ReactNode;
 /** benda berurut kedalaman: dasar = garis kaki, digambar di depan tokoh yang kakinya lebih tinggi */
 export type Lapis = { dasar: number; gambar: Efek; jauh?: boolean }; // jauh: ikut buram di shot dekat
@@ -58,7 +69,7 @@ export type Adegan = { no: string; lokasi: Lokasi; waktu: Waktu; keadaan?: Keada
 
 export type ShotJadi = Shot & {
   lokasi: Lokasi; waktu: Waktu; keadaan: Keadaan; dur: number; frame: number;
-  jadwal: Record<number, [number, number]>; keluarFade: boolean;
+  jadwal: Record<number, [number, number, string?]>; keluarFade: boolean; // isi ketiga = subtitle pengganti
 };
 
 const mulus = (a: number) => a * a * (3 - 2 * a);
@@ -82,10 +93,13 @@ export const susun = (daftar: Adegan[]): ShotJadi[] => {
   for (const a of daftar) {
     for (const s of a.shots) {
       let t = s.awal ?? 0.35;
-      const jadwal: Record<number, [number, number]> = {};
+      const jadwal: ShotJadi["jadwal"] = {};
       for (const n of s.baris ?? []) {
-        jadwal[n] = [t, t + lamaBaris(n)];
-        t += lamaBaris(n) + 0.25;
+        const belah = BELAH[s.id];
+        const bagian = belah ? LAMA_VO[`${n}${belah.sufiks}`] : undefined;
+        const d = bagian ? bagian + JEDA_VO : lamaBaris(n);
+        jadwal[n] = [t, t + d, bagian ? belah.teks : undefined];
+        t += d + 0.25;
       }
       // kecepatan kamera: geser <= 180 px/dtk, zoom <= 0,15 z/dtk
       let gerak = 0;

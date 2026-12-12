@@ -27,7 +27,7 @@ export const P = {
   sTenang: { tangan: [66, -84], kepala: 0 } as Pose,
   sTunjukBuku: { tunjuk: true, tangan: [68, -46], condong: 14, kepala: 10 } as Pose,
   sJongkok: { jongkok: 1, condong: 30, tangan: [40, -20], tangan2: [44, -44], kepala: -22, bahu: 0.4 } as Pose,
-  sAngkatBuku: { pegang: "buku", tangan: [62, -132], condong: 3, kepala: -3 } as Pose,
+  sAngkatBuku: { pegang: "buku", tangan: [68, -112], condong: 3, kepala: -3 } as Pose,
   // Haji
   hTasbih: { pegang: "tasbih", tangan: [42, -48], condong: -4, kepala: -2 } as Pose,
   hBuku: { duduk: 1, pegang: "buku", tangan: [50, -44], tangan2: [42, -38], kepala: 10 } as Pose,

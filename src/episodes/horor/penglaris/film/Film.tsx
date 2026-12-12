@@ -3,11 +3,12 @@ import { AbsoluteFill, Composition, Freeze, Series, useCurrentFrame } from "remo
 import { A1, A2, A3, A3B, A4, A5 } from "./adegan-a";
 import { A10, A11, A6, A7, A8, A9, A9B } from "./adegan-b";
 import { A12, A13, A13B, A14, A15, A16, A17, A18 } from "./adegan-c";
+import { terapkan } from "./blok";
 import { FPS, susun } from "./dasar";
 import { ShotGambar } from "./panggung";
 import { SuaraFilm } from "./suara";
 
-export const SHOTS = susun([A1, A2, A3, A3B, A4, A5, A6, A7, A8, A9, A9B, A10, A11, A12, A13, A13B, A14, A15, A16, A17, A18]);
+export const SHOTS = susun([A1, A2, A3, A3B, A4, A5, A6, A7, A8, A9, A9B, A10, A11, A12, A13, A13B, A14, A15, A16, A17, A18].map(terapkan));
 export const LAMA_FILM = SHOTS.reduce((n, s) => n + s.frame, 0);
 
 const Film: React.FC = () => (

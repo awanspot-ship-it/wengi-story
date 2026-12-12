@@ -4,8 +4,9 @@ import { MerekWengi } from "../../logo-wengi-story";
 import { Orang, Pose, Titik } from "../tokoh";
 import { Mimik } from "../wajah";
 import ASET from "./aset.json";
+import { MULUT } from "./mulut";
 import { Gelap, Lampu, Lentera, Sinar, sumber, pendarDekat, suasana, TERANG } from "./cahaya";
-import { Aktor, antara, FPS, Jalur, Kam, kameraDi, Konteks, Lapis, Lokasi, ShotJadi, skala, Waktu } from "./dasar";
+import { BELAH, Aktor, antara, FPS, Jalur, Kam, kameraDi, Konteks, Lapis, Lokasi, ShotJadi, skala, Waktu } from "./dasar";
 import { BARIS } from "./naskah";
 
 // ---------- keyframe ----------
@@ -48,7 +49,7 @@ const mimikDi = (j: Aktor["mimik"], p: number): Mimik => {
   return o;
 };
 
-const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; jadwal: ShotJadi["jadwal"]; sepia?: boolean; lampu: Lampu[] }> = ({ a, lok, waktu, k, jadwal, sepia, lampu }) => {
+const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; sepia?: boolean; lampu: Lampu[] }> = ({ a, lok, waktu, k, sepia, lampu }) => {
   const { p, t } = k;
   const x = angka(a.x, p), y = angka(a.y, p);
   const s = a.s ?? skala(lok, y);
@@ -64,8 +65,11 @@ const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; jadwal
       if (a.arah === undefined && Math.abs(dx) > 0.3) arah = dx > 0 ? 1 : -1;
     } else if (a.arah === undefined && Array.isArray(a.x)) arah = a.x[a.x.length - 1][1] >= a.x[0][1] ? 1 : -1;
   }
-  const bicara = (a.baris ?? []).some((n) => jadwal[n] && t >= jadwal[n][0] && t <= jadwal[n][1] - 0.4);
-  const mulut = bicara ? 0.15 + 0.85 * Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3 + 0.6)) : 0;
+  // x1,5 supaya gerak mulut terbaca juga di shot jauh
+  const mulut = 1.5 * Math.max(0, ...(a.baris ?? []).map((n) => k.mulut!(n)));
+  // ekspresi seperti menuduh/kaget menahan mulut menganga; yang sedang bicara mulutnya ikut suara saja
+  const ekspresi = mimikDi(a.mimik, p);
+  const mimik = a.baris?.length ? { ...ekspresi, buka: 0 } : ekspresi;
   const terang = TERANG[waktu];
   // garis tepi tokoh mengambil warna dan arah lampu terdekat
   const dekat = lampu.filter((l) => !l.matahari).map((l) => ({ l, j: Math.hypot(l.x - x, (l.y - y + 200) * 1.3) })).sort((a, b) => a.j - b.j)[0];
@@ -74,7 +78,7 @@ const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; jadwal
     <g>
       {!a.tanpaBayang && !pose.baring && !pose.duduk ? <ellipse cx={x} cy={y + 3 * s} rx={(pose.sujud ? 130 : 64) * s} ry={11 * s} fill="#000" opacity={terang.bayang} /> : null}
       <g style={sepia ? { filter: "sepia(0.85)" } : undefined}>
-        <Orang spek={a.siapa} pose={pose} mimik={mimikDi(a.mimik, p)} mulut={mulut} x={x} y={y} s={s} arah={arah} t={t} rim={kena ? kena.warna : terang.rim} rimDari={kena && kena.x > x ? 1 : -1} rimTebal={kena ? 4.4 : 3.4} redup={terang.redup} isiTokoh={terang.nada} />
+        <Orang spek={a.siapa} pose={pose} mimik={mimik} mulut={mulut} x={x} y={y} s={s} arah={arah} t={t} rim={kena ? kena.warna : terang.rim} rimDari={kena && kena.x > x ? 1 : -1} rimTebal={kena ? 4.4 : 3.4} redup={terang.redup} isiTokoh={terang.nada} />
       </g>
     </g>
   );
@@ -126,35 +130,61 @@ const OKLUSI: Partial<Record<Lokasi, { dasar: number; titik: string }[]>> = {
   L3: [{ dasar: 830, titik: "1390,578 1832,578 1836,640 1818,644 1818,830 1786,830 1784,800 1452,800 1450,830 1424,830 1422,642 1392,620" }],
 };
 
-const pecah = (s: string) => {
-  if (s.length <= 62) return [s];
-  const kata = s.split(" ");
+// Subtitle: satu baris pendek sekali tampil, dipotong di tanda baca.
+const MAKS = 40; // huruf per tampilan
+const potongan = (teks: string): string[] => {
   const hasil: string[] = [];
-  const target = Math.ceil(s.length / Math.ceil(s.length / 62)) + 4;
-  let a = "";
-  for (const k of kata) {
-    if ((a + " " + k).trim().length > target && a) { hasil.push(a); a = k; } else a = (a + " " + k).trim();
+  for (const klausa of teks.match(/[^.!?,;:]+[.!?,;:]*["')]*\s*/g) ?? [teks]) {
+    const kata = klausa.trim().split(/\s+/);
+    const bagi = Math.ceil(klausa.trim().length / MAKS);
+    const target = klausa.trim().length / bagi;
+    let isi = "";
+    for (const k of kata) {
+      if (isi && (`${isi} ${k}`.length > MAKS || isi.length >= target)) { hasil.push(isi); isi = k; } else isi = isi ? `${isi} ${k}` : k;
+    }
+    if (isi) hasil.push(isi);
   }
-  hasil.push(a);
-  return hasil;
+  // gabungkan potongan pendek yang masih satu kalimat
+  return hasil.reduce<string[]>((o, x) => {
+    const d = o[o.length - 1];
+    if (d && !/[.!?]["')]*$/.test(d) && `${d} ${x}`.length <= MAKS) o[o.length - 1] = `${d} ${x}`;
+    else o.push(x);
+    return o;
+  }, []);
 };
+
 const Teks: React.FC<{ t: number; jadwal: ShotJadi["jadwal"] }> = ({ t, jadwal }) => {
   const aktif = Object.entries(jadwal).find(([, [a, b]]) => t >= a && t <= b + 0.2);
   if (!aktif) return null;
-  const [siapa, teks] = BARIS[Number(aktif[0])];
+  const [siapa, asli] = BARIS[Number(aktif[0])];
+  const teks = aktif[1][2] ?? asli;
   const warna = siapa === "NARATOR" ? "#f3e9d2" : siapa === "SI KECIL" ? "#a9dcf5" : "#ffc766";
-  const baris = pecah(teks);
+  // lama tiap potongan sebanding dengan panjang hurufnya
+  const bagian = potongan(teks);
+  const [mulai, selesai] = aktif[1];
+  const total = bagian.reduce((j, x) => j + x.length, 0);
+  let batas = mulai, kini = bagian[bagian.length - 1];
+  for (const x of bagian) {
+    batas += ((selesai - mulai) * x.length) / total;
+    if (t < batas) { kini = x; break; }
+  }
   return (
-    <g fontSize={42} textAnchor="middle" fill={warna} fontFamily="sans-serif" stroke="#000" strokeWidth={7} paintOrder="stroke">
-      {baris.map((s, i) => <text key={i} x={960} y={1026 - (baris.length - 1 - i) * 52}>{s}</text>)}
-    </g>
+    <text x={960} y={1022} fontSize={44} textAnchor="middle" fill={warna} fontFamily="sans-serif" stroke="#000" strokeWidth={7} paintOrder="stroke">{kini}</text>
   );
 };
 
 export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean }> = ({ s, teks = true }) => {
   const t = useCurrentFrame() / FPS;
   const p = Math.max(0, Math.min(1, t / s.dur));
-  const k: Konteks = { lok: s.lokasi, t, p, dur: s.dur, lama: (n) => (s.jadwal[n] ? s.jadwal[n][1] - s.jadwal[n][0] : 0), mulai: (n) => s.jadwal[n]?.[0] ?? 0 };
+  // mulut mengikuti kerasnya rekaman; baris yang belum direkam memakai gerak taksiran
+  const mulutBaris = (n: number) => {
+    const j = s.jadwal[n];
+    if (!j || t < j[0] || t > j[1]) return 0;
+    const rekam = MULUT[`${n}${BELAH[s.id]?.sufiks ?? ""}`];
+    if (rekam) return Number(rekam[Math.floor((t - j[0]) * FPS)] ?? 0) / 9;
+    return t <= j[1] - 0.4 ? 0.15 + 0.85 * Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3 + 0.6)) : 0;
+  };
+  const k: Konteks = { lok: s.lokasi, mulut: mulutBaris, t, p, dur: s.dur, lama: (n) => (s.jadwal[n] ? s.jadwal[n][1] - s.jadwal[n][0] : 0), mulai: (n) => s.jadwal[n]?.[0] ?? 0 };
   const [cx, cy, z] = kameraDi(s.kam, p, t);
   const dunia = `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
   const href = staticFile(`wengi/penglaris/latar/${s.lokasi}_${s.waktu}.jpg`);
@@ -181,7 +211,7 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean }> = ({ s, teks 
     ...(s.lapis ?? []).map((l: Lapis) => ({ dasar: l.dasar, el: blur && l.jauh && l.dasar < terdepan ? <g style={{ filter: "blur(2px)" }}>{l.gambar(k)}</g> : l.gambar(k) })),
     ...(s.aktor ?? []).map((a) => ({
       dasar: angka(a.y, p),
-      el: <Pemain a={a} lok={s.lokasi} waktu={s.waktu} k={k} jadwal={s.jadwal} sepia={s.sepia} lampu={lampu} />,
+      el: <Pemain a={a} lok={s.lokasi} waktu={s.waktu} k={k} sepia={s.sepia} lampu={lampu} />,
     })),
   ].sort((a, b) => a.dasar - b.dasar);
 

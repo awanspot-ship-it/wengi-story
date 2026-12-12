@@ -2,6 +2,29 @@
 
 Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah dicek / BELUM dicek.
 
+## Suara
+
+**12 Des 19:05, Suara: semua 141 baris bersuara (termasuk narator).** Untuk: user.
+- **Selesai:** `PG_NARATOR.wav` dipotong (27 baris); film 17:46 (1066,8 dtk). User sudah memutar versi sebelum narator: "sudah pas".
+- **Sudah dicek:** 141 potongan dicocokkan lewat transkrip; `tsc`; satu gambar diam termuat.
+- **BELUM dicek:** user belum memutar versi dengan narator; kelereng (3) dan telapak basah dipasang versi SINTETIK atas permintaan user (`suara/buat_sintetik.py`), belum didengar; Hartono masih versi 1. Belum di-commit, belum dirender.
+
+**12 Des 18:55, Suara: suara tokoh (selain narator) terpotong, `film/suara.tsx` terisi; durasi shot ikut rekaman.** Untuk: user.
+- **Selesai:** 11 suara ditranskrip (Groq) dan dipotong jadi 114 baris di `public/wengi/penglaris/vo/` (+ `gema/`, `113a`/`113b`, `075_v2`); `film/vo.ts` (lama per baris); `film/suara.tsx` (VO, gema, ambien, SFX, musik, dengung).
+- **Berkas:** `suara/{transkrip_semua,potong_vo,cek_potongan,potong_sfx}.py`, master di `suara/vo/`, mentah di `suara/rekaman/`.
+- **Sudah dicek:** 114 potongan dicocokkan lagi lewat transkrip; `npx tsc --noEmit`; satu gambar diam film termuat.
+- **BELUM dicek:** semua bunyi belum didengar; film belum diputar. Rekaman narator (27 baris), kelereng, dan telapak basah belum ada.
+- **Diubah di berkas Visual (izin user 12 Des):** `film/dasar.ts` = `VO` diisi dari `vo.ts` (+0,4 dtk), `BELAH` baris 113 untuk 15.4a/b; `film/panggung.tsx` = satu baris di `Teks` untuk subtitle pengganti. Durasi shot sekarang ikut rekaman; film 17:51 (narator masih taksiran).
+
+**12 Des, Suara: halaman rekam dan daftar bunyi jadi.** Untuk: user.
+- **Selesai:** `suara/rekam.html` (141 baris, 12 suara, satu blok per suara; warga dipecah pria dan wanita, wanita = baris 9, 14, 90) + `naskah-ai-studio-bersih-<tokoh>.txt`; `suara/daftar_bunyi.md`.
+- **Berkas:** `out/penglaris/suara/` (halaman dibuat `buat_halaman_rekam.py`).
+- **Sudah dicek:** skrip memastikan baris 1-141 masing-masing masuk tepat satu blok.
+- **BELUM dicek:** nama voice AI Studio, hasil suara; semua bunyi belum didengar (hanya diukur). Belum ada audio, `film/suara.tsx` masih kosong.
+- **Bunyi unduhan:** 7 berkas BigSoundBank CC0 sudah diunduh dan dipotong ke `public/audio/` (`suara/potong_sfx.py`, dicatat di `SUMBER.md`).
+- **Butuh dari user:** rekam sendiri 4 bunyi (kelereng lantai, tanah, telapak; telapak basah).
+- **Langkah berikut:** user kirim `PG_<TOKOH>.wav` -> transkrip, potong per baris (-19 LUFS), `VO` di `film/dasar.ts`, mulut, `film/suara.tsx`.
+
 ## Penulis
 
 **13 Des 14:10, Penulis dan Visual. PERBARUAN: bagian A dan B `shot.md` dipangkas.** Hanya benda yang berubah keadaan, bergerak, atau berdiri di depan tokoh yang dilepas jadi PNG hijau; benda diam (meja kantor, tiang, terpal, lapak Karti, los jamu, dipan, meja + teplok, meja Haji, tungku, tikar) menempel di lukisan. Hasilnya ±33 gambar (bukan ±55): L1 master + latar kosong (tanpa brankas, daun pintu gudang, rantai lapak 13, petromaks) + 10 benda; L2 master final + selimut terangkat; L2b + pintu; L3 master + kosong + etalase, pintu depan, pintu samping, tirai; L4 master final; 2 lembar benda kecil + kelereng + 2 sisipan tulisan. Prompt Agent: `latar-flannan/prompt-agent.txt` (satu prompt semua lokasi). Visual: cek kecocokan bagian B dengan hasil Flow.
@@ -21,6 +44,11 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 **12 Des 08:40, Penulis.** Untuk: user. Butuh: persetujuan kerangka (lihat daftar di sesi Penulis). Berkas: `keputusan.md`, `kasus.md`, `peta.md`, `tokoh.md`. Sudah dicek: tiap petunjuk punya tanam dan bayar, urutan tahu-tidak tahu tiap tokoh, jumlah kata vs durasi. BELUM dicek: oleh subagent segar (baru untuk naskah), keberatan user.
 
 ## Visual
+
+### Kontinuitas: satu panggung per adegan (12 Des)
+- Posisi tokoh dan kerumunan dikunci di `src/episodes/horor/penglaris/film/blok.ts`; antar shot hanya kamera yang berubah.
+- Pindah posisi hanya lewat `pindah` (tokoh berjalan di layar). Ubah posisi di `blok.ts`, bukan di `adegan-*.tsx` (x/y di sana ditimpa untuk adegan yang terdaftar).
+- Sudah dicek: tsc lolos, lembar contoh per shot. Belum dicek: gerak jalan di Studio.
 
 **12 Des, Visual: tampilan disetujui user ("cukup"), tahap berikutnya Suara.** Untuk: **Suara**.
 - **Selesai:** latar pakai palet indigo ungu (pagi dan malam), sore oranye berbayang ungu; digelapkan, lampu bohlam remang dengan warna khusus di momen horor (`film/cahaya.tsx`); kerumunan pakai rig SVG berskala sama dengan tokoh (`film/kerumunan.tsx`); shot dekat latarnya buram; posisi tokoh disamakan di beberapa shot.

@@ -92,3 +92,14 @@ Dibuat kode (`out/kebun-cemara/suara/buat_sintetik.py`), bukan rekaman. Hanya pe
 Ambien sekitar -30 LUFS. Asli di out/panggilan-ketiga/suara/unduhan-bsb/; dibuat dengan out/panggilan-ketiga/suara/potong_sfx.py.
 
 `sfx/pintu/ketuk-kayu.wav` dinaikkan +10 dB (11 Des) karena terlalu pelan.
+
+## Penglaris (diunduh 12 Des 2026, disetujui user; CC0, BigSoundBank)
+- `ambien/pasar/pasar.mp3`: Outdoor Market #2 (ID 3378), diredam lowpass 1500 Hz (rekaman berbahasa Prancis). https://bigsoundbank.com/outdoor-market-2-s3378.html
+- `ambien/hujan/hujan-teras.mp3`: Summer Rain on Terrace (ID 1019), detik 10-70. https://bigsoundbank.com/summer-rain-on-terrace-s1019.html
+- `sfx/benda/tali-derit-1.wav`, `tali-derit-2.wav`: Rope (ID 3417). https://bigsoundbank.com/rope-s3417.html
+- `sfx/benda/kentongan.wav`: Block "Meinl" in wood (ID 0466), nada diturunkan. https://bigsoundbank.com/block-meinl-in-wood-s0466.html
+- `sfx/benda/biji-tuang.wav`, `biji-gemerisik.wav`, `biji-tik.wav`: Raw rice poured into a saucepan (ID 0201). https://bigsoundbank.com/raw-rice-poured-into-a-saucepan-s0201.html
+- `sfx/napas/batuk-1.wav`, `batuk-2.wav`: Woman cough (ID 0654). https://bigsoundbank.com/woman-cough-s0654.html
+- `sfx/benda/sendok.wav`: Spoon in a mug empty (ID 0411). https://bigsoundbank.com/spoon-in-a-mug-empty-s0411.html
+Ambien sekitar -30 LUFS. Asli di out/penglaris/suara/unduhan-bsb/; dibuat dengan out/penglaris/suara/potong_sfx.py.
+- `sfx/benda/kelereng-lantai.wav`, `kelereng-tanah.wav`, `kelereng-telapak.wav`, `sfx/langkah/telapak-basah.wav`: SINTETIK buatan sendiri (`out/penglaris/suara/buat_sintetik.py`), diminta user 12 Des 2026.

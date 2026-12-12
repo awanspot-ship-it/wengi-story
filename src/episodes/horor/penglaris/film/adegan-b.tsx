@@ -38,13 +38,13 @@ export const A6: Adegan = {
       depan: gabung(teplok(), jejak([[1080, 832, 1], [1160, 838, 1], [1240, 834, 1], [1320, 840, 1], [1400, 836, 1], [1480, 842, 1], [1560, 838, 1]], 0.05, 0.55)) },
     { id: "6.4", baris: [46, 47], kam: [1620, 650, 1.65],
       aktor: [
-        karti([[0.05, 1400], [0.3, 1500]], 852, { s: 1.2, baris: [46], pose: [[0.3, {}], [0.45, { tangan: [48, -40], condong: 10, kepala: 4 }]], mimik: [[0, M.melirik], [0.3, M.senyumKaku]] }),
+        karti([[0.02, 960], [0.35, 1500]], 852, { s: 1.2, baris: [46], pose: [[0.3, {}], [0.45, { tangan: [48, -40], condong: 10, kepala: 4 }]], mimik: [[0, M.melirik], [0.3, M.senyumKaku]] }),
         rani(1760, 758, { s: 1.25, arah: -1, baris: [47], pose: [[0.55, { duduk: 1, tangan: [26, -20], kepala: 4 }], [0.7, { duduk: 1, tangan: [26, -20], kepala: -10 }]], mimik: [[0, M.cemas], [0.6, M.curiga]] }),
       ],
       depan: gabung(teplok(), jejak([[1400, 836, 1], [1480, 842, 1], [1560, 838, 1]], 0, 0.01)) },
     { id: "6.5", baris: [48, 49], kam: [1690, 590, 2.4],
       aktor: [
-        karti(1610, 852, { s: 1.2, baris: [49], pose: [[0.45, {}], [0.62, { tangan: [88, -86], condong: 14, kepala: 8 }], [0.75, { tangan: [100, -96], condong: 16, kepala: 10 }], [0.9, { tangan: [86, -84], condong: 14, kepala: 8 }]], mimik: [[0, M.cemas], [0.65, M.terpejam], [0.85, M.lelah]] }),
+        karti(1500, 852, { s: 1.2, baris: [49], pose: [[0.45, {}], [0.62, { tangan: [88, -86], condong: 14, kepala: 8 }], [0.75, { tangan: [100, -96], condong: 16, kepala: 10 }], [0.9, { tangan: [86, -84], condong: 14, kepala: 8 }]], mimik: [[0, M.cemas], [0.65, M.terpejam], [0.85, M.lelah]] }),
         rani(1760, 758, { s: 1.25, arah: -1, baris: [48], pose: [[0.1, { duduk: 1, kepala: -10 }], [0.35, { duduk: 1, kepala: 6 }]], mimik: [[0, M.cemas], [0.3, M.melirik], [0.65, M.takut]] }),
       ],
       depan: teplok() },
@@ -82,7 +82,7 @@ export const A8: Adegan = {
         suryo([[0, 1280], [1, 1330]], [[0, 850], [1, 700]], { pose: P.sObor }),
         dirman([[0, 1460], [1, 1430]], [[0, 840], [1, 696]], { pose: P.wObor }),
       ],
-      depan: gabung((k) => obor(1330 + k.p * 30, 690 - k.p * 90)(k), kabut(790, 0.25), depanGelap("depan_tiang", "malam", 420, 1200, -340)) },
+      depan: gabung((k) => obor(1340 - k.p * 60, 520 + k.p * 180)(k), kabut(790, 0.25), depanGelap("depan_tiang", "malam", 420, 1200, -340)) },
     { id: "8.2", baris: [55], min: 5, kam: bidik("L1", 1380, 870, "setengah"),
       aktor: [dirman(1340, 870, { baris: [55], pose: [[0, P.wObor], [0.3, { pegang: "obor", tangan: [50, -70], bahu: 0.9, kepala: -6, condong: -6 }]], mimik: [[0, M.netral], [0.28, M.takut]] })],
       belakang: ({ t, p }) => (p > 0.1 && p < 0.55 ? <SiKecil x={antara(1500, 1640, (p - 0.1) / 0.45)} y={660} t={t} s={0.9} bayang={0.75} /> : null),
@@ -153,15 +153,14 @@ const diDalam = (kepala: [number, number][], mimik: Aktor["mimik"], baris: numbe
   gambar: (k) => {
     const [a, b] = [kepala[0], kepala[kepala.length - 1]];
     const f = Math.max(0, Math.min(1, (k.p - a[0]) / Math.max(0.01, b[0] - a[0])));
-    const bicara = baris.length > 0 && k.lama(baris[0]) > 0 && k.t >= k.mulai(baris[0]) && k.t <= k.mulai(baris[baris.length - 1]) + k.lama(baris[baris.length - 1]) - 0.4;
-    const mulut = bicara ? 0.15 + 0.85 * Math.abs(Math.sin(k.t * 13) * Math.sin(k.t * 5.3 + 0.6)) : 0;
+    const mulut = 1.5 * Math.max(0, ...baris.map((n) => k.mulut!(n)));
     const m = Array.isArray(mimik) ? [...mimik].reverse().find(([q]) => k.p >= q)?.[1] ?? mimik[0][1] : mimik;
     return (
       <g>
         <clipPath id="bukaan-gudang"><polygon points={BUKAAN} /></clipPath>
         <g clipPath="url(#bukaan-gudang)">
           <rect x={230} y={410} width={96} height={380} fill="#0e0907" />
-          <Orang spek={DIRMAN} pose={{ ...P.dGudang, kepala: a[1] + (b[1] - a[1]) * f }} mimik={m} mulut={mulut} x={262} y={800} s={0.95} arah={1} t={k.t} rim="#ffae68" redup={0.3} />
+          <Orang spek={DIRMAN} pose={{ ...P.dGudang, kepala: a[1] + (b[1] - a[1]) * f }} mimik={baris.length ? { ...m, buka: 0 } : m} mulut={mulut} x={262} y={800} s={0.95} arah={1} t={k.t} rim="#ffae68" redup={0.3} />
           <rect x={232} y={420} width={20} height={360} fill="#000" opacity={0.35} />
         </g>
         <polygon points={BUKAAN} fill="none" stroke="#1a100a" strokeWidth={5} />
@@ -181,7 +180,7 @@ export const A9B: Adegan = {
     { id: "9B.2", baris: [66], min: 5, kam: [290, 640, 2.8], keadaan: { gudang: "celah" },
       lapis: [diDalam([[0, 22], [0.3, -6]], M.memohon, [66])] },
     { id: "9B.3", blur: false, baris: [67], min: 4.5, kam: [[370, 700, 2.6], [365, 705, 2.85]], keadaan: { gudang: "celah" },
-      aktor: [karti(455, 815, { arah: -1, s: S9, pose: [[0, taruh(382)], [0.6, taruh(330)], [0.72, taruh(330)], [1, taruh(385)]], mimik: M.sedih })],
+      aktor: [karti(455, 815, { baris: [67], arah: -1, s: S9, pose: [[0, taruh(382)], [0.6, taruh(330)], [0.72, taruh(330)], [1, taruh(385)]], mimik: M.sedih })],
       lapis: [diDalam([[0, 22]], M.lelah, []), { dasar: 816, gambar: ({ p }) => {
         const f = Math.min(1, p / 0.6);
         return <Benda n="nasi" x={382 - f * f * (3 - 2 * f) * 60 - 18} y={798} l={58} gelap={1} />;
@@ -219,7 +218,7 @@ export const A10: Adegan = {
     { id: "10.4", baris: [74], min: 5, kam: [[1000, 620, 1.6], [1700, 620, 1.6]],
       aktor: [
         karti([[0.02, 1000], [0.55, 1680]], 852, { s: 1.22, baris: [74], pose: [[0, { condong: 12, tangan: [60, -70] }], [0.55, { condong: 14, tangan: [86, -70], tangan2: [90, -90] }], [0.72, { jongkok: 0.35, condong: 16, tangan: [52, -70], tangan2: [58, -92], kepala: 10 }]], mimik: M.teriak }),
-        rani([[0.55, 1790], [0.75, 1760]], [[0.55, 758], [0.75, 852]], { s: 1.25, arah: -1, pose: [[0.55, { duduk: 1 }], [0.75, { tangan: [40, -60], condong: 8 }]], mimik: M.takut }),
+        rani([[0.55, 1720], [0.75, 1760]], [[0.55, 758], [0.75, 852]], { s: 1.25, arah: -1, pose: [[0.55, { duduk: 1 }], [0.75, { tangan: [40, -60], condong: 8 }]], mimik: M.takut }),
         hartonoBaring,
       ],
       depan: teplok(0.6) },
@@ -229,7 +228,7 @@ export const A10: Adegan = {
     { id: "10.6", baris: [76], min: 4.5, kam: [[1760, 630, 1.6], [1946, 630, 1.6]],
       aktor: [
         karti(1660, 852, { s: 1.22, baris: [76], pose: [[0, { jongkok: 0.5, condong: 10, tangan: [-30, -60] }], [0.25, { jongkok: 0.65, condong: 30, tangan: [96, -20] }]], mimik: M.takut }),
-        rani(1560, 852, { s: 1.25, pose: { tangan: [40, -40], condong: 10 }, mimik: M.takut }),
+        rani([[0, 1760], [0.3, 1560]], 852, { s: 1.25, pose: { tangan: [40, -40], condong: 10 }, mimik: M.takut }),
       ],
       belakang: ({ t, p }) => <SiKecil x={1890} y={800} t={t} s={0.95} bayang={0.55} arah={p > 0.45 ? 1 : -1} />,
       depan: gabung(gulir(1780, 2270, 830, 11, 0.25, 0.9), teplok(0.5)) },

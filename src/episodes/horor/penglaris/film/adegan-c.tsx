@@ -35,7 +35,7 @@ export const A12: Adegan = {
       lapis: balai },
     { id: "12.5", baris: [89, 90], kam: bidik("L1", 1880, 860, "setengah"),
       aktor: [yem(1850, 860, { baris: [89], pose: [[0, { tangan: [20, -20] }], [0.1, P.yTunjuk], [0.45, { tangan: [50, -60], condong: -4 }], [0.6, P.yTunjuk]], mimik: [[0, M.marah], [0.2, M.menuduh], [0.9, M.marah]] })],
-      lapis: [benda("karung", 1800, 862, 110, { dasar: 859, gelap: 0.9 }), ...balai] },
+      lapis: [benda("karung", 1700, 862, 110, { dasar: 859, gelap: 0.9 }), ...balai] },
     { id: "12.5b", min: 3, kam: bidik("L1", 2180, 850, "setengah"),
       aktor: [w2(2200, 850, { arah: -1, pose: [[0, {}], [0.3, P.wTutupTelinga]], mimik: [[0, M.cemas], [0.35, { alis: -0.4, mata: 0, senyum: -0.8 }]] })],
       lapis: balai },
@@ -216,7 +216,7 @@ export const A15: Adegan = {
       depan: oborDi([1700, 580]) },
     { id: "15.4a", baris: [113], min: 4, kam: [1650, 660, 1.6],
       aktor: [
-        karti([[0, 1260], [0.55, 1580]], 862, { pose: [[0.5, { condong: 4 }], [0.7, { tunjuk: true, tangan: [92, -80] }], [0.9, { tangan: [30, -76] }]], mimik: M.marah }),
+        karti([[0, 1260], [0.55, 1580]], 862, { baris: [113], pose: [[0.5, { condong: 4 }], [0.7, { tunjuk: true, tangan: [92, -80] }], [0.9, { tangan: [30, -76] }]], mimik: M.marah }),
         rani([[0, 1150], [0.55, 1470]], 866, { pose: { tangan: [46, -10] }, mimik: M.cemas }),
         dirman(1800, 858, { arah: -1, pose: ikat, mimik: M.kaget }),
         haji(1930, 852, { arah: -1, pose: P.hTasbih, mimik: M.curiga }),
@@ -240,7 +240,7 @@ export const A15: Adegan = {
       aktor: [dirman(1800, 858, { arah: -1, baris: [116], pose: [[0, { ...ikat, langkah: undefined, kepala: 30 }], [0.45, { ...ikat, langkah: undefined, kepala: -4 }]], mimik: [[0, M.lelah], [0.45, { alis: 1, mata: 1, basah: 1, gemetar: 0.8, senyum: -0.8 }]] })],
       depan: oborDi([1960, 580]) },
     { id: "15.7", baris: [117, 118], kam: bidik("L1", 1300, 865, "setengah"),
-      aktor: [suryo(1260, 865, { baris: [117, 118], pose: [[0, { tangan: [20, -20] }], [0.08, P.sAngkatBuku], [0.55, { ...P.sAngkatBuku, tangan: [76, -118], condong: 8 }], [0.8, P.sAngkatBuku]], mimik: M.menuduh })],
+      aktor: [suryo(1260, 865, { baris: [117, 118], pose: [[0, { tangan: [20, -20] }], [0.08, P.sAngkatBuku], [0.55, { ...P.sAngkatBuku, tangan: [80, -104], condong: 8 }], [0.8, P.sAngkatBuku]], mimik: M.menuduh })],
       lapis: warga, depan: oborDi([1150, 560], [1500, 580]) },
     { id: "15.7b", min: 3, kam: bidik("L1", 1900, 852, "setengah"),
       aktor: [haji([[0.1, 1860], [0.4, 1925]], 852, { arah: -1, pose: [[0, P.hTasbih], [0.3, { tangan: [50, -90], condong: -12, bahu: 0.4 }]], mimik: [[0, M.dingin], [0.3, M.kaget]] })],
@@ -317,8 +317,8 @@ export const A16: Adegan = {
       ],
       lapis: [{ dasar: 900, gambar: ({ p }) => {
         const f = Math.max(0, Math.min(1, (p - 0.3) / 0.25));
-        if (p < 0.3) return <Benda n="buku_tutup" x={antara(1750, 1620, p / 0.3) + 60} y={760} l={62} gelap={0.9} />;
-        return <Benda n="buku_buka" x={1720} y={antara(760, 884, f * f)} l={110} putar={(1 - f) * 120} gelap={0.95} />;
+        if (p < 0.3) return <Benda n="buku_tutup" x={antara(1180, 1150, p / 0.3) + 60} y={760} l={62} gelap={0.9} />;
+        return <Benda n="buku_buka" x={1300} y={antara(760, 884, f * f)} l={110} putar={(1 - f) * 120} gelap={0.95} />;
       } }],
       depan: oborDi([1500, 600]) },
     { id: "16.8", baris: [127, 128], min: 10, kam: [1383, 620, 1.15],
@@ -328,7 +328,7 @@ export const A16: Adegan = {
         w2([[0, 1500], [1, 1420]], [[0, 860], [1, 620]], { arah: -1, pose: { tangan: [40, -60], langkah: 2 }, mimik: M.marah }),
         suryo(1720, 885, { arah: -1, pose: [[0.45, { jongkok: 0.3, condong: 20 }], [0.65, { jongkok: 0.9, condong: 34, tangan: [86, -6], kepala: 6 }], [0.85, { pegang: "buku", tangan: [46, -52], kepala: 10 }]], mimik: M.sedih }),
       ],
-      lapis: [{ dasar: 935, gambar: ({ p }) => (p < 0.7 ? <Benda n="buku_buka" x={1580} y={945} l={120} gelap={0.95} /> : null) }],
+      lapis: [{ dasar: 935, gambar: ({ p }) => (p < 0.7 ? <Benda n="buku_buka" x={1300} y={894} l={110} gelap={0.95} /> : null) }],
       depan: (k) => <>{obor(1340, 780 - k.p * 260)(k)}</> },
   ],
 };

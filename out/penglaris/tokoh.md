@@ -2,7 +2,7 @@
 
 | | Karti | Hartono | Rani | Pak Suryo | Mbok Yem | Dirman | Haji Sulaiman | Mbah Joyo | Si Kecil (hantu) |
 |---|---|---|---|---|---|---|---|---|---|
-| Peran | pemelihara tuyul, protagonis gelap | suami Karti | anak Karti | penyelidik, ketua paguyuban dan bendahara | saksi, penjual jamu, sesepuh | kambing hitam | rentenir, dalang | dukun, siluet | tuyul |
+| Peran | pemelihara tuyul, protagonis gelap | suami Karti | anak Karti | penyelidik, ketua paguyuban dan bendahara | saksi, penjual jamu, sesepuh | kambing hitam | rentenir, dalang | dukun, rig berwarna | tuyul |
 | Umur | 42 | 47 | 11 | 50 | 68 | 35 | 58 | 80 | tampak ±4 |
 | Fisik | kurus, mata cekung | lumpuh sebelah, mulut miring | kecil, kuncir dua | tegap, kacamata | bungkuk, kerut dalam | kekar, kurus pipinya | gemuk, janggut putih tipis | kurus, bongkok | botak, kepala besar, mata besar tanpa kelopak |
 | Pakaian | kebaya lusuh, kain batik pudar, celemek | sarung, kaos singlet | seragam SD merah-putih | kemeja safari krem, peci | kebaya, selendang, bakul jamu | kaos sobek, celana pendek, handuk di pundak | baju koko putih, peci haji, tasbih | kain dan ikat kepala hitam | telanjang, kain lusuh di pinggang |
@@ -15,7 +15,7 @@
 | Logat | Jawa pesisir halus | - | Jawa anak | Jawa halus formal | Jawa kental | Jawa kasar pasar | Jawa halus, kadang Arab | Jawa kuno | - |
 
 ## Catatan rig dan hemat
-- Rig penuh: Karti, Rani, Suryo, Haji, Dirman. Hartono boleh rig sederhana (duduk di dipan; bagian yang bergerak hanya mata dan kepala). Mbok Yem rig sederhana. Mbah Joyo dan Si Kecil siluet saja.
+- Rig penuh: Karti, Rani, Suryo, Haji, Dirman. Hartono boleh rig sederhana (duduk di dipan; bagian yang bergerak hanya mata dan kepala). Mbok Yem rig sederhana. Mbah Joyo rig berwarna sederhana (duduk, mulut tampak); hanya Si Kecil yang siluet (keputusan user 12 Des).
 - Si Kecil tidak punya wajah di film kecuali di puncak (adegan 15-16), satu ciri: mata besar tanpa kelopak.
 - Tokoh tanpa dialog: Hartono (satu kata di adegan 10), Mbah Joyo (bicara lewat narasi atau suara parau), Si Kecil.
 

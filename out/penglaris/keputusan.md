@@ -14,7 +14,7 @@ Dicatat Penulis, 12 Des 2026. Mengalahkan bawaan di berkas peran.
 | Bentuk | drama dua sisi + investigasi warga | user: "drama dua sisi dan investigasi bisa ?" -> bisa; penyelidik = warga pasar |
 | Modus | **ironi** | user: "ironi tapi kejutan buat warga, penonton udah tau siapa tapi warga belum tau". Adegan pertama dari warga (uang hilang), pemelihara diperlihatkan di adegan 3. Jangan diganti di tengah jalan. |
 | Mode teman tidur | tidak | |
-| Visual | hibrida siluet gaya Flannan + warna waktu | satu lukisan Flow per lokasi; waktu hanya pagi/sore/magrib/malam |
+| Visual | **rig berwarna** (wajah dan mulut tampak); siluet hanya Si Kecil (tuyul); latar = lapisan utuh tanpa benda + benda dilapis terpisah per keadaan; kamera memakai panorama (arahan user 12 Des) | satu lukisan Flow per lokasi (kosong); waktu hanya pagi/sore/magrib/malam |
 
 ## Keputusan tambahan (12 Des)
 - Judul: **Penglaris** (user: "penglaris").

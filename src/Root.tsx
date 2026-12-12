@@ -28,6 +28,7 @@ import { PanggilanKetigaHantuComposition } from "./episodes/horor/panggilan-keti
 import { PanggilanKetigaTokohComposition } from "./episodes/horor/panggilan-ketiga/TokohLembar";
 import { PanggilanKetigaAdegan8UjiComposition } from "./episodes/horor/panggilan-ketiga/Adegan8Uji";
 import { PanggilanKetigaFilmComposition } from "./episodes/horor/panggilan-ketiga/film/Film";
+import { PenglarisTokohCompositions } from "./episodes/horor/penglaris/TokohLembar";
 import { HitunganFilmComposition } from "./episodes/horor/hitungan/Film";
 import { HitunganLembarTokohComposition } from "./episodes/horor/hitungan/LembarTokoh";
 import { LogoWengiProfilComposition, LogoWengiStoryComposition } from "./episodes/horor/logo-wengi-story";
@@ -65,6 +66,7 @@ export const Root: React.FC = () => (
     <PanggilanKetigaTokohComposition />
     <PanggilanKetigaAdegan8UjiComposition />
     <PanggilanKetigaFilmComposition />
+    <PenglarisTokohCompositions />
     <HitunganFilmComposition />
     <HitunganLembarTokohComposition />
     <LogoWengiStoryComposition />

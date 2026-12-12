@@ -1,6 +1,6 @@
 # Naskah: Penglaris
 
-Status: **DRAFT 2.1** (sisipan 79a, 105a dari audit AI lain; belum dicek subagent, belum dibekukan) (12 Des 2026), belum dicek subagent, belum dibekukan. Label fiksi hanya di akhir. Modus ironi: adegan 1-2 dari sisi warga, rahasia dibuka di adegan 3.
+Status: **DRAFT 3** (perbaikan dari cek putaran 1 dan audit AI lain: 13B, 96a, 100a, 101a-b, 105a; belum dicek putaran 2, belum dibekukan) (12 Des 2026), belum dicek subagent, belum dibekukan. Label fiksi hanya di akhir. Modus ironi: adegan 1-2 dari sisi warga, rahasia dibuka di adegan 3.
 
 ## ADEGAN 1: Pasar Kliwon, hari 1 subuh (tokoh: Suryo)
 Aksi: Pasar masih gelap, lampu petromaks. Suryo membuka kantor paguyuban dan memutar kunci brankas. Kosong. Sebutir kelereng hijau menggelinding dari bawah brankas. Telapak kaki kecil yang basah melintasi lantai kering menuju lorong.
@@ -187,17 +187,29 @@ Aksi: Biji sawi ditabur melingkar. Suryo dan Yem bersembunyi di balik lapak. Bay
 | 93 | NARATOR | Di rumahnya, Karti mengocok kelereng di telapak tangan. Tak ada yang datang. | pelan |
 | 94 | KARTI | Le... pulang. | lirih, gelisah |
 
+## ADEGAN 13B: lorong belakang pasar, hari 6 subuh (tokoh: Suryo, Yem, Karti)
+Aksi: Kabut tipis. Telapak basah di tanah mengarah ke gang sempit. Suryo dan Yem mengikutinya sampai berhenti di depan pintu rumah Karti. Pintu terbuka, Karti berdiri di baliknya.
+
+| No | Tokoh | Dialog | Gaya suara |
+|---|---|---|---|
+| 94a | NARATOR | Subuh, jejak basah itu masih ada. Suryo dan Yem mengikutinya, lorong demi lorong. | pelan |
+| 94b | YEM | Nak Suryo... jalan ini ke rumah Bu Karti. | cemas, pelan |
+| 94c | KARTI | (membuka pintu) Pak Suryo? Mbok? Pagi-pagi sekali. | kaget, ramah dipaksakan |
+| 94d | SURYO | Habis ronda, Bu. Jalan-jalan saja. | menahan curiga |
+
 ## ADEGAN 14: toko emas Haji, hari 6 sore (tokoh: Suryo, Haji, Karti)
-Aksi: Suryo datang minta Haji membujuk warga. Haji ke belakang mengambil minum. Suryo membuka buku hitam di meja: baris "K. dua lembar bertanda". Ia menyelipkan buku itu ke balik bajunya. Haji kembali; Karti masuk.
+Aksi: Suryo datang minta Haji membujuk warga. Haji ke belakang mengambil minum. Suryo membuka buku hitam di meja: baris "K. dua lembar bertanda". Ia menyelipkan buku itu ke balik bajunya. Suryo menerima minum, pamit pulang, lalu bersembunyi di balik etalase. Karti masuk; Haji mengira Suryo sudah pergi.
 
 | No | Tokoh | Dialog | Gaya suara |
 |---|---|---|---|
 | 95 | SURYO | (membaca pelan) K... dua lembar bertanda. | tertegun |
 | 96 | HAJI | (dari belakang) Pak Suryo, silakan diminum dulu. | ramah |
+| 96a | SURYO | Terima kasih, Pak Haji. Saya pamit dulu, nanti saya pikirkan. | datar, menyembunyikan |
 | 97 | KARTI | (pada Haji) Dirman tidak bersalah. Lepaskan dia, Pak Haji. | tegas, gemetar |
 | 98 | HAJI | Dirman berutang dan tak punya keluarga. Tak akan ada yang mencarinya. | pelan, datar |
 | 99 | KARTI | Itu manusia, Pak Haji! | tak percaya |
 | 100 | HAJI | Satu orang untuk satu pasar, Bu. Atau... Rani? | pelan, dingin |
+| 100a | NARATOR | Di balik etalase, Suryo menahan napas. Satu orang melawan Haji tidak akan dipercaya warga. Ia menunggu waktu yang tepat. | pelan |
 
 ## ADEGAN 15: Pasar, hari 7 malam Jumat Kliwon (tokoh: semua)
 Aksi: Obor. Warga menggiring Dirman ke lapak 13. Haji di depan. Karti datang dengan Rani di sisinya. Suryo mengangkat buku.
@@ -205,11 +217,13 @@ Aksi: Obor. Warga menggiring Dirman ke lapak 13. Haji di depan. Karti datang den
 | No | Tokoh | Dialog | Gaya suara |
 |---|---|---|---|
 | 101 | HAJI | Malam ini selesai. Tahan dia di lapak itu sampai pagi. | tenang, memerintah |
+| 101a | HAJI | (mendekati Dirman, berbisik) Bilang saja kamu rela, Man. Utangmu lunas, kamu bebas. | membujuk, licin |
+| 101b | DIRMAN | (menunduk, hampir mengangguk) Kalau... kalau utang saya lunas... | lemah, tergoda |
 | 102 | KARTI | (maju) Lepaskan Dirman. Dia tidak mencuri. Saya yang memelihara tuyul itu, sejak Januari, karena utang rumah sakit suami saya. Semua yang hilang di pasar ini, dia yang ambil. Dan saya diam waktu Dirman diikat. Itu dosa saya. | terbata, tegas |
 | 103 | WARGA | Apa?! | kaget |
 | 104 | DIRMAN | (lirih) Ibu tahu... dari awal ibu tahu. | patah |
 | 105 | SURYO | (mengangkat buku) Ini catatan Pak Haji. Dua lembar bertanda tangan saya masuk di sini, setoran Bu Karti. Satu lagi di saku Dirman, upah dari Bu Karti. | tegas |
-| 105a | SURYO | Tadi saya dengar sendiri, Pak Haji bilang satu orang untuk satu pasar. Dirman mau dijadikan tumbal. | tegas, marah |
+| 105a | SURYO | Kemarin sore saya sembunyi di toko Pak Haji. Saya dengar sendiri, Pak Haji bilang satu orang untuk satu pasar. Dirman mau dijadikan tumbal. | tegas, marah |
 | 106 | HAJI | Itu fitnah! Perempuan itu gila! | tinggi, tersinggung |
 | 107 | KARTI | (menggulirkan kelereng hijau) Le... keluar. | lirih, memanggil |
 | 108 | YEM | (lirih) Tuyul. | takut |

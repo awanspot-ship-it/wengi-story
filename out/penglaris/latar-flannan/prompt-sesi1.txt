@@ -1,0 +1,54 @@
+SESI 1 dari 3: HANYA MASTER LATAR. Jangan buat benda lepas, jangan buat versi kosong; itu sesi berikutnya.
+
+Kamu sedang membuat 5 gambar master latar untuk film horor animasi 2D 'Penglaris' (pasar dan desa Jawa 1998), kamera panorama. Kerjakan SENDIRI sampai selesai dalam satu giliran, tanpa bertanya balik dan tanpa menunggu persetujuan; saya hanya menunggu. Referensi gaya terlampir: @acuan-gaya-flannan.
+
+ATURAN TETAP: gaya lukisan matte gouache seperti @acuan-gaya-flannan (tiru hanya tekstur kuas, palet, kontras; JANGAN tiru desanya). Palet terbatas indigo, biru-hitam, abu-biru berkabut, tanpa warna hangat; tanpa bulan, matahari, bintang, lampu menyala, jendela bercahaya. Tanpa orang, hewan, kendaraan, teks, watermark. Selalu 21:9 lebar, medium detail, bentuk besar sederhana, lapisan jauh-tengah-dekat, tanah kosong di depan untuk tokoh, tepi dan sudut memudar ke hitam, daerah di belakang tanah terbuka lebih terang daripada hitam.
+
+PENTING (benda-benda ini nanti dipisah satu per satu, jadi harus jelas): tiap benda yang tercantum di DAFTAR WAJIB harus tampak utuh, cukup besar, berdiri sendiri, tidak tertutup benda lain, tidak saling menempel. Pintu, brankas, tirai digambar dalam keadaan TERTUTUP seperti dideskripsikan.
+
+URUTAN UNTUK TIAP LOKASI: (1) buat 2 kandidat dari deskripsi. (2) BUKA tiap kandidat dan centang DAFTAR WAJIB satu per satu; jangan menebak dari nama berkas. (3) pilih yang daftarnya paling lengkap dan paling bersih, beri nama persis seperti yang tertulis di 'NAMA' (contoh L1-A); yang kalah beri nama NAMA_cadangan. (4) Bila dua-duanya ada yang kurang, buat satu kandidat lagi sampai lengkap, maksimal 2 kali perbaikan. (5) Kerjakan berurutan L1, L2, L2b, L3, L4, masukkan semua ke Collection 'master_penglaris'. Di laporan akhir tulis per lokasi: nama berkas terpilih dan daftar wajib mana yang tidak tampak.
+
+=== L1: Pasar Kliwon (pasar desa Jawa, subuh) | NAMA: L1-A ===
+Ultra-wide panoramic background for a silhouette shadow-play horror film. A small old village market (Pasar Kliwon, Java) before dawn, eye-level camera, arranged from left to right:
+far left: a plastered-brick rice warehouse (wall, a closed wooden double door held by a short iron chain, and a padlock, locked) standing at mid distance;
+left-center: an OPEN-FRONTED market association office, a simple wooden frame with plank floor and roof but NO front wall, so the inside is fully visible from the side; inside at the back stands a heavy steel safe (brankas) with its door closed, a small wooden office desk with an open ledger book, and one thick wooden post at the front-left corner of the frame; a hanging unlit pressure lamp (petromaks) from the roof beam. Right next to it a small stall wrapped in a tarpaulin;
+center: open ground in front, then a long covered market lane that recedes straight back to a vanishing point, a low pale fog bank lying on the ground;
+right-center: in order from left to right a jamu (herbal drink) vendor stall with a table, a big basket and tin cans; a vegetable trader stall with a table and basket; a stall wrapped in an iron chain with a loose cloth bundle tied to it (stall number 13), all at the same mid distance;
+far right, in the far distance: a roofed open pavilion (balai pasar) with empty wooden benches.
+Behind the scene: misty layered hills and a pale hazy sky, lightest near the horizon.
+DAFTAR WAJIB L1: [1] gudang dengan pintu ganda tertutup + rantai pendek + gembok; [2] kantor terbuka tanpa dinding depan; [3] brankas baja TERTUTUP di dalam kantor; [4] meja kantor dengan buku besar; [5] tiang kayu tebal di sudut depan-kiri kantor; [6] petromaks tergantung, padam; [7] lapak terpal; [8] lorong pasar menuju titik hilang; [9] lapak jamu; [10] lapak sayur; [11] lapak nomor 13 dibelit rantai + buntalan kain; [12] balai pasar jauh di kanan.
+
+=== L2: Rumah Karti, dalam (kamar tampak samping seperti panggung wayang) | NAMA: L2-A ===
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The inside of a poor Javanese village house, bamboo-wall room, interior seen straight on from the side like a shadow puppet stage, cutaway room, back wall lit softly so dark characters read against it. Arranged from left to right:
+far left to left-center: a bamboo cot (dipan) with a thin blanket and pillow, a very dark empty gap UNDER the cot (kolong);
+center: a tiny wooden table with an unlit kerosene oil lamp (teplok) on it, bare packed-earth/plank floor;
+right-center to far right: a second bamboo cot with a thin blanket lying flat and neat;
+the far right edge: an empty doorway opening to the outside (no door leaf).
+The back wall is woven bamboo with gaps; behind the gaps it is only slightly lighter dark blue.
+DAFTAR WAJIB L2: [1] dipan kiri + selimut + bantal; [2] kolong gelap kosong; [3] meja kecil + teplok padam; [4] dipan kanan + selimut rata; [5] bukaan pintu kosong di tepi kanan.
+
+=== L2b: Gang belakang pasar | NAMA: L2b-A ===
+Ultra-wide panoramic background for a silhouette shadow-play horror film. A narrow back alley behind a village market, eye-level camera, running from left (far, vanishing point of the alley in the left-center) to right (near): plain back walls of wooden stalls on the left, a low brick wall on the right, damp packed earth ground with puddles, a low pale ground fog; at the far right a small step of two stones in front of an empty doorway opening (a poor house back door, NO door leaf). A thin pale strip of sky above the roofs.
+DAFTAR WAJIB L2b: [1] dinding belakang lapak kayu di kiri; [2] tembok bata rendah di kanan; [3] titik hilang gang; [4] kabut tanah rendah; [5] dua batu undakan + bukaan pintu belakang kosong di kanan jauh.
+
+=== L3: Toko emas Haji, dalam | NAMA: L3-A ===
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The inside of a small old gold shop in a village market, interior seen straight on from the side like a shadow puppet stage, cutaway room, back wall lit softly so dark characters read against it. Arranged from left to right:
+far left: a small wooden side door, closed;
+left-center: a tall wooden display cabinet (etalase) with glass front, tall enough to hide a crouching man behind it;
+center: back wall with empty wooden shelves;
+right-center: a heavy wooden desk with an open black ledger book and a few loose papers and a small balance scale;
+right: a heavy curtain hanging in an inner doorway, closed;
+far right: the front door of the shop, a wooden door with a small window, closed.
+Plank floor.
+DAFTAR WAJIB L3: [1] pintu samping kecil TERTUTUP di kiri jauh; [2] etalase kaca tinggi di kiri-tengah (ini sering hilang, periksa); [3] rak kayu kosong di dinding belakang; [4] meja berat + buku besar terbuka + kertas lepas + timbangan; [5] tirai tebal di ambang dalam, tertutup; [6] pintu depan TERTUTUP berjendela kecil di kanan jauh. Tirai harus selebar ambangnya, jangan dengan tongkat gorden yang panjang melebihi ambang.
+
+=== L4: Gubuk Mbah Joyo, dalam | NAMA: L4-A ===
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The inside of a tiny shabby hut of a village shaman, interior seen straight on from the side like a shadow puppet stage, cutaway room, back wall lit softly so dark characters read against it. Arranged from left to right:
+far left: a clay stove (tungku) with a dark cold pot, NO fire, NO smoke;
+center: bare packed-earth floor with dark patches;
+right-center: a woven pandan mat (tikar) on the floor with a small clay incense burner (no smoke) and a few small offerings in banana leaf;
+far right: a plain doorway opening, no door leaf.
+Woven bamboo walls, hanging bundles of dry herbs and a rough rope.
+DAFTAR WAJIB L4: [1] tungku + periuk dingin tanpa api; [2] lantai tanah gelap; [3] tikar pandan + pedupaan tanpa asap + sesaji daun pisang; [4] bukaan pintu kosong di kanan; [5] dinding bambu + ikatan jamu kering + tali.
+
+Setelah semua selesai, laporkan seperti diminta di atas. Jangan membuat berkas lain.

@@ -176,3 +176,71 @@ Narator naik ke 24%. 94a ("Suryo dan Yem mengikutinya, lorong demi lorong") mena
 - Suara: logat, tempo lirih, dan apakah 87 kata/menit bertahan (dengan 1112 kata, setiap perlambatan langsung menambah menit).
 - Seram sebenarnya: bayangan kecil, bunyi kelereng, wujud Si Kecil di 16, panjang jeda 3 dan 4.
 - Apakah penonton menebak Haji secepat saya (kesan subjektif satu pembaca).
+
+# Catatan cek naskah, putaran 3
+
+Naskah: `naskah.md` DRAFT 4. Penilai segar, putaran tambahan. Naskah dibaca habis dulu sebagai penonton, baru `kasus.md`, `keputusan.md`, `peta.md`, `tokoh.md`, dan catatan putaran 1-2. Tidak ada berkas lain yang diubah.
+
+## Kesan penonton (sebelum membuka berkas lain)
+- **Pembuka dan 3 masih kuat.** 15a ("cuma lapak Bu Karti yang masih laris") langsung terasa seperti petunjuk; bagus untuk ironi.
+- **Menebak:** Haji tetap tertebak di 2-5 (sama dengan putaran 1-2; boleh untuk modus ironi).
+- **Bingung kecil:** 15b bilang lapak 13 "tak ada yang mau sewa", tapi 114 bicara seolah lapak 13 dulu tempat orang membeli (lapak Karti?). Sesudah Karti meninggal: Hartono dan Rani dirawat siapa? Haji dibawa ke mana?
+- **Agak bosan / berat:** 15 kini adegan terpanjang (137 kata). Empat penjelasan beruntun (102, 103a, 105, 105a) sebelum kelereng digulirkan.
+- **Paling kena:** 101a-b, 103a ("Saya yang salah menuduh"), 111, ekor 18.
+
+## Angka (dihitung dari berkas)
+- Kata yang diucapkan (kolom dialog, tanpa keterangan dalam kurung): **1158 kata** (naik 46 dari 1112). Pada 87 kata/menit = **±13,3 menit**, ditambah jeda 3 dan 4. Di atas ±12, tetapi user bilang waktu tidak masalah; tidak perlu dipangkas demi durasi.
+- Per penutur: Narator 273 (24%), Karti 221, Suryo 195, Haji 123, Dirman 101, Yem 92, Joyo 65, Warga 53, Rani 28, Si Kecil 5, Hartono 2.
+- Adegan terpanjang: 15 (137), 11 (88), 2 (85), 12 (76), 14 (72), 4 (71).
+
+## Verifikasi perubahan sejak putaran 2 (dicek sendiri)
+- **(a) 100a alasan Suryo menunggu:** ada dan spesifik ("tanpa Karti sendiri yang bicara, warga hanya akan percaya Haji"). Cocok dengan 87 (warga menolak cerita tuyul). Sisa: lihat temuan 3.
+- **(b) 103a membayar janji 88:** ya. "Dua malam lalu" diucapkan hari 7 malam = hari 5 malam (adegan 13). Benar. "Saya yang salah menuduh" membayar 55/58. **PATAH putaran 2 (temuan 1) TERTUTUP di kertas:** hasil jebakan sekarang sampai ke warga dan berakibat.
+- **(c) 105a dipangkas:** 18 kata. "Kemarin sore" = hari 6 sore (adegan 14). Benar. Masih mengulang 100 untuk penonton (temuan 4).
+- **(d) Kalender:** `kasus.md` hari 0 = Kamis malam, jadi hari 7 = Kamis, malamnya malam Jumat. Benar. Sisa lama: 83 "tiga hari kita rugi" diucapkan hari 5 (kecil).
+- **(e) Tanam:** "krismon" (15a), "laris" (15a), lapak 13 sial (15b), "Haji Sulaiman" (16), "penglaris" (77), Hartono di montase 17: semua ada. Dua di antaranya membuka lubang kecil baru (temuan 1 dan 2).
+- **Pengakuan Karti terasa kebetulan?** Tidak. Pemicunya berlapis dan terlihat: 79a (ia tahu arti "rela"), 100 (Rani diancam), 13B (ia tahu sudah dicurigai), 101b (Dirman hampir mengangguk). Yang kebetulan bukan Karti, melainkan rencana Suryo (temuan 3).
+
+## Temuan
+
+**1. Lapak 13: 15b bertabrakan dengan 114.** LEMAH (kontradiksi baru, murah).
+15b: lapak 13 "dari dulu sial, tak ada yang mau sewa" (kosong). 114: "Sejak malam itu, tak seorang pun membeli dari lapak 13. Orang menyebutnya lapak sial." Kalimat 114 mengandaikan lapak 13 dulu ada pembelinya dan baru disebut sial sesudah malam itu. Kalau maksudnya lapak Karti yang tak dibeli lagi, 114 harus menyebut lapak Karti, bukan lapak 13.
+
+**2. 15a membuat warga tampak bebal: Karti satu-satunya yang laris, tapi tak seorang pun menyambungnya ke tuyul.** LEMAH (mungkin; muncul karena tanam baru).
+Bagi penonton Jawa, pedagang yang laris sendirian di masa krismon adalah tersangka pesugihan nomor satu. Warga sendiri mengucapkannya di 15a, lalu di 86 Yem bilang di depan semua orang "ini tuyul", dan tidak ada yang menoleh ke Karti. Petunjuknya bagus untuk penonton, tapi butuh satu reaksi kecil (warga menepis, atau Yem melirik Karti) supaya warga tidak tampak lupa. Selain itu 15a-b menyela antara tawaran Haji (14) dan terima kasih Suryo (16): 16 jadi terasa menjawab gerutuan, bukan tawaran. Urutan baris, bukan isi.
+
+**3. Patah T2 tertutup, tetapi rencana Suryo hanya berhasil karena untung.** LEMAH (mungkin).
+100a: Suryo menunggu Karti bicara. Tapi sejak 13B ia tahu jejak berakhir di pintu Karti, dan sepanjang hari 6-7 ia tidak berbuat apa pun untuk membuat Karti bicara (tidak menemuinya, tidak memberi tanda). Andai Karti diam, Dirman sudah "rela" di 101b dan Suryo membiarkannya. Penonton yang teliti bisa bertanya "kalau Karti tidak maju, Suryo mau apa?". Ditambah: aksi 15 masih menulis "Suryo mengangkat buku" di awal adegan (sudah dicatat putaran 2), padahal ia sedang menunggu diam-diam; aksi ini bertentangan dengan 100a dan dobel dengan "(mengangkat buku)" di 105.
+
+**4. Puncak 15 terlalu padat penjelasan.** LEMAH (pacing).
+102 (36 kata) + 103a (20) + 105 (24) + 105a (18) = ±98 kata penjelasan beruntun, hampir semuanya sudah diketahui penonton, baru seram datang di 107. 103a menambah satu penjelasan lagi dibanding draft 3. Yang benar-benar baru bagi penonton hanya emosi: "Itu dosa saya" (102), "Saya yang salah menuduh" (103a), dan 104. 105 (jalur lembar) dan 105a (menguping) bisa digabung atau satu dipendekkan. 106 "Perempuan itu gila!" masih meleset sasarannya: kini tiga baris Suryo menyela antara pengakuan Karti dan balasan Haji, padahal yang terakhir menyerang Haji adalah Suryo.
+
+**5. Lembar bertanda, terbawa sejak putaran 1.** LEMAH (mungkin; penonton awam bisa tidak sadar).
+Karti mendengar 31 pagi hari 2 ("tiga lembar terakhir sudah saya tanda tangani"), sorenya tetap menyetor lembar yang sama ke Haji (5). Haji menulis "K. dua lembar bertanda" di bukunya sendiri: bagaimana ia tahu artinya (Suryo hanya bicara ke Yem), dan kenapa ia menulis catatan yang memberatkan dirinya? Belum disentuh di tiga draft.
+
+**6. Haji: untungnya dan nasibnya tidak terdengar.** LEMAH (sebab-akibat, mungkin).
+Penonton tahu Haji mengirim Karti ke Joyo (40, 82) dan menyiapkan tumbal (100, 101a), tapi naskah tidak pernah mengucapkan apa yang ia dapat (di `kasus.md`: bagian dari tiap tuyul, banyak pemelihara). Yang bisa disimpulkan penonton hanya "cicilan lunas", dan itu tidak cukup menjelaskan kenapa ia mau repot mengatur tumbal dan menghapus utang Dirman. Nasibnya berhenti di 113 "Saya bisa bayar!"; `kasus.md` bilang dibawa ke polisi, naskah diam. Dalang tanpa ujung terasa menggantung di film yang ingin sebab-akibatnya jelas.
+
+**7. Arc tokoh pendamping.** SELERA/LEMAH.
+- **Dirman: selesai.** Dituduh (2, 7-9), tergoda (101b), dibebaskan (16), tak menoleh (17), dimaafkan Karti ("Dia berhak", 118). Baik.
+- **Yem: selesai.** Peringatan (32-34), legenda (86, dibayar 17), saksi (13, 103a), merawat Karti (17), memperingatkan Suryo (18). Baik.
+- **Hartono: hanya gambar.** Montase 17 kini memuatnya, tetapi ia tidak berubah dari 24 ("matanya masih bisa menghakimi") ke 17 ("menatap istrinya"); penonton tidak tahu apakah tatapan itu menghakimi atau berduka, dan sesudah Karti meninggal ia tidak disebut. Rani juga: `kasus.md` bilang dirawat Yem, naskah tidak mengucapkannya. Setengah kalimat narator di 17 atau 121 cukup.
+
+**8. Kecil, terbawa dari putaran 2.** SELERA.
+Aksi 13 masih menulis "telapak basah menuju belakang pasar" malam hari, padahal 92 bilang Si Kecil sibuk menghitung sampai pagi dan 13B mengikuti jejak itu subuh. Narator mengulang aksi di 5, 63, 93, 94a, 121. Haji masih tanpa penanda bicara selain satu "nggih".
+
+## Apakah siap dibekukan?
+**Ya, dengan catatan.** Tidak ada PATAH tersisa: lubang patah putaran 2 (hasil jebakan tidak berbuah) tertutup oleh 100a + 103a, kalender cocok, "dua malam lalu" dan "kemarin sore" benar, pengakuan Karti bermotif. Semua temuan di atas lemah atau selera dan bisa diperbaiki di dalam baris yang ada tanpa menggeser nomor. Kalau user ingin satu putaran rapi dulu sebelum membekukan, ini tiga yang terpenting:
+
+### 3 hal terpenting
+1. **Betulkan lapak 13 (temuan 1)** di 114, dan beri satu reaksi kecil atas "laris" (temuan 2) supaya warga tidak tampak lupa; sekalian geser 15a-b agar 16 tetap menjawab 14.
+2. **Longgarkan puncak 15 (temuan 4):** gabung/pendekkan 105 dan 105a, arahkan 106 ke Suryo atau buku, hapus "Suryo mengangkat buku" dari aksi awal 15 (temuan 3).
+3. **Satu ujung untuk Haji (temuan 6)** (apa untungnya, satu frasa; ke mana ia dibawa) dan setengah kalimat untuk Hartono/Rani sesudah Karti meninggal (temuan 7).
+
+## Yang BELUM bisa dinilai dari kertas
+- Apakah persembunyian Suryo di 14 terbaca di siluet (tempat sembunyi tak tembus pandang, tampak sebelum 97), dan apakah tulisan "K. dua lembar bertanda" terbaca di layar.
+- Apakah bisikan 101a tertangkap Karti (jarak, mix), dan apakah "hampir mengangguk" 101b terbaca dari gerak siluet.
+- Jejak basah di tanah berkabut (13B) vs aturan "lantai kering".
+- Suara: logat, tempo lirih, apakah 87 kata/menit bertahan (1158 kata; tiap perlambatan menambah menit).
+- Seram sebenarnya: bayangan kecil, bunyi kelereng, wujud Si Kecil di 16, panjang jeda 3 dan 4, apakah tatapan Hartono di 17 terbaca sebagai hakim atau duka.
+- Apakah penonton menebak Haji secepat saya, dan apakah penonton awam menyadari soal lembar bertanda (temuan 5).

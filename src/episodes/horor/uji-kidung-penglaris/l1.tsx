@@ -12,13 +12,19 @@ const LAMPU_X = 882;
 
 // Palet per waktu: [pusat, tengah, jauh, tepi] dinding, [dekat, tengah, jauh] lantai, ubin terang/gelap, dasar, kecerahan, pendar lampu, tokoh {redup, rim, nada}
 export type Palet = { dinding: [string, string, string, string]; lantai: [string, string, string]; ubin: [string, string]; dasar: string; g: number; pendar: number; balok: string; tokoh: { redup: number; rim: string; nada: string } };
-export const PALET: Record<Waktu, Palet> = {
+export const PALET_VARIASI: Record<Waktu, Palet> = {
   pagigelap: { dinding: ["#f0c890", "#a8603a", "#3a2848", "#0e0a1c"], lantai: ["#6a3a2a", "#2a1a2a", "#0a0610"], ubin: ["#5a2a30", "#1e1226"], dasar: "#120c1c", g: 0.85, pendar: 0.16, balok: "#241028", tokoh: { redup: 0.46, rim: "#ffb870", nada: "#1a1018" } },
   pagi: { dinding: ["#fff0c8", "#e8b070", "#a8643c", "#4a2a24"], lantai: ["#b88458", "#7a4a34", "#3a2420"], ubin: ["#a06a46", "#6a4030"], dasar: "#3a2420", g: 1, pendar: 0.04, balok: "#5a3022", tokoh: { redup: 0.14, rim: "#fff0c8", nada: "#3a2418" } },
   sore: { dinding: ["#ffc070", "#e0501e", "#8a1a2a", "#2a0a1c"], lantai: ["#a84a22", "#4a1a1a", "#12060c"], ubin: ["#8a2c20", "#3a1214"], dasar: "#1c0a14", g: 1, pendar: 0.1, balok: "#3a0e14", tokoh: { redup: 0.3, rim: "#ff9a50", nada: "#2a1210" } },
   malam: { dinding: ["#f0c890", "#7a4a40", "#262a52", "#080a1a"], lantai: ["#4a3038", "#1c1a34", "#06060e"], ubin: ["#3a2a40", "#141428"], dasar: "#0a0c1a", g: 0.8, pendar: 0.2, balok: "#14162c", tokoh: { redup: 0.48, rim: "#a8b0e8", nada: "#10121e" } },
   malamgelap: { dinding: ["#ffcf8a", "#703a24", "#1e1a30", "#04040a"], lantai: ["#40241c", "#161220", "#040308"], ubin: ["#2a1418", "#0e0c18"], dasar: "#06060c", g: 0.7, pendar: 0.24, balok: "#0e0c1a", tokoh: { redup: 0.55, rim: "#ff9a50", nada: "#0c0a10" } },
   sepia: { dinding: ["#ecd4a0", "#a8804c", "#5a4228", "#1c140c"], lantai: ["#7a5c38", "#403020", "#14100a"], ubin: ["#6a4e30", "#34281a"], dasar: "#1c140c", g: 0.95, pendar: 0.1, balok: "#3a2a18", tokoh: { redup: 0.3, rim: "#e8c88a", nada: "#2a1e10" } },
+};
+
+// Palet bawaan = tampilan marun-oranye hangat gaya Kidung (dipilih user). Variasi per waktu disimpan di PALET_VARIASI.
+const LAMA: Palet = { dinding: ["#ffd9a0", "#c8581e", "#6a1a14", "#14060a"], lantai: ["#7a3a1c", "#2a0e0e", "#0a0408"], ubin: ["#6a1218", "#2a0c10"], dasar: "#1a0a10", g: 1, pendar: 0.14, balok: "#2a0c0c", tokoh: { redup: 0.62, rim: "#ffb870", nada: "#140a0a" } };
+export const PALET: Record<Waktu, Palet> = {
+  pagigelap: { ...LAMA, g: 0.78 }, pagi: LAMA, sore: LAMA, malam: { ...LAMA, g: 0.7 }, malamgelap: { ...LAMA, g: 0.7 }, sepia: LAMA,
 };
 
 const acak = (i: number) => {

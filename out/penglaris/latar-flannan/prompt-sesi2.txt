@@ -1,0 +1,21 @@
+SESI 2 dari 3: LATAR BERSIH. Hanya mengedit dua master; jangan buat gambar lain.
+
+Kerjakan SENDIRI sampai selesai dalam satu giliran, tanpa bertanya balik. Pakai master yang sudah bernama @L1-A dan @L3-A (hasil sesi 1). Referensi gaya: @acuan-gaya-flannan.
+
+ATURAN: ini EDIT, bukan gambar baru. Hasil harus identik dengan master di semua bagian kecuali yang disebut dihapus: ukuran gambar, kamera, komposisi, palet, kabut, bayangan, tekstur kuas, posisi semua benda lain, dan tepi gelap. Area bekas benda diisi dengan apa yang wajar ada di belakangnya (dinding, lantai, kegelapan). Jangan menambah benda baru, orang, teks, atau cahaya. Buat 2 hasil per edit, buka keduanya, bandingkan dengan master, pilih yang paling sedikit berubah di luar bagian yang dihapus. Bila dua-duanya mengubah hal lain, ulang maksimal 2 kali.
+
+EDIT 1. Nama hasil: L1_kosong. Dari @L1-A, HAPUS HANYA:
+- brankas baja di dalam kantor (isi dengan dinding belakang kantor)
+- petromaks yang tergantung di balok atap (isi dengan balok atap polos)
+- daun pintu ganda gudang beras beserta rantai dan gembok (sisakan bukaan pintu kosong, bagian dalam gelap, tampak tumpukan karung)
+- rantai dan buntalan kain pada lapak nomor 13 (sisakan rangka lapak polos kosong)
+TETAP ADA: meja kantor dengan buku besar, tiang kayu depan-kiri, lapak terpal, lorong, lapak jamu, lapak sayur, lapak 13 (rangka), balai pasar, kabut, bukit.
+
+EDIT 2. Nama hasil: L3_kosong. Dari @L3-A, HAPUS HANYA:
+- etalase kaca tinggi (isi dengan dinding belakang dan lantai)
+- tirai tebal (sisakan ambang gelap)
+- daun pintu samping (sisakan bukaan pintu kosong)
+- daun pintu depan (sisakan bukaan pintu kosong)
+TETAP ADA: rak kosong, meja berat dengan buku besar, kertas, dan timbangan, lantai papan, dinding.
+
+Masukkan hasil ke Collection 'latar_kosong_penglaris'. Laporan akhir: nama berkas L1_kosong dan L3_kosong, dan sebutkan bila ada bagian lain yang ikut berubah.

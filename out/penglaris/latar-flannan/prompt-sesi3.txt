@@ -1,0 +1,38 @@
+SESI 3 dari 3: BENDA LEPAS DARI MASTER. Ada 4 blok (A, B, C, D). Tempel SATU blok per giliran, tunggu selesai, baru blok berikutnya. Semua blok memakai aturan di bawah ini; tempel aturan ini bersama blok pertama saja, lalu cukup tulis "pakai aturan yang sama" untuk blok lain.
+
+ATURAN (untuk semua blok): kerjakan SENDIRI sampai selesai tanpa bertanya balik. Referensi gaya: @acuan-gaya-flannan. Matte gouache, palet indigo, biru-hitam, abu-biru, tanpa warna hangat, tanpa cahaya menyala, tanpa orang, teks, watermark. Tiap benda digambar di latar hijau murni #00FF00 rata (tanpa gradien, lantai, bayangan, kabut, pantulan hijau), tepi tajam, benda utuh buram, sudut pandang samping yang SAMA dengan master, bentuk dan proporsi PERSIS seperti di master (jangan digambar ulang dengan gaya lain), benda di tengah gambar dengan margin hijau. Keadaan kedua dari satu benda: ukuran, posisi, sudut PERSIS sama dengan keadaan pertama, hanya bagian yang disebut yang berubah; buat keadaan pertama dulu dan pakai sebagai acuan. Beri nama persis seperti kolom nama file. Sebelum memberi nama, BUKA tiap hasil dan periksa 'harus tampak'; ulang maksimal 2 kali bila salah. Laporan akhir tiap blok: daftar nama berkas dan mana yang gagal.
+
+=== BLOK A: LOKASI L1 (acuan master @L1-A, dan @L1_kosong untuk melihat bagian belakangnya) | Collection 'L1_aset' ===
+nama file | acuan | isi | harus tampak
+* brankas_tertutup | @L1-A | brankas baja saja, pintu TERTUTUP dan terkunci, tidak ada isi terlihat | pintu tertutup, tidak ada uang
+* brankas_buka_kosong | @brankas_tertutup | KEADAAN BEDA: pintu terayun terbuka ke kanan, bagian dalam KOSONG dan gelap | pintu terbuka, dalam kosong
+* brankas_buka_isi | @brankas_tertutup | KEADAAN BEDA: pintu terbuka ke kanan, dalamnya tumpukan uang kertas rapi di dua rak | tumpukan uang
+* gudang_pintu_rapat | @L1-A | pintu kayu ganda gudang beras tertutup, dipegang rantai besi pendek, gembok TERKUNCI di pengait | rantai dan gembok tampak
+* gudang_pintu_celah | @gudang_pintu_rapat | KEADAAN BEDA: daun pintu kanan ditarik terbuka selebar telapak tangan, tertahan rantai tegang, gembok tetap terkunci, gelap di celah | celah dan rantai tegang
+* lapak13_rantai | @L1-A | lapak nomor 13 seperti di master, dililit rantai besi tebal dan satu buntalan kain terikat di rantai | rantai dan buntalan
+* lapak13_simpul | @lapak13_rantai | KEADAAN BEDA: rantai dua lapis tebal, kain besar bersimpul diikat melintang di depan lapak seperti segel, beberapa kelopak bunga layu di meja | simpul kain, kelopak
+* petromaks | @L1-A | lampu petromaks tergantung dengan rantainya, padam, kaca gelap | rantai dan lampu
+* depan_tiang | @L1-A | tiang kayu lapak tinggi dengan potongan balok atap, siluet hampir hitam, dari depan-kiri | siluet gelap
+* depan_karung | @L1-A | tumpukan karung beras, siluet hampir hitam | siluet gelap
+* kerumunan_lapisan | hanya gaya | 14 warga (pria, wanita, beberapa tua) berdiri rapat setengah lingkaran, dilihat dari samping menghadap kanan, pakaian sederhana Jawa (sarung, kebaya, kemeja, peci), wajah berpaling atau gelap tanpa detail, beberapa lengan menunjuk ke kanan, beberapa menutup telinga; palet indigo dan abu-biru; format lebar, tanpa teks | 14 sosok, tanpa detail wajah
+
+=== BLOK B: LOKASI L3 (acuan master @L3-A) | Collection 'L3_aset' ===
+* etalase | @L3-A | etalase kayu tinggi berkaca depan, utuh | etalase tampak jelas
+* pintu_depan_tutup | @L3-A | daun pintu depan toko TERTUTUP, jendela kecil, dilihat dari samping-depan seperti di master | pintu tertutup (bukan terbuka)
+* pintu_depan_buka | @pintu_depan_tutup | KEADAAN BEDA: daun pintu terayun terbuka ke dalam, dilihat pada sudut curam | pintu terbuka
+* pintu_samping_tutup | @L3-A | daun pintu samping kecil tertutup | tertutup
+* pintu_samping_celah | @pintu_samping_tutup | KEADAAN BEDA: daun pintu terbuka sedikit selebar celah sempit | celah sempit
+* tirai_tutup | @L3-A | tirai tebal tergantung lurus tertutup; lebarnya sama dengan ambang di master, batang gorden TIDAK melebihi lebar tirai | batang pendek, tirai lurus
+* tirai_sibak | @tirai_tutup | KEADAAN BEDA: tirai disibak ke kiri, menggantung berlipat | lipatan di kiri
+
+=== BLOK C: L2 dan L2b | Collection 'L2_aset' dan 'L2b_aset' ===
+* selimut_angkat | @L2-A | HANYA selimut dipan KANAN, ujung dekat terangkat naik seperti tenda kecil, seolah diangkat tangan tak terlihat; tanpa dipan, tanpa tempat tidur | selimut saja
+* pintu_rumah_tutup | @L2b-A | daun pintu kayu tua tertutup, papan dan selot sederhana, dilihat LURUS DARI DEPAN sebagai persegi panjang tegak (bukan miring/tipis), seolah tergantung di bukaan pintu master | persegi panjang tegak penuh
+* pintu_rumah_buka | @pintu_rumah_tutup | KEADAAN BEDA: daun pintu terayun terbuka ke dalam sudut lebar, tampak hampir dari tepi, tipis | tipis dari tepi
+
+=== BLOK D: BENDA KECIL DAN SISIPAN ===
+* benda_kecil_1 | gaya saja, lembar kontak benda kecil, tiap benda terpisah dengan jarak hijau lebar, latar #00FF00, tanpa bayangan, tepi tajam, tampak samping, palet indigo, cokelat, abu gelap: 1 amplop gaji cokelat tebal berisi uang kertas, 2 buntalan kain kecil diikat simpul, 3 buku besar hitam tertutup, 4 buku besar hitam terbuka halaman bergaris kosong, 5 tasbih kayu, 6 kantong kain kecil biji sawi, 7 mangkuk susu, 8 mangkuk dengan sendok, 9 gelas kaca, 10 nasi bungkus daun pisang, 11 keranjang anyam bertali, 12 kaleng logam tergeletak miring kosong, 13 lingkaran kecil biji sawi tersebar di lantai (rendah, datar), 14 tumpukan kecil kertas rapi, 15 kertas yang sama sedikit bergeser dan kusut, 16 buku kas kecil tertutup. Tanpa orang dan teks.
+* benda_kecil_2 | sama seperti di atas: 1 obor bambu berkepala kain, padam, 2 lentera tangan kecil padam, 3 kentongan kayu dengan pemukul, 4 gulungan uang kertas diikat kain, 5 tongkat bambu, 6 karung goni beras, 7 kain basah, 8 rantai besi tebal tergulung, 9 timbangan tangan kecil. Tanpa api dan cahaya.
+* kelereng | satu kelereng kaca hijau zamrud dengan pusaran lembut dan kilap pucat kecil, gaya gouache matte, lurus dari depan, di tengah, latar magenta murni #FF00FF rata, tanpa bayangan, tepi tajam
+* sisipan_tanda_tangan | close-up satu uang kertas lama Indonesia tergeletak di meja kayu dilihat dari atas, kertas pudar, di belakangnya tanda tangan tulisan tangan tinta biru ballpoint yang terbaca 'Suryo' dan satu coretan pensil kecil di sudut; gaya gouache matte, nada gelap redup, cahaya lembut rata, tanpa tangan, tanpa teks lain, format 3:2. Hindari tampilan uang asli: kertas polos tanpa gambar tokoh dan tanpa nomor seri
+* sisipan_buku_hitam | close-up tampak atas buku besar hitam terbuka berhalaman kuning bergaris, tulisan tangan tinta rapi gaya lama: sekolom catatan pendek, satu baris jelas terbaca 'K. dua lembar bertanda', dan tanggal tahun 1998 di pojok halaman; gouache matte, nada gelap redup, cahaya lembut rata, tanpa tangan, tanpa benda lain, format 3:2

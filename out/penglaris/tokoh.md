@@ -17,7 +17,7 @@
 ## Catatan rig dan hemat
 - Rig penuh: Karti, Rani, Suryo, Haji, Dirman. Hartono boleh rig sederhana (duduk di dipan; bagian yang bergerak hanya mata dan kepala). Mbok Yem rig sederhana. Mbah Joyo rig berwarna sederhana (duduk, mulut tampak); hanya Si Kecil yang siluet (keputusan user 12 Des).
 - Si Kecil tidak punya wajah di film kecuali di puncak (adegan 15-16), satu ciri: mata besar tanpa kelopak.
-- Tokoh tanpa dialog: Hartono (satu kata di adegan 10), Mbah Joyo (bicara lewat narasi atau suara parau), Si Kecil.
+- Tokoh hampir tanpa dialog: Hartono (satu kata di adegan 10), Si Kecil (hanya menghitung angka). Mbah Joyo bicara di baris 79-85 (suara parau, berat).
 
 ## Hubungan
 - Karti dan Haji: peminjam dan rentenir; Haji yang mengantarnya ke Mbah Joyo (rahasia sampai adegan 11).

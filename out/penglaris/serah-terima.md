@@ -45,6 +45,12 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+### Tempo dan potongan kamera (12 Des, sesudah render pertama)
+- Potong kamera di dalam shot: `film/potong.ts` (id dan lama shot tetap, jadi suara dan SFX ikut).
+- Jeda dipadatkan di `film/dasar.ts` (`susun`): film 17:46 -> 15:27. Momen hantu yang sunyi ada di `HENING`.
+- Orang latar dibuang di adegan 2, 7, 9, 18; adegan lain dibuat jarang.
+- BELUM: ditonton di Studio, render ulang, dan waktu bab di `youtube/unggah.md` (masih memakai render lama).
+
 ### Kontinuitas: satu panggung per adegan (12 Des)
 - Posisi tokoh dan kerumunan dikunci di `src/episodes/horor/penglaris/film/blok.ts`; antar shot hanya kamera yang berubah.
 - Pindah posisi hanya lewat `pindah` (tokoh berjalan di layar). Ubah posisi di `blok.ts`, bukan di `adegan-*.tsx` (x/y di sana ditimpa untuk adegan yang terdaftar).

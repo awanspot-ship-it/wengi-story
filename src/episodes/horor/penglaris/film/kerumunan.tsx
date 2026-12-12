@@ -29,7 +29,7 @@ export const kerumunan = (waktu: Waktu, x: number, y: number, l: number, balik =
   jauh: true,
   gambar: ({ t, lok = "L1" }) => {
     const s = skala(lok, y); // sama dengan tokoh utama di kedalaman yang sama
-    const n = Math.max(4, Math.round(l / (62 * s)));
+    const n = Math.max(3, Math.round(l / (150 * s)));
     const terang = TERANG[waktu];
     const orang = Array.from({ length: n }, (_, i) => {
       const belakang = i % 2 === 1;

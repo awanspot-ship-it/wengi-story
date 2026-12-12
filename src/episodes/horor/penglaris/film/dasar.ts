@@ -10,7 +10,7 @@ export const TINGGI = 1080;
 
 // Baris yang sudah direkam memakai lama wav (vo.ts) + ruang 0,4 dtk (mulut berhenti di akhir suara).
 // Baris yang belum direkam diperkirakan dari jumlah kata.
-const JEDA_VO = 0.4;
+const JEDA_VO = 0.2;
 export const VO: Record<number, number> = Object.fromEntries(
   Object.entries(LAMA_VO).filter(([k]) => /^\d+$/.test(k)).map(([k, v]) => [Number(k), v + JEDA_VO]),
 );
@@ -70,6 +70,7 @@ export type Adegan = { no: string; lokasi: Lokasi; waktu: Waktu; keadaan?: Keada
 export type ShotJadi = Shot & {
   lokasi: Lokasi; waktu: Waktu; keadaan: Keadaan; dur: number; frame: number;
   jadwal: Record<number, [number, number, string?]>; keluarFade: boolean; // isi ketiga = subtitle pengganti
+  potong?: { dari: number; kam: Shot["kam"] }[]; // potong kamera di dalam shot (film/potong.ts)
 };
 
 const mulus = (a: number) => a * a * (3 - 2 * a);
@@ -88,18 +89,21 @@ export const kameraDi = (kam: Shot["kam"], p: number, t: number): Kam => {
   ];
 };
 
+/** momen hantu yang sunyinya sengaja dibiarkan */
+const HENING: Record<string, number> = { "1.5": 5, "16.1": 5, "16.2": 6 };
+
 export const susun = (daftar: Adegan[]): ShotJadi[] => {
   const hasil: ShotJadi[] = [];
   for (const a of daftar) {
     for (const s of a.shots) {
-      let t = s.awal ?? 0.35;
+      let t = Math.min(s.awal ?? 0.25, 1);
       const jadwal: ShotJadi["jadwal"] = {};
       for (const n of s.baris ?? []) {
         const belah = BELAH[s.id];
         const bagian = belah ? LAMA_VO[`${n}${belah.sufiks}`] : undefined;
         const d = bagian ? bagian + JEDA_VO : lamaBaris(n);
         jadwal[n] = [t, t + d, bagian ? belah.teks : undefined];
-        t += d + 0.25;
+        t += d + 0.15;
       }
       // kecepatan kamera: geser <= 180 px/dtk, zoom <= 0,15 z/dtk
       let gerak = 0;
@@ -107,7 +111,9 @@ export const susun = (daftar: Adegan[]): ShotJadi[] => {
         const [p, q] = (s.kam as [Kam, Kam]).map((k) => kameraDi(k, 0, 0));
         gerak = Math.max(Math.hypot(q[0] - p[0], q[1] - p[1]) / 180, Math.abs(q[2] - p[2]) / 0.15);
       }
-      const dur = Math.max(s.min ?? 3, t + 0.3, gerak);
+      // tempo: shot berdialog hanya diberi napas ≤ 0,8 dtk; shot tanpa dialog paling lama 4 dtk (kecuali momen hantu)
+      const napas = s.baris?.length ? t + 0.8 : HENING[s.id] ?? 4;
+      const dur = Math.max(Math.min(s.min ?? 3, napas), t + 0.2, gerak);
       hasil.push({ ...s, lokasi: s.lokasi ?? a.lokasi, waktu: s.waktu ?? a.waktu, keadaan: { ...a.keadaan, ...s.keadaan }, dur, frame: Math.round(dur * FPS), jadwal, keluarFade: false });
     }
   }

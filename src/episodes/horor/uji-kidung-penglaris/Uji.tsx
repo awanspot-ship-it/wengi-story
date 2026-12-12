@@ -4,6 +4,11 @@ import { Orang, DIRMAN, HAJI, SURYO, WARGA1, WARGA2, YEM, KARTI, HARTONO, JOYO }
 import type { Pose, Spek } from "../penglaris/tokoh";
 import { M } from "../penglaris/wajah";
 import { P } from "../penglaris/gestur";
+import { Series } from "remotion";
+import { SHOTS } from "../penglaris/film/Film";
+import { ShotGambar } from "../penglaris/film/panggung";
+import { SuaraFilm } from "../penglaris/film/suara";
+import { LatarL1 } from "./l1";
 import { Depan, GarisBantu, H, LAMPU, Pasar, W, skalaDi } from "./latar";
 
 // Tokoh asli proyek Penglaris (wajah, kulit, baju berwarna), digelapkan lewat redup agar menyatu dengan latar Kidung.
@@ -65,8 +70,24 @@ const Kelereng: React.FC = () => (
   </g>
 );
 
+// Uji 1 menit: shot asli film Penglaris (adegan 1-2, pose, mimik, benda, kerumunan, suara) di atas latar kode gaya Kidung.
+const latarKode = (s: (typeof SHOTS)[number], t: number) => <LatarL1 waktu={s.waktu} t={t} brankas={s.keadaan.brankas} />;
+const FilmUji: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <Series>
+      {SHOTS.map((s) => (
+        <Series.Sequence key={s.id} name={s.id} durationInFrames={s.frame} premountFor={30}>
+          <ShotGambar s={s} latarKode={latarKode} />
+        </Series.Sequence>
+      ))}
+    </Series>
+    <SuaraFilm />
+  </AbsoluteFill>
+);
+
 export const RootUji: React.FC = () => (
   <>
+    <Composition id="UjiKP-Menit" component={FilmUji} durationInFrames={1800} fps={30} width={1920} height={1080} />
     <Composition id="UjiKP-A2" component={() => <Layar tokoh={A2} />} durationInFrames={60} fps={30} width={W} height={H} />
     <Composition id="UjiKP-A2-Garis" component={() => <Layar tokoh={A2} garis />} durationInFrames={60} fps={30} width={W} height={H} />
     <Composition id="UjiKP-A1" component={() => <Layar tokoh={A1} subuh={1} benda={<Kelereng />} />} durationInFrames={60} fps={30} width={W} height={H} />

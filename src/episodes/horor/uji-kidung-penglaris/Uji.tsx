@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Composition, useCurrentFrame } from "remotion";
 import { Orang, DIRMAN, HAJI, SURYO, WARGA1, WARGA2, YEM, KARTI, HARTONO, JOYO } from "../penglaris/tokoh";
 import type { Pose, Spek } from "../penglaris/tokoh";
 import { M } from "../penglaris/wajah";
@@ -93,5 +93,4 @@ export const RootUji: React.FC = () => (
     <Composition id="UjiKP-A1" component={() => <Layar tokoh={A1} subuh={1} benda={<Kelereng />} />} durationInFrames={60} fps={30} width={W} height={H} />
   </>
 );
-registerRoot(RootUji);
 

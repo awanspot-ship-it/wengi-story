@@ -1,11 +1,11 @@
 # Lembar shot: Penglaris
 
-Status: **DRAFT 6** (12 Des 2026), berdasar `naskah.md` BEKU baris 1-141. Memperbaiki 15 temuan cek draft 5 (4 patah: kamera di luar panorama, skala gudang 9B, bingkai 4.1, tumpukan posisi 15-16). Kolom Kamera = **usulan Penulis berkoordinat; Visual yang merancang final** dan mengukur `hz` sebenarnya dari lukisan. Belum dicek putaran berikutnya.
+Status: **DRAFT 6 (dipangkas 13 Des: benda diam tetap di latar)** (12 Des 2026), berdasar `naskah.md` BEKU baris 1-141. Memperbaiki 15 temuan cek draft 5 (4 patah: kamera di luar panorama, skala gudang 9B, bingkai 4.1, tumpukan posisi 15-16). Kolom Kamera = **usulan Penulis berkoordinat; Visual yang merancang final** dan mengukur `hz` sebenarnya dari lukisan. Belum dicek putaran berikutnya.
 Waktu hanya pagi / sore / magrib / malam / malam-gelap (tidak ada siang). "Subuh" di naskah = **pagi-gelap** (pagi digelapkan + pita langit pucat + kabut tanah). Kolom durasi baru bisa diisi setelah wav narasi.
 
 ## Prinsip
 
-1. **Latar = lapisan utuh KOSONG** (satu panorama per lokasi). Semua benda yang bergerak, dibuka-tutup, atau muncul di sebagian shot = **PNG latar hijau per keadaan**, ukuran dan posisi sama; cahayanya sesuai waktu lewat `warnai_waktu` (hanya waktu yang dipakai).
+1. **Latar = satu panorama per lokasi, bersih dari benda yang berubah.** Hanya benda yang (a) berubah keadaan (dibuka, ditutup, muncul, hilang, bergeser), (b) bergerak, atau (c) berdiri di depan tokoh (tokoh bersembunyi di belakangnya) yang dilepas jadi **PNG latar hijau per keadaan** (ukuran dan posisi sama). Benda diam yang tidak ikut cerita (meja, tiang, terpal, dipan, tungku, dsb.) **tetap menempel di lukisan**. Cahaya sesuai waktu lewat `warnai_waktu`.
 2. **Rig berwarna**, wajah dan mulut tampak. **Siluet hanya Si Kecil** (badan hitam kecil botak, **dua titik putih besar sebagai mata, tanpa mulut**). Mbah Joyo rig berwarna biasa.
 3. **Kamera memakai panorama** (dunia 2546 x 1080, 21:9). **Zoom sampai 4x diuji tidak pecah.** Gerak punya alasan cerita: reveal, mengikuti jejak, jarak, perspektif depan-belakang.
 
@@ -32,52 +32,41 @@ Tokoh barisan depan memakai z ±20% lebih kecil; tokoh di lorong dalam tidak dip
 
 **Pembukaan adegan divariasi** (jatah: pembuka mundur 1x di adegan 2 dan 3B tidak dipakai; geser lebar hanya 13B dan 15; 14 pembuka diam parallax). Tidak ada layar hitam di awal film.
 
-## A. Latar bersih (5 lukisan, 10 kombinasi warna)
+## A. Latar (5 lukisan, 10 kombinasi warna)
 
-Aturan: lukisan **tidak memuat** benda yang berubah, dibuka-tutup, atau muncul di sebagian shot (semuanya di bagian B). Yang tetap hanya struktur.
+Aturan: lukisan **tidak memuat** benda yang berubah keadaan, bergerak, atau berdiri di depan tokoh (semuanya di bagian B). Benda diam yang tidak berubah **tetap di lukisan**.
 
 | Lokasi | Isi lukisan (kosong) + koordinat dunia (x) | Waktu | Adegan |
 |---|---|---|---|
-| **L1 Pasar Kliwon** | Dari kiri ke kanan: **gudang beras (dinding x 100-420, bukaan pintu kosong x 200-340, kedalaman tengah kaki y 900)**; **kantor paguyuban = los terbuka tanpa dinding depan (x 480-1080, kaki y 940)**: rangka kayu, atap, lantai papan, kosong; petak lapak kecil kosong di x 1130-1260 (tempat terpal); **lorong membuka ke belakang dengan titik hilang x≈1330**; tanah terbuka depan x 1150-1500; deretan petak lapak kosong x 1500-2000; **balai pasar beratap di latar jauh x 2100-2546** (benches); langit | pagi-gelap, pagi, sore, malam, malam-gelap | 1, 2, 4, 7, 8, 9, 9B, 12, 13, 15, 16, 17.1, 18 |
-| **L2 Rumah Karti (dalam)** | Dinding bambu bercelah, lantai tanah/papan, **bukaan pintu x 2300 TANPA daun (selalu terbuka)**, kolong gelap kiri (dasar dinding x 600); kosong tanpa dipan, meja, selimut. Tata: dipan kiri x 450-950, meja x 1270, dipan kanan x 1600-2100 | malam, pagi-gelap (hujan 17 = malam + overlay) | 3, 3B, 6, 10, 13 (inset), 17 |
+| **L1 Pasar Kliwon** | Dari kiri ke kanan: **gudang beras (dinding x 100-420, bukaan pintu x 200-340 menampakkan dalam gelap berkarung, tanpa daun pintu; kedalaman tengah kaki y 900)**; **kantor paguyuban = los terbuka tanpa dinding depan (x 480-1080, kaki y 940)**: rangka kayu, atap, lantai papan, **meja kantor x 940 dan tiang depan-kiri x 520 menempel** (tanpa brankas, tanpa petromaks); lapak kecil bertarpal menempel di x 1130-1260; **lorong membuka ke belakang dengan titik hilang x≈1330**; tanah terbuka depan x 1150-1500; los jamu x 1400 dan lapak Karti x 1650 menempel (dengan dagangan); **petak lapak 13 x 1900 polos tanpa rantai**; **balai pasar beratap di latar jauh x 2100-2546** (benches); langit | pagi-gelap, pagi, sore, malam, malam-gelap | 1, 2, 4, 7, 8, 9, 9B, 12, 13, 15, 16, 17.1, 18 |
+| **L2 Rumah Karti (dalam)** | Dinding bambu bercelah, lantai tanah/papan, **bukaan pintu x 2300 TANPA daun (selalu terbuka)**; **dipan kiri x 450-950 (kolong gelap x 600), meja kecil + teplok tak menyala x 1270, dipan kanan x 1600-2100 (selimut rata, kolong gelap x 1850) menempel** | malam, pagi-gelap (hujan 17 = malam + overlay) | 3, 3B, 6, 10, 13 (inset), 17 |
 | **L2b Gang belakang pasar** | Gang sempit memanjang ke belakang (titik hilang x≈600), dinding belakang lapak, tanah lembap, **undak x 2150 tanpa pintu**, pita langit | pagi-gelap | 13B, 17.4a |
-| **L3 Toko emas Haji** | Dinding belakang dengan rak kosong, bukaan pintu depan (x 2350), pintu samping (x 150), bukaan tirai (x 2000), lantai papan | sore | 5, 14 |
-| **L4 Gubuk Mbah Joyo** | Dinding anyam bambu, lantai tanah, bukaan pintu, sudut tungku kosong (x 400) | sore (kilas balik: sepia) | 11 |
+| **L3 Toko emas Haji** | Dinding belakang dengan rak kosong, **meja Haji + lembaran + timbangan x 1500 menempel**, bukaan pintu depan (x 2350), pintu samping (x 150), bukaan tirai (x 2000), lantai papan; **tanpa etalase, tanpa daun pintu, tanpa tirai** | sore | 5, 14 |
+| **L4 Gubuk Mbah Joyo** | Dinding anyam bambu, lantai tanah, bukaan pintu, **tungku (x 400, tanpa api) dan tikar + dupa x 1700 menempel** | sore (kilas balik: sepia) | 11 |
 
 **Denah L1 (acuan semua adegan L1):** gudang x 270 | kantor x 480-1080 (tiang depan-kiri x 520, brankas x 760, meja x 940, lingkaran biji lantai x 760) | terpal x 1130-1260 | lorong titik hilang x 1330 | los jamu Yem x 1400 (satu posisi tetap, kanan depan) | lapak Karti x 1650 | lapak 13 x 1900 (kedalaman tengah) | balai latar jauh x 2100-2546, orang berkumpul di depannya x 1900-2200.
 
 ## B. Lapisan benda terpisah (latar hijau; tiap keadaan = satu PNG, ukuran dan posisi sama)
 
+Hanya yang berubah keadaan, bergerak, atau berdiri di depan tokoh. Benda diam (meja kantor, tiang, terpal, lapak Karti, los jamu, dipan, meja + teplok, meja Haji, tungku, tikar) **menempel di lukisan A**.
+
 | Benda | Keadaan | Posisi dunia | Dipakai di |
 |---|---|---|---|
-| **Brankas** | tertutup terkunci / terbuka kosong / terbuka isi uang (baru, 18) | L1 x 760, kaki y 940 | 1.3-1.5, 13, 18.1 |
-| **Meja kantor** | polos / ada buku kas | L1 x 940 | 4.2, 12.3 |
-| **Tiang kantor** | polos (Dirman rig diikat di depannya) | L1 x 520 | 9 |
-| **Daun pintu gudang + gembok + rantai pendek** | rapat gembok terkunci / celah sejengkal (rantai pendek menahan, gembok tetap terkunci) | L1 x 270, kaki y 900 | 9B |
-| **Interior gudang gelap** | satu keadaan (lapisan di balik bukaan) berisi karung; Dirman rig duduk terikat di dalamnya | L1 x 200-340 | 9B.1-9B.6 |
-| **Lapak 13** | kosong tanpa rantai / berantai (2.3, 15) / rantai dibuka (16.7) / simpul kain + rantai tebal (17.1, 18) | L1 x 1900 | 2.3, 15, 16, 17.1, 18 |
-| **Lapak Karti** | sepi (13, 4.5) / ramai pembeli (2.3) | L1 x 1650 | 2.3, 4.5, 13 |
-| **Los jamu Yem** | meja + bakul + kaleng / kaleng terbalik kosong | **L1 x 1400 (satu posisi)** | 2.5, 7.1 |
-| **Terpal lapak** | menutup / dibuka | L1 x 1130-1260 | 1.1 |
+| **Brankas** | tertutup terkunci / terbuka kosong (uang di tangan = benda kecil) | L1 x 760, kaki y 940 | 1.3-1.5, 13, 18.1 |
+| **Daun pintu gudang + gembok + rantai pendek** | rapat gembok terkunci / celah sejengkal (rantai menahan, gembok tetap terkunci) | L1 x 270, kaki y 900 | 9B |
+| **Lapak 13 berantai** | berantai (2.3, 15, 16) / simpul kain + rantai tebal (17.1, 18); petak polos = di lukisan | L1 x 1900 | 2.3, 15, 16, 17.1, 18 |
 | **Petromaks gantung** (bandul PNG; cahaya kode) | tergantung di rangka kantor x 900; ayunan dari kode | L1 x 900 | 1.1, 1.2 |
-| **Lapisan depan gelap (parallax)** | tiang lapak depan / tumpukan karung / kain tergantung (3 PNG) | tepi bawah-kiri-kanan L1 | 1.1, 8.1, 9.1 |
-| **Lingkaran biji sawi** | tidak ada / tertabur (13.1) / sebagian dipindah (13.3-13.5) | L1 lantai kantor x 760 | 13 |
-| **Lentera kecil + bungkusan** | tangan Suryo (1.6), tangan Karti (9B.1) | tangan | 1.6, 9B |
-| **Dipan kiri + selimut** | kosong / Hartono berbaring (rig) | L2 x 450-950 | 3, 3B, 10, 17 |
-| **Dipan kanan + selimut (kolong gelap di bawah x 1850)** | selimut rata / selimut terangkat (10.2) / Karti berbaring (17) | L2 x 1600-2100 | 3, 6, 10, 17 |
-| **Meja kecil + teplok** | satu keadaan; nyala dari kode (menyala redup / hampir habis 3B.1-3B.2 / mati) | L2 x 1270 | 3, 3B, 6, 10, 17 |
+| **Lapisan depan gelap (parallax)** | tiang lapak depan / tumpukan karung (2 PNG) | tepi bawah-kiri-kanan L1 | 1.1, 8.1, 9.1 |
+| **Kerumunan warga** | lapisan berwarna tanpa mulut (menunjuk, menutup telinga); termasuk pembeli lapak Karti di 2.3 | L1 | 2, 7, 8, 9, 12, 15 |
+| **Selimut dipan kanan** | terangkat sendiri (10.2); keadaan rata = di lukisan | L2 x 1750 | 10.2 |
 | **Daun pintu rumah Karti** | tertutup / terbuka dari dalam | L2b x 2150 | 13B.4, 17.4a |
-| **Etalase kayu tinggi** | satu keadaan (menutup orang jongkok) | L3 x 380 | 14 |
-| **Meja Haji + lembaran + timbangan kecil** | lembaran di tempat / lembaran bergeser (setelah 14.3); **tanpa buku** (buku = lapisan sendiri) | L3 x 1500 | 5, 14 |
-| **Buku hitam Haji** | tertutup di meja / terbuka di meja / di tangan (Suryo 14.3-15.7, Haji 15.8-16.7) / jatuh terbuka di tanah (16.7-16.8) | meja x 1500, tangan, tanah x 1500 | 5, 14, 15, 16 |
+| **Etalase kayu tinggi** | satu keadaan (menutup orang jongkok; harus di DEPAN rig Suryo) | L3 x 380 | 14.5, 14.10 |
 | **Daun pintu depan toko** | tertutup / terbuka | L3 x 2350 | 5.1, 14.4, 14.6 |
-| **Pintu samping + tirai** | pintu tertutup / terbuka sedikit; tirai tertutup / tersibak | L3 x 150 dan 2000 | 5.1, 14 |
-| **Tikar + tungku + dupa** | tikar kosong / Joyo duduk (rig) | L4 | 11 |
-| **Kelereng hijau** | tunggal, bergulir (satu aset, seluruh film) | dunia | 1.1, 1.5, 3.1, 3.6, 6.1, 10, 11.5, 13.6-13.7, 15.9, 16, 17.5a, 18.4 |
-| **Amplop upah (cokelat tebal)** dan **amplop cicilan (kain diikat)** | tampak beda | tangan | 4.1, 5.2, 8.4, 9.2 |
+| **Pintu samping toko** | tertutup / terbuka sedikit | L3 x 150 | 5.1, 14.5 |
+| **Tirai toko** | tertutup / tersibak | L3 x 2000 | 5.1, 14.1, 14.4 |
+| **Benda kecil** (lembar K) | kelereng hijau (satu aset seluruh film); amplop upah dan amplop cicilan; buku hitam Haji (tertutup / terbuka / jatuh); buku kas; lembaran kertas (rapi / bergeser, 14.3); kaleng jamu terbalik kosong (7.1); lingkaran biji sawi (tertabur / sebagian dipindah, 13); lentera kecil + bungkusan (1.6, 9B.1); tasbih, kantong biji sawi, mangkuk susu, mangkuk-sendok, gelas, nasi bungkus daun, bakul, gulungan uang + kain, kain basah, obor, kentongan, tongkat Karti, karung, timbangan kecil | tangan atau lantai | sesuai shot |
 | **Sisipan tulisan (PNG dekat)** | lembar uang dengan tanda tangan terbaca (9.2); buku hitam baris "K. dua lembar bertanda" (14.2) | tangan | 9.2, 14.2 |
-| **Dirman: varian rig** | tangan terikat di belakang di tiang (9) / duduk terikat di gudang (9B) / terikat ke depan dituntun (15.1-15.6) / dilepas, tali jatuh (16.6) | rig | sesuai shot |
-| **Lain-lain kecil** | tasbih, kantong biji sawi, mangkuk susu, mangkuk-sendok, gelas, nasi bungkus daun, bakul, gulungan uang + kain, kain basah, obor, kentongan, tongkat Karti, karung | tangan atau lantai | sesuai shot |
+| **Dirman: varian rig** | tangan terikat di belakang di tiang (9) / duduk terikat di gudang, di depan bukaan gelap (9B) / terikat ke depan dituntun (15.1-15.6) / dilepas, tali jatuh (16.6) | rig | sesuai shot |
 | **Kode (bukan Flow)** | telapak kaki kecil basah (jejak muncul satu per satu), bayangan Si Kecil, kabut tanah, hujan, cahaya (petromaks, teplok, obor, lentera) | | seluruh film |
 
 ## C. Daftar bunyi (untuk Suara; diturunkan dari kolom "Suara" tiap shot dan "Jembatan")
@@ -432,5 +421,5 @@ Jembatan 17 -> 18: hujan turun; ambien pasar pagi naik di akhir 17.8.
 **Rig berwarna (wajah dan mulut tampak):** Karti, Rani, Pak Suryo, Haji Sulaiman, Dirman (**4 varian di bagian B**), Mbok Yem (±10 gestur di 8 adegan), Hartono (ringan: berbaring, kepala turun-naik, bahu terangkat, tangan terulur/gemetar), **Mbah Joyo (duduk, mulut tampak, bicara baris 79-85)**, **W1 dan W2 (warga rig sederhana bermulut)**, kerumunan (lapisan berwarna tanpa mulut, varian tangan menunjuk dan menutup telinga; berobor = satu lapisan + 2-3 obor bergerak).
 **Siluet:** hanya **Si Kecil** (kecil botak, **dua titik putih besar sebagai mata, tanpa mulut**; di bahu/dada Karti = bayangan menempel; **rig ringan** untuk menoleh dan mengulurkan tangan di 16.3).
 **Pose penting:** Karti sujud, Karti merentangkan lengan (16.4), Karti bersandar tongkat dan bahu bungkuk (17.1), Suryo jongkok di balik etalase (14.5), Dirman diikat (kepala menunduk), Haji menggeser tasbih dan merebut buku (15.8), Hartono bahu terangkat, Karti terbaring dengan bayangan di dada.
-**Latar:** bagian A (kosong, kantor terbuka, denah L1 berkoordinat). **Benda:** bagian B (tiap keadaan satu PNG, termasuk sisipan tulisan). **Skala dan batas kamera:** tabel di atas; Visual mengukur `hz`.
+**Latar:** bagian A (benda yang berubah/bergerak/di depan tokoh dilepas, sisanya menempel; kantor terbuka, denah L1 berkoordinat). **Benda:** bagian B (tiap keadaan satu PNG, termasuk sisipan tulisan). **Skala dan batas kamera:** tabel di atas; Visual mengukur `hz`.
 **Catatan produksi:** 11 suara tampil; tokoh baru tiap adegan paling banyak 2; 1 match cut; tidak ada "lampu padam"; durasi shot diisi setelah wav narasi.

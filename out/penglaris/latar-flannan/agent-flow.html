@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flow Agent: Penglaris</title>
 <style>body{font-family:system-ui,sans-serif;background:#12141a;color:#e6e6e6;padding:16px;max-width:900px;margin:auto}h1{font-size:22px}pre{white-space:pre-wrap;background:#0d0f14;border-radius:8px;padding:10px;font-size:12.5px;line-height:1.45;max-height:420px;overflow:auto}button{background:#ffbf5a;color:#111;border:0;border-radius:8px;padding:10px 18px;font-weight:700;font-size:15px}.box{background:#1c1f28;border-radius:10px;padding:12px;font-size:14px;line-height:1.55;margin-bottom:12px}b{color:#ffbf5a}</style></head><body>
 <h1>Flow Agent: film Penglaris</h1>
-<div class="box"><b>Satu prompt untuk semua lokasi.</b> Lampirkan <code>acuan-gaya-flannan.jpg</code> (namai aset <code>acuan-gaya-flannan</code>), nyalakan Agent, tempel, Generate, tunggu. Disarankan: pengaturan Agent gambar 21:9 dan "Confirm before generating" = Never.<br><b>Isi:</b> 5 lokasi (master, latar kosong, benda per keadaan) + benda kecil. Panjang prompt: 16530 karakter.<br><b>Belum teruji:</b> aku tidak bisa membuka Flow. Kalau kotak prompt menolak karena kepanjangan atau Agent berhenti di tengah, kirim ke aku apa yang terjadi.</div>
+<div class="box"><b>Satu prompt untuk semua lokasi.</b> Lampirkan <code>acuan-gaya-flannan.jpg</code> (namai aset <code>acuan-gaya-flannan</code>), nyalakan Agent, tempel, Generate, tunggu. Disarankan: pengaturan Agent gambar 21:9 dan "Confirm before generating" = Never.<br><b>Isi:</b> 5 lokasi (master, latar kosong, benda per keadaan) + benda kecil. Panjang prompt: 13852 karakter.<br><b>Belum teruji:</b> aku tidak bisa membuka Flow. Kalau kotak prompt menolak karena kepanjangan atau Agent berhenti di tengah, kirim ke aku apa yang terjadi.</div>
 <button onclick="salin(this)">Salin prompt</button><pre>Kamu sedang membuat aset latar film horor animasi 2D &#x27;Penglaris&#x27; (pasar dan desa Jawa 1998), kamera panorama. Kerjakan SENDIRI sampai SELESAI semua lokasi di bawah dalam satu giliran, tanpa bertanya balik dan tanpa menunggu persetujuan; saya hanya menunggu. Referensi gaya terlampir: @acuan-gaya-flannan.
 
 ATURAN TETAP: gaya lukisan matte gouache seperti @acuan-gaya-flannan (tiru hanya tekstur kuas, palet, kontras; JANGAN tiru desanya). Palet terbatas indigo, biru-hitam, abu-biru berkabut, tanpa warna hangat; tanpa bulan, matahari, bintang, lampu menyala, jendela bercahaya. Tanpa orang, hewan, kendaraan, teks, watermark. Gambar latar/master selalu 21:9 lebar, medium detail, bentuk besar sederhana, lapisan jauh-tengah-dekat, tanah kosong di depan untuk tokoh, tepi dan sudut memudar ke hitam, daerah di belakang tanah terbuka lebih terang daripada hitam. Gambar benda selalu di latar hijau murni #00FF00 rata (tanpa gradien, lantai, bayangan, kabut, pantulan hijau), tepi tajam, benda utuh buram, sudut pandang samping yang sama dengan master, jangan digambar ulang atau diganti gayanya. Keadaan kedua dan seterusnya dari satu benda: ukuran, posisi, sudut PERSIS sama dengan keadaan pertama, hanya bagian yang disebut berubah; buat dulu keadaan pertama, baru yang lain. Beri nama tiap hasil persis seperti kolom nama file.
@@ -17,31 +17,18 @@ center: open ground in front, then a long covered market lane that recedes strai
 right-center: in order from left to right a jamu (herbal drink) vendor stall with a table, a big basket and tin cans; a vegetable trader stall with a table and basket; a stall wrapped in an iron chain with a loose cloth bundle tied to it (stall number 13), all at the same mid distance;
 far right, in the far distance: a roofed open pavilion (balai pasar) with empty wooden benches.
 Behind the scene: misty layered hills and a pale hazy sky, lightest near the horizon.
-HAPUS (untuk L1_kosong): the steel safe, the office desk and ledger book, the hanging pressure lamp, the thick wooden post at the front-left corner of the office, the tarpaulin, the closed wooden double door and padlock of the rice warehouse (leave the empty doorway opening), the chain and cloth bundle and everything on and behind the table of stall number 13 (leave an empty plain stall frame), the vegetables basket and table of the neighbouring stall, and the table, basket and tin cans of the jamu vendor stall (leave the empty stall frame)
+HAPUS (untuk L1_kosong): the steel safe, the hanging pressure lamp, the closed wooden double door with its chain and padlock of the rice warehouse (leave the empty doorway opening with the dark inside and sacks), the chain and cloth bundle on stall number 13 (leave the plain empty stall frame)
 BENDA (nama file | acuan | isi):
   * brankas_tertutup | dari master L1-A | the steel safe (brankas) with its door closed and locked, nothing else
   * brankas_buka_kosong | dari gambar &#x27;brankas_tertutup&#x27; | KEADAAN BEDA dari gambar acuan: the safe door swung open to the right, the inside is EMPTY and dark
   * brankas_buka_isi | dari gambar &#x27;brankas_tertutup&#x27; | KEADAAN BEDA dari gambar acuan: the safe door swung open to the right, the inside holds neat stacks of banknotes on two shelves
-  * meja_kantor | dari master L1-A | the small wooden office desk, empty top, nothing on it
-  * meja_kantor_buku | dari gambar &#x27;meja_kantor&#x27; | KEADAAN BEDA dari gambar acuan: an open cash ledger book lies on the desk top
-  * tiang_kantor | dari master L1-A | the thick wooden post at the front-left corner of the office frame, full height, plain (no rope)
   * gudang_pintu_rapat | dari master L1-A | the closed wooden double door of the rice warehouse held by a short iron chain, with the padlock LOCKED on the hasp
   * gudang_pintu_celah | dari gambar &#x27;gudang_pintu_rapat&#x27; | KEADAAN BEDA dari gambar acuan: the right door leaf is pulled open by a hand-width gap, stopped by the short taut chain, padlock still locked, darkness inside the gap
-  * lapak13_kosong | dari master L1-A | stall number 13 as a plain empty wooden stall: no chain, no cloth, no goods
-  * lapak13_rantai | dari gambar &#x27;lapak13_kosong&#x27; | KEADAAN BEDA dari gambar acuan: a thick iron chain wrapped around the stall front, one loose cloth bundle tied to the chain
-  * lapak13_dibuka | dari gambar &#x27;lapak13_kosong&#x27; | KEADAAN BEDA dari gambar acuan: the chain hangs loose and open to the ground on the left side, the cloth bundle is gone
-  * lapak13_simpul | dari gambar &#x27;lapak13_kosong&#x27; | KEADAAN BEDA dari gambar acuan: a double thick chain, a big knotted cloth tied across the stall front like a seal, a few withered flower petals on the counter
-  * lapak_karti | dari master L1-A | the vegetable trader&#x27;s stall next to stall 13 with its table, vegetables and basket
-  * lapak_karti_sepi | dari gambar &#x27;lapak_karti&#x27; | KEADAAN BEDA dari gambar acuan: the table has only a few vegetables left, the basket is empty and tipped
-  * los_jamu | dari master L1-A | the jamu vendor stall with its table, big basket and tin cans, all upright and neat
-  * los_jamu_kosong | dari gambar &#x27;los_jamu&#x27; | KEADAAN BEDA dari gambar acuan: the main tin can is tipped over and EMPTY lying on its side, the others are still upright
-  * terpal_tutup | dari master L1-A | the tarpaulin covering the stall next to the office, tied down, hanging straight
-  * terpal_buka | dari gambar &#x27;terpal_tutup&#x27; | KEADAAN BEDA dari gambar acuan: the tarpaulin is rolled up and open, the stall behind is empty
+  * lapak13_rantai | dari master L1-A | stall number 13 as it is in the attached image, wrapped in a thick iron chain with one loose cloth bundle tied to the chain, nothing else
+  * lapak13_simpul | dari gambar &#x27;lapak13_rantai&#x27; | KEADAAN BEDA dari gambar acuan: a double thick chain, a big knotted cloth tied across the stall front like a seal, a few withered flower petals on the counter
   * petromaks | dari master L1-A | the hanging pressure lamp (petromaks) with its chain, unlit, glass dark
-  * gudang_interior | dari master L1-A | ONLY a plain dark rectangle showing the dark inside of the warehouse doorway: sacks of rice stacked at the back, a wooden post, almost black, same width and height as the doorway opening
   * depan_tiang | dari master L1-A | a tall dark wooden stall post with a piece of roof beam, near-black silhouette, seen from the front-left foreground
   * depan_karung | dari master L1-A | a pile of rice sacks, near-black silhouette, foreground
-  * depan_kain | dari master L1-A | a cloth tarpaulin hanging from a line, near-black silhouette, foreground
   * kerumunan_lapisan | gaya @acuan-gaya-flannan | Style reference only. A dense group of 14 villagers (men, women, a few old people) standing close together in a loose half circle, seen from the side facing right, simple plain Javanese village clothes (sarongs, kebaya, shirts, caps), faces turned away or in plain shadow with NO facial detail, some arms raised pointing right, some covering ears. Painted matte gouache style with a dark limited palette of indigo and grey-blue. Pure #00FF00 background everywhere, no ground, no shadow, no fog, crisp edges, fully opaque. Wide format, no text.
 
 === LOKASI L2: Rumah Karti, dalam (kamar tampak samping seperti panggung wayang) ===
@@ -52,17 +39,14 @@ center: a tiny wooden table with an unlit kerosene oil lamp (teplok) on it, bare
 right-center to far right: a second bamboo cot with a thin blanket lying flat and neat;
 the far right edge: an empty doorway opening to the outside (no door leaf).
 The back wall is woven bamboo with gaps; behind the gaps it is only slightly lighter dark blue.
-HAPUS (untuk L2_kosong): both bamboo cots with their blankets and pillows, the small table and the oil lamp (keep the dark gap along the lower left wall, keep the empty doorway)
+HAPUS: tidak ada; master ini sudah final, salin dan beri nama L2_kosong
 BENDA (nama file | acuan | isi):
-  * dipan_kiri | dari master L2-A | the LEFT bamboo cot with its dark gap underneath, blanket folded at the foot, empty bed
-  * dipan_kanan_rata | dari master L2-A | the RIGHT bamboo cot with its blanket lying flat and neat, empty bed
-  * dipan_kanan_angkat | dari gambar &#x27;dipan_kanan_rata&#x27; | KEADAAN BEDA dari gambar acuan: the near end of the blanket is lifted up by an invisible hand, standing slightly raised like a small tent
-  * meja_teplok | dari master L2-A | the tiny table with the UNLIT oil lamp on it
+  * selimut_angkat | dari master L2-A | ONLY the blanket of the RIGHT cot, lifted up at the near end as if by an invisible hand, standing slightly raised like a small tent, seen exactly as in the position of the attached image
 
 === LOKASI L2b: Gang belakang pasar ===
 MASTER (nama: L2b-A). Deskripsi:
 Ultra-wide panoramic background for a silhouette shadow-play horror film. A narrow back alley behind a village market, eye-level camera, running from left (far, vanishing point of the alley in the left-center) to right (near): plain back walls of wooden stalls on the left, a low brick wall on the right, damp packed earth ground with puddles, a low pale ground fog; at the far right a small step of two stones in front of an empty doorway opening (a poor house back door, NO door leaf). A thin pale strip of sky above the roofs.
-HAPUS: tidak ada; master sudah kosong, salin dan beri nama L2b_kosong
+HAPUS: tidak ada; master ini sudah final, salin dan beri nama L2b_kosong
 BENDA (nama file | acuan | isi):
   * pintu_rumah_tutup | dari master L2b-A | a plain old wooden door leaf closed, planks with a simple latch, standing upright as if hung in the doorway of the attached image
   * pintu_rumah_buka | dari gambar &#x27;pintu_rumah_tutup&#x27; | KEADAAN BEDA dari gambar acuan: the door leaf is swung open inward by a wide angle, seen almost edge-on, thin
@@ -77,11 +61,9 @@ right-center: a heavy wooden desk with an open black ledger book and a few loose
 right: a heavy curtain hanging in an inner doorway, closed;
 far right: the front door of the shop, a wooden door with a small window, closed.
 Plank floor.
-HAPUS (untuk L3_kosong): the tall display cabinet, the desk with ledger, papers and scale, the curtain, the leaf of the side door and the leaf of the front door (leave plain empty doorway openings, a dark opening for the curtain doorway; keep the empty shelves on the back wall)
+HAPUS (untuk L3_kosong): the tall display cabinet, the curtain, the leaf of the side door and the leaf of the front door (leave plain empty doorway openings and a dark opening for the curtain doorway; keep the desk with ledger, papers and scale; keep the empty shelves)
 BENDA (nama file | acuan | isi):
   * etalase | dari master L3-A | the tall wooden display cabinet with glass front
-  * meja_haji | dari master L3-A | the heavy desk with the open black ledger book, loose papers and the small scale
-  * meja_haji_tanpa_buku | dari gambar &#x27;meja_haji&#x27; | KEADAAN BEDA dari gambar acuan: the ledger book is gone; the loose papers are slightly shifted and rumpled
   * pintu_depan_tutup | dari master L3-A | the front door leaf closed with its small window
   * pintu_depan_buka | dari gambar &#x27;pintu_depan_tutup&#x27; | KEADAAN BEDA dari gambar acuan: the door leaf swung open inward, seen at a steep angle
   * pintu_samping_tutup | dari master L3-A | the small side door leaf closed
@@ -97,14 +79,13 @@ center: bare packed-earth floor with dark patches;
 right-center: a woven pandan mat (tikar) on the floor with a small clay incense burner (no smoke) and a few small offerings in banana leaf;
 far right: a plain doorway opening, no door leaf.
 Woven bamboo walls, hanging bundles of dry herbs and a rough rope.
-HAPUS (untuk L4_kosong): the clay stove with its pot, the woven mat, the incense burner and the banana leaf offerings (keep walls, herbs and doorway)
+HAPUS: tidak ada; master ini sudah final, salin dan beri nama L4_kosong
 BENDA (nama file | acuan | isi):
-  * tungku | dari master L4-A | the clay stove with its dark pot, no fire, no smoke
-  * tikar_dupa | dari master L4-A | the woven mat with the incense burner (no smoke) and the offerings
+  (tidak ada; lokasi ini selesai di master)
 
 === BENDA KECIL DAN SISIPAN TULISAN (tanpa master, acuan gaya @acuan-gaya-flannan) ===
-* benda_kecil_1 | Style reference only: painted matte gouache. A contact sheet of small props, each separate with wide green gaps, all on pure #00FF00 background, no shadows, crisp edges, fully opaque, side-on views, dark limited palette of indigo, brown and grey (no bright colors): 1 a thick brown wage envelope full of banknotes, 2 a small cloth bundle tied with a knot (installment money), 3 a closed black ledger book, 4 an open black ledger book showing blank ruled pages, 5 a wooden prayer bead string (tasbih), 6 a small cloth bag of mustard seeds, 7 a bowl of milk, 8 a bowl with a spoon, 9 a glass cup, 10 a rice parcel wrapped in banana leaf, 11 a woven basket with a carrying strap. No people, no text.
-* benda_kecil_2 | Style reference only: painted matte gouache. A contact sheet of small props, each separate with wide green gaps, all on pure #00FF00 background, no shadows, crisp edges, fully opaque, side-on views, dark limited palette of indigo, brown and grey: 1 an unlit bamboo torch with a wrapped cloth head (no fire), 2 a small unlit hand lantern, 3 a hollow wooden slit drum (kentongan) with a mallet, 4 a bundle of rolled banknotes tied with a cloth, 5 a bamboo walking stick, 6 a burlap rice sack, 7 a wet cloth, 8 a thick iron chain coiled, 9 a small hand scale. No people, no text, no fire, no glow.
+* benda_kecil_1 | Style reference only: painted matte gouache. A contact sheet of small props, each separate with wide green gaps, all on pure #00FF00 background, no shadows, crisp edges, fully opaque, side-on views, dark limited palette of indigo, brown and grey (no bright colors): 1 a thick brown wage envelope full of banknotes, 2 a small cloth bundle tied with a knot (installment money), 3 a closed black ledger book, 4 an open black ledger book showing blank ruled pages, 5 a wooden prayer bead string (tasbih), 6 a small cloth bag of mustard seeds, 7 a bowl of milk, 8 a bowl with a spoon, 9 a glass cup, 10 a rice parcel wrapped in banana leaf, 11 a woven basket with a carrying strap, 12 a metal tin can lying tipped over on its side, empty, 13 a small ring of scattered mustard seeds on the floor (low, flat), 14 a small stack of loose papers neatly aligned, 15 the same papers slightly shifted and rumpled, 16 a small closed cash ledger book. No people, no text.
+* benda_kecil_2 | Style reference only: painted matte gouache. A contact sheet of small props, each separate with wide green gaps, all on pure #00FF00 background, no shadows, crisp edges, fully opaque, side-on views, dark limited palette of indigo, brown and grey: 1 (this sheet) an unlit bamboo torch with a wrapped cloth head (no fire), 2 a small unlit hand lantern, 3 a hollow wooden slit drum (kentongan) with a mallet, 4 a bundle of rolled banknotes tied with a cloth, 5 a bamboo walking stick, 6 a burlap rice sack, 7 a wet cloth, 8 a thick iron chain coiled, 9 a small hand scale. No people, no text, no fire, no glow.
 * kelereng | A single glass marble, deep emerald green with a soft inner swirl and a small pale highlight, painted matte gouache style, seen straight on, centered, on a flat pure #FF00FF magenta background everywhere, no shadow, crisp edges, fully opaque, no text.
 * sisipan_tanda_tangan | Close-up of one old Indonesian banknote lying flat on a wooden table, seen from above, faded paper, on the back a handwritten signature in blue ballpoint ink that reads &#x27;Suryo&#x27; and a small pencil mark in the corner. Painted matte gouache style, muted dark tones, soft even light, no hands, no other objects, no extra text, 3:2 format.
 * sisipan_buku_hitam | Close-up top view of an open black ledger book with yellowed lined pages, handwritten in ink in neat old Indonesian handwriting: a column of short entries, one clearly legible line reads &#x27;K. dua lembar bertanda&#x27;. Painted matte gouache style, dark muted tones, soft even light, no hands, no other objects, 3:2 format.

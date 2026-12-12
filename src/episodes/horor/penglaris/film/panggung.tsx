@@ -49,7 +49,7 @@ const mimikDi = (j: Aktor["mimik"], p: number): Mimik => {
   return o;
 };
 
-const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; sepia?: boolean; lampu: Lampu[] }> = ({ a, lok, waktu, k, sepia, lampu }) => {
+const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; sepia?: boolean; lampu: Lampu[]; hangat?: boolean }> = ({ a, lok, waktu, k, sepia, lampu, hangat }) => {
   const { p, t } = k;
   const x = angka(a.x, p), y = angka(a.y, p);
   const s = a.s ?? skala(lok, y);
@@ -70,7 +70,8 @@ const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; sepia?
   // ekspresi seperti menuduh/kaget menahan mulut menganga; yang sedang bicara mulutnya ikut suara saja
   const ekspresi = mimikDi(a.mimik, p);
   const mimik = a.baris?.length ? { ...ekspresi, buka: 0 } : ekspresi;
-  const terang = TERANG[waktu];
+  // hangat = latar kode gaya Kidung: tokoh digelapkan ke cokelat hangat (bukan ungu) dengan rim petromaks
+  const terang = hangat ? { ...TERANG[waktu], redup: 0.46, rim: "#ffb870", nada: "#1a0e0c" } : TERANG[waktu];
   // garis tepi tokoh mengambil warna dan arah lampu terdekat
   const dekat = lampu.filter((l) => !l.matahari).map((l) => ({ l, j: Math.hypot(l.x - x, (l.y - y + 200) * 1.3) })).sort((a, b) => a.j - b.j)[0];
   const kena = dekat && dekat.j < dekat.l.r * 1.3 ? dekat.l : undefined;
@@ -173,7 +174,7 @@ const Teks: React.FC<{ t: number; jadwal: ShotJadi["jadwal"] }> = ({ t, jadwal }
   );
 };
 
-export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean }> = ({ s, teks = true }) => {
+export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s: ShotJadi, t: number) => React.ReactNode }> = ({ s, teks = true, latarKode }) => {
   const t = useCurrentFrame() / FPS;
   const p = Math.max(0, Math.min(1, t / s.dur));
   // mulut mengikuti kerasnya rekaman; baris yang belum direkam memakai gerak taksiran
@@ -192,18 +193,18 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean }> = ({ s, teks 
   const [cx, cy, z] = ke ? kameraDi(kam, Math.min(1, (t - potong!.dari) / ((s.potong![ke + 1]?.dari ?? s.dur) - potong!.dari)), t - potong!.dari) : kameraDi(kam, p, t);
   const dunia = `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
   const href = staticFile(`wengi/penglaris/latar/${s.lokasi}_${s.waktu}.jpg`);
-  const latar = <image href={href} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" />;
+  const latar = latarKode ? latarKode(s, t) : <image href={href} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" />;
   // shot dekat bertokoh: latar di belakang tokoh diburamkan, kecuali shot yang fokusnya benda (blur: false)
   const zMin = Array.isArray(kam[0]) ? Math.min((kam as [Kam, Kam])[0][2], (kam as [Kam, Kam])[1][2]) : (kam as Kam)[2];
   const blur = s.blur ?? (zMin >= 2.2 && !!s.aktor?.length);
-  const buram = blur ? <image href={href.replace(".jpg", "_blur.jpg")} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" /> : latar;
+  const buram = latarKode ? latar : blur ? <image href={href.replace(".jpg", "_blur.jpg")} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" /> : latar;
   const terdepan = Math.min(...(s.aktor ?? []).map((a) => angka(a.y, p)), 2000);
 
   // urutan kedalaman: benda lukisan, potongan penutup, benda adegan, tokoh
   const lampu = pendarDekat(suasana(sumber(s.lokasi, s.waktu), s.id, s.waktu), [cx, cy, z]);
   const tumpuk: { dasar: number; el: React.ReactNode }[] = [
-    ...lukisanBenda(s).map((o) => ({ dasar: o.dasar, el: blur && o.dasar < terdepan ? <g style={{ filter: "blur(2.4px)" }}>{o.el}</g> : o.el })),
-    ...(OKLUSI[s.lokasi] ?? []).map((o, i) => ({
+    ...(latarKode ? [] : lukisanBenda(s)).map((o) => ({ dasar: o.dasar, el: blur && o.dasar < terdepan ? <g style={{ filter: "blur(2.4px)" }}>{o.el}</g> : o.el })),
+    ...(latarKode ? [] : OKLUSI[s.lokasi] ?? []).map((o, i) => ({
       dasar: o.dasar,
       el: (
         <>
@@ -212,10 +213,10 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean }> = ({ s, teks 
         </>
       ),
     })),
-    ...(s.lapis ?? []).map((l: Lapis) => ({ dasar: l.dasar, el: blur && l.jauh && l.dasar < terdepan ? <g style={{ filter: "blur(2px)" }}>{l.gambar(k)}</g> : l.gambar(k) })),
+    ...(s.lapis ?? []).map((l: Lapis) => ({ dasar: l.dasar, el: blur && l.jauh && l.dasar < terdepan ? <g style={{ filter: latarKode ? "blur(2px) sepia(0.8) saturate(1.4)" : "blur(2px)" }}>{l.gambar(k)}</g> : latarKode && l.jauh ? <g style={{ filter: "sepia(0.8) saturate(1.4)" }}>{l.gambar(k)}</g> : l.gambar(k) })),
     ...(s.aktor ?? []).map((a) => ({
       dasar: angka(a.y, p),
-      el: <Pemain a={a} lok={s.lokasi} waktu={s.waktu} k={k} sepia={s.sepia} lampu={lampu} />,
+      el: <Pemain a={a} lok={s.lokasi} waktu={s.waktu} k={k} sepia={s.sepia} lampu={lampu} hangat={!!latarKode} />,
     })),
   ].sort((a, b) => a.dasar - b.dasar);
 
@@ -232,7 +233,7 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean }> = ({ s, teks 
           {s.belakang?.(k)}
           {tumpuk.map((o, i) => <React.Fragment key={i}>{o.el}</React.Fragment>)}
           {s.depan?.(k)}
-          <Gelap lampu={lampu} waktu={s.waktu} t={t} id={s.id} />
+          {latarKode ? null : <Gelap lampu={lampu} waktu={s.waktu} t={t} id={s.id} />}
           <Sinar lampu={lampu} t={t} id={s.id} />
         </g>
         {s.layar?.(k)}

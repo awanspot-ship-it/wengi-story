@@ -38,3 +38,8 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 - SALAH: brankas_tertutup masih tampak TERBUKA berisi uang (diganti nama jadi SALAH_...). Perlu dibuat ulang dari acuan buka_kosong: tutup pintunya.
 - Salah nama dari Agent: berkas lapak13 ternyata KEADAAN SIMPUL (rantai dua lapis, simpul besar, kelopak) -> diganti nama lapak13_simpul; lapak13_rantai (keadaan pertama) BELUM ada. Berkas pintu gudang tampak celah di daun kanan -> diganti nama gudang_pintu_celah; gudang_pintu_rapat BELUM ada.
 - BELUM ada: brankas_tertutup (benar), lapak13_rantai, gudang_pintu_rapat, seluruh blok B (L3), C (selimut, pintu rumah), D (benda kecil, sisipan).
+
+### Sesi 3 selesai (12 Des 15:10)
+- Semua aset Flow lengkap dan sudah dicek mata. Daftar pilihan akhir + catatan: `latar-flannan/terpilih.md`. Hasil mentah: `kandidat_sesi1/`, `kandidat_sesi3/`.
+- Catatan: tirai_sibak batang gorden kepanjangan (potong), petromaks kaca hijau, sisipan uang bertulisan BANK INDONESIA (putusan user), kerumunan melingkar penuh.
+- Langkah Visual berikutnya: ukur posisi, potong hijau, upscale, warna waktu, rig tokoh.

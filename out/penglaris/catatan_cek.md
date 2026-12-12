@@ -332,3 +332,78 @@ Saran: naikkan Yem ke rig penuh atau pangkas gesturnya jadi 4; Si Kecil di bahu 
 - Jejak basah di tanah berkabut (13B) vs aturan "lantai kering"; terbaca atau tidak.
 - Tatapan Hartono (3B, 17.5) tanpa wajah: menghakimi atau berduka.
 - Seram sebenarnya: bunyi kelereng, dengung, jeda 3 dan 4, mix bisikan Haji 111 vs jarak Karti.
+
+# Catatan cek lembar shot, putaran 2
+
+Penilai: subagent segar (bukan penulis). Dasar: `naskah.md` BEKU 1-141, `shot.md` DRAFT 2, catatan putaran 1. Tidak ada berkas lain yang diubah.
+
+## Verifikasi 15 temuan putaran 1 (dicek sendiri di berkas)
+- (1) Biji sawi: **tertutup.** 4.4 hanya menunjukkan biji di telapak + lingkaran di udara; tabur pertama 13.1; tabel B sesuai.
+- (2) Pembuka: **tertutup.** 1.1 petromaks berayun + kelereng jauh, 1.2 tepuk buku kas, 1.3 kosong terlihat lalu "Lho", 1.4 engsel utuh. Sisa kecil: lihat temuan 5 (angin).
+- (3) Adegan 14: **sebagian.** Pintu samping dan tirai ditanam di 5.1, Haji membelakangi di 14.5, Haji tidak di meja. Tapi perbaikan membuka lubang baru (temuan 1 dan 2).
+- (4) Transisi: **tertutup** untuk 20 perpindahan adegan (dicek satu per satu, semua sesuai aturan). Sisa: 11.5 (temuan 7).
+- (5-6) Lukisan dan warna: **tertutup.** Dihitung ulang: L1 x5 (pagi-gelap 1; pagi 2,4,7,9,17.1,18; sore 9B,12; malam 8,13; malam-gelap 15,16), L2 x2, L2b x1, L3 x1, L4 x1 = 5 lukisan, 10 kombinasi. Kecuali waktu 17.4-17.6 tidak ditulis (temuan 4).
+- (7) Pagi-gelap: **tertutup di kertas** (pita langit + kabut + kokok ayam hanya 13B). Terbaca atau tidak tetap urusan layar.
+- (8) Tabel bunyi: **sebagian.** Dengung hanya 16.1-16.2 dan kentongan satu pola sudah; masih ada lubang dan dua pertentangan kecil (temuan 5).
+- (9) Jembatan: **tertutup.** 20 dari 20 perpindahan punya baris Jembatan.
+- (10) 13B.4 dari dalam: **tertutup** (juga di daftar benda A).
+- (11) Gestur penutur: **tertutup** (2.2, 2.3, 3B.3, 8.4, 9.4, 11.4/11.5, 15.5a, 16.8 sudah).
+- (12) Posisi: **tertutup** untuk 4.5, 7.3, 16, 18.3. Lompatan baru di 9B dan 14.5 (temuan 2, 3).
+- (13) Adegan 17: **sebagian.** 17.4a, 17.5a, tongkat ada; bahu tak ada bayangan (temuan 4).
+- (14) Kontinuitas: **tertutup** (16.8 dipungut, dua amplop beda, 5.2/5.3 ditukar, tali 15.1). Baru: gelas di 14 (temuan 2).
+- (15) Rig dan benda: **sebagian** (temuan 6).
+- Pertanyaan khusus "Haji tidak sadar bukunya hilang": **aman.** Lembaran digeser menutupi bekas buku (14.3), Haji tidak kembali duduk di meja, dan baris 119 "dicuri kemarin" justru berarti Haji sadar SESUDAHNYA, tanpa tahu siapa; 15.7 "Haji mundur setengah langkah" terbaca sebagai kaget bahwa bukunya ada di tangan Suryo. Tidak perlu shot tambahan.
+- Pertanyaan khusus 13.1 / baris 92: **cocok.** Yem menabur lalu sembunyi (13.1), 13.2 "Dia datang" dengan telunjuk di bibir, Si Kecil naik di 13.3. Yem melihat lebih dulu dari penonton: sah.
+
+## Temuan
+
+**1. 14.6: Haji "berdiri di depan etalase kanan".** PATAH (mungkin salah tulis, tapi harus dibetulkan sebelum Visual menaruh lapisan).
+L3 hanya punya satu etalase, di **kiri depan**, dan di baliknya Suryo jongkok (14.5, 14.10). Kalau Haji berdiri di depan etalase itu, ia berdiri sejengkal dari Suryo; adegan menguping runtuh. Ditambah arah sembunyi ambigu: etalase di "depan" lukisan menutupi Suryo dari **kamera** ("hanya ujung kepala terlihat"), tapi yang harus tertutup adalah pandangan **Haji dan Karti** di tengah ruangan. Di panorama samping keduanya sebidang.
+Saran: Haji berdiri di tengah antara rak dan pintu kanan (jauh dari etalase dan jauh dari meja); tulis di denah 14 bahwa Suryo berada di sisi etalase yang **membelakangi ruangan** (badan etalase di antara dia dan Haji), dan kamera melihat punggung/ujung kepalanya dari sisi kiri.
+
+**2. 14.4 -> 14.5: Haji melompat dan waktu memutar Suryo hilang.** LEMAH.
+14.4 berakhir dengan Haji di pintu kanan mengantar Suryo; satu cut kemudian (14.5) Haji sudah di rak belakang dan Suryo sudah masuk lewat pintu samping kiri. Tidak ada jeda untuk Suryo berjalan memutar di luar, dan Haji berpindah tanpa jalan. Gelas: Suryo "menerima" gelas lalu berjalan ke pintu; tidak tertulis gelas ke mana (dibawa keluar?).
+Saran: 14.4 Suryo minum dan menaruh gelas di meja; 14.5 dibuka dengan Haji menutup pintu kanan, membawa gelas kembali ke rak belakang (alasan ia ke rak dan membelakangi), tasbih, satu ketukan hening; baru pintu samping kiri bergeser. Itu memberi waktu memutar tanpa shot luar.
+
+**3. 9B: pintu gudang terkunci vs ambang terbuka; Dirman tak terbaca.** LEMAH.
+(a) Baris 68: Haji "sendiri yang pegang kuncinya". Kalau Karti bisa berdiri di ambang terbuka dan menaruh nasi dekat kaki Dirman, kunci itu tidak berarti. (b) Dirman siluet hitam di dalam "bayangan hitam" pada shot setengah badan (9B.2, 9B.4): hitam di atas hitam, tali tidak terlihat, jadi "masih diikat" tidak terbaca. (c) Posisi Dirman: 9B.1 "bayangan tengah", 9B.6 "kiri".
+Saran: pintu gudang tertutup dan digembok; Karti bicara lewat celah papan/jeruji dan menyorongkan nasi bungkus lewat bawah pintu (malah menguatkan baris 68). Cahaya sore jatuh dalam garis-garis lewat celah papan ke tubuh dan tali Dirman. Kunci posisi Dirman di satu titik.
+
+**4. Adegan 17: bayangan di bahu hilang; waktu L2 tak ditulis.** LEMAH.
+(a) Baris 125: bayangan "tak pernah lagi turun dari bahunya". 17.1 (Karti lewat pasar dengan tongkat) tidak menyebut bayangan di bahu; ini akibat utama klimaks dan satu-satunya bukti terlihat di siang pasar. (b) 17.4, 17.5, 17.5a, 17.6 tidak menulis waktu. Yem menyuapi sesudah "Dirman tadi lewat" (17.4a pagi-gelap) terbaca pagi; L2 pagi tidak ada di bagian A (L2 hanya malam dan pagi-gelap).
+Saran: 17.1 tulis "bayangan kecil menempel di bahu Karti"; tulis waktu tiap potongan L2 di 17 (mis. semua malam, atau tambah L2 pagi ke A sebagai kombinasi ke-11).
+
+**5. Tabel bunyi B: masih bolong dan dua pertentangan.** LEMAH.
+Tidak ada di B: keluarga **napas tokoh** (3.2 napas Rani, 3B.3 napas berat Hartono, 6.5 napas Hartono, 9.4, 13.2, 14.8, 14.10, 17.3), bisik warga (2.3), amplop dikeluarkan (8.4), buku menutup (5.3), pintu kanan (14.6), selimut bergeser (6.3), kelereng di 3.6 dan 11.5, tali tegang 9.3. Pertentangan: "Ambien subuh: jangkrik, **angin**, petromaks" dipakai di adegan 1, padahal 1.1 bertumpu pada "petromaks berayun **padahal tak ada angin**"; petromaks mendesis juga ditulis untuk 3B (teplok) dan 13B (gang, tak ada petromaks). Kentongan: jembatan 7->8 "satu ketuk" dan 8.1 "pelan" tidak dijelaskan dalam pola tunggal "tiga ketukan, jeda".
+Saran: tambah baris "napas tokoh" dan sisanya; adegan 1 tanpa angin (jangkrik + desis petromaks saja); pisah ambien subuh per adegan; tulis 7->8 dan 8.1 sebagai pola yang sama dari jauh.
+
+**6. Daftar benda (A) dan rig (D) masih kurang.** LEMAH.
+Benda yang bergerak tapi tidak ada di daftar: tongkat Karti (17.1), karung biji sawi (12.5; daftar hanya kantong), pintu samping L3 (dibuka 14.5) dan tirai L3 (dilewati 14.1, 14.4), lembaran di meja Haji (digeser 14.3, jadi harus lapisan lepas, bukan lukisan), pintu kantor (1.2), petromaks berayun (1.1; denah bilang tergantung di tiang, 1.6 bilang "petromaks tinggi" seperti dipegang Suryo: pilih satu), simpul kain di lapak 13 (17.1, keadaan baru lapak). Si Kecil ditulis "siluet saja", padahal 3.4 jari terangkat, 13.3 mengambil biji, 16.3 menoleh dan mengulurkan tangan: butuh rig ringan (kepala + dua lengan).
+Saran: tambahkan ke A; Si Kecil = rig ringan di D.
+
+**7. 11.5: sisipan gaya kilas balik dengan cut.** LEMAH (kecil).
+Aturan sendiri: kilas balik = kabut masuk dan keluar + sepia. 11.5 masuk sepia dengan cut, lalu 11.6 kembali ke sekarang dengan cut. Penonton bisa membaca sebagai kilas balik kedua tanpa batas. 4->5 juga "fade" + "bakul menutup bingkai" (dua aturan sekaligus).
+Saran: 11.5 tetap warna sekarang (bukan sepia), cukup benda di telapak Joyo; atau tulis pengecualian. 4->5 pilih satu.
+
+**8. 5.2: amplop ditaruh di samping buku hitam yang masih terbuka.** SELERA (mungkin).
+Aksi naskah: Haji menutup buku "saat Karti masuk". Di lembar, Karti sudah di meja menaruh amplop (5.2) sebelum buku ditutup (5.3); buku rahasia terbuka di depan Karti. Kecil, tapi buku ini kunci adegan 14-15.
+Saran: 5.1 berakhir dengan tangan Haji menangkup buku saat Karti muncul; 5.3 tangan Haji menekan buku yang sudah tertutup sambil bicara.
+
+## Siap dikirim ke Visual dan Suara?
+**Belum (dekat).** Satu patah tersisa (14.6, Haji di depan etalase tempat Suryo sembunyi) dan adegan 14 masih punya lompatan waktu/posisi; keduanya menentukan susunan lapisan L3 yang akan dibuat Visual. Sisanya (9B, 17.1, A, B) cepat dibetulkan. Suara sudah boleh merekam narasi dan dialog dari naskah beku; tabel B jangan dipakai sebagai daftar final sebelum temuan 5 ditambal.
+
+### Perbaikan terpenting
+1. **Adegan 14:** pindahkan Haji di 14.6 menjauh dari etalase, tulis sisi sembunyi Suryo, dan beri jeda di 14.5 (Haji menutup pintu, membawa gelas ke rak) (temuan 1, 2).
+2. **9B** pintu tergembok + celah cahaya, **17.1** bayangan di bahu, waktu L2 di 17 (temuan 3, 4).
+3. Tambal **B** (napas, angin adegan 1) dan **A/D** (tongkat, pintu samping, tirai, lembaran, Si Kecil rig ringan) (temuan 5, 6).
+
+## Yang BELUM bisa dinilai dari kertas
+- Durasi tiap shot dan kepadatan pembuka: menunggu wav narasi.
+- Apakah Suryo di balik etalase terbaca "tersembunyi dari Haji" di panorama samping (setelah temuan 1 dibetulkan).
+- Apakah pagi-gelap (pita langit + kabut) terbedakan dari malam di 13 -> 13B.
+- Apakah petromaks berayun tanpa angin terbaca aneh, bukan sekadar animasi hidup.
+- Garis cahaya di gudang 9B: tali Dirman terbaca atau tidak.
+- Wujud Si Kecil di 16.2 (mata besar vs dua titik putih) dan bayangan menempel di bahu/dada.
+- Tatapan Hartono (3B.3, 17.5) lewat kepala saja: menghakimi atau berduka.
+- Tulisan "K. dua lembar bertanda" (14.2) dan tanda tangan di lembar uang (9.2) terbaca di layar.
+- Seram sebenarnya: bunyi kelereng, dengung 16, jeda 3 dan 4, mix bisikan Haji 111.

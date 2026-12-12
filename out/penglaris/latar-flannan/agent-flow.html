@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flow Agent: Penglaris</title>
+<style>body{font-family:system-ui,sans-serif;background:#12141a;color:#e6e6e6;padding:16px;max-width:900px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:1px solid #333;padding-bottom:6px;margin-top:30px;color:#ffbf5a}
+.card{background:#1c1f28;border:1px solid #2f3340;border-radius:10px;padding:12px;margin:12px 0}.m{font-size:13px;color:#b8bcc8;margin:6px 0}pre{white-space:pre-wrap;background:#0d0f14;border-radius:8px;padding:10px;font-size:12.5px;line-height:1.45;max-height:260px;overflow:auto}
+button{background:#ffbf5a;color:#111;border:0;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px}.box{background:#1c1f28;border-radius:10px;padding:12px;font-size:14px;line-height:1.55}b{color:#ffbf5a}</style></head><body>
+<h1>Flow Agent: film Penglaris</h1>
+<div class="box"><b>Cara kerja (dari panduan resmi Google Flow Help):</b> nyalakan <b>Agent</b> di kotak prompt (web/PC). Agent bisa membuat banyak variasi sekaligus, mengedit gambar terpilih, mengganti nama file, mengelompokkan ke Collection. Referensi: seret gambar atau ketik <b>@</b> lalu nama aset. Agent tidak memakai kredit untuk obrolan, tapi gambar yang dibuatnya memakai kredit Flow, dan ada batas pertanyaan harian. Default Agent <b>minta izin dulu</b> sebelum membuat gambar; setelah yakin, pilih "Confirm before generating: Never".<br><br>
+<b>Persiapan satu kali:</b> 1) Buat project baru "Penglaris". 2) Upload <code>acuan-gaya-flannan.jpg</code> dan beri nama aset <code>acuan-gaya-flannan</code>. 3) Pengaturan Agent: aspect ratio gambar 21:9, model biarkan Agent memilih (atau Nano Banana terbaru). 4) Tempel <b>Agent Instructions</b> di bawah (sekali, berlaku seluruh project).<br><br>
+<b>Per lokasi cukup 2 prompt, bukan 10 kartu:</b> Prompt 1 = 4 variasi master, kamu pilih satu dan ganti namanya jadi persis nama master (mis. L1-A; bisa minta Agent: "ganti nama gambar yang kupilih jadi L1-A"). Prompt 2 = Agent membuat latar kosong + semua benda per keadaan sekaligus. Urutan lokasi: <b>L1 dulu</b> (hasil L1_kosong dipakai sebagai acuan gaya lokasi lain).<br><br>
+<b>Belum teruji oleh saya</b> (saya tidak bisa membuka Flow). Coba L1 dulu; kalau Agent berhenti di tengah atau menukar urutan, kirim ke saya apa yang terjadi dan prompt saya pecah lebih kecil. Foto balik hasil L1 untuk dinilai Visual sebelum lanjut.</div>
+<h2>0. Agent Instructions (tempel sekali)</h2>
+<div class="card"><pre>Kamu membantu membuat aset latar untuk film horor animasi 2D &#x27;Penglaris&#x27; (desa Jawa 1998), kamera panorama 21:9.
+ATURAN TETAP:
+1. Gaya semua gambar: lukisan matte gouache seperti referensi @acuan-gaya-flannan (hanya tiru tekstur kuas, palet, kontras; JANGAN tiru desanya). Palet terbatas indigo, biru-hitam, abu-biru berkabut; tanpa warna hangat; tanpa bulan, matahari, bintang, tanpa lampu menyala atau jendela bercahaya.
+2. Tanpa orang, hewan, kendaraan, teks, watermark. Beri ruang tanah kosong di depan untuk tokoh. Tepi depan dan sudut memudar ke hitam.
+3. Gambar latar selalu 21:9 lebar. Gambar benda per keadaan selalu di latar hijau murni #00FF00 rata (tanpa gradien, lantai, bayangan, kabut, pantulan hijau), tepi tajam, benda utuh buram, sudut pandang samping yang sama dengan gambar acuannya, jangan digambar ulang atau diganti gayanya. Benda keadaan kedua dan seterusnya: ukuran, posisi, dan sudut PERSIS sama dengan keadaan pertama, hanya bagian yang disebut yang berubah.
+4. Hasil diberi nama persis seperti yang saya tulis di kolom &#x27;Nama file&#x27;. Kumpulkan hasil satu lokasi dalam satu Collection dengan nama lokasi itu.
+5. Kerjakan semua langkah dalam satu giliran tanpa bertanya balik, kecuali ada bagian yang gagal; laporkan nama file yang gagal.</pre><button onclick="salin(this)">Salin</button></div>
+<h2>L1 Pasar Kliwon</h2>
+<div class="card"><b>Prompt 1: 4 variasi master L1-A</b><div class="m">Referensi (ketik @): acuan-gaya-flannan. Pilih satu, ganti namanya jadi <code>L1-A</code>.</div><pre>Buat 4 variasi gambar berikut sebagai calon master L1. Referensi: @acuan-gaya-flannan. Beri nama L1-A_v1 sampai L1-A_v4. Jangan lanjut ke langkah lain.
+
+The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. A small old village market (Pasar Kliwon, Java) before dawn, eye-level camera, arranged from left to right:
+far left: a plastered-brick rice warehouse (wall, a closed wooden double door held by a short chain, and a padlock, locked) standing at mid distance;
+left-center: an OPEN-FRONTED market association office, a simple wooden frame with plank floor and roof but NO front wall, so the inside is fully visible from the side; inside at the back stands a heavy steel safe (brankas) with its door closed, a small wooden office desk with an open ledger book, and one thick wooden post at the front-left corner of the frame; a hanging unlit pressure lamp (petromaks) from the roof beam. Right next to it a small stall wrapped in a tarpaulin;
+center: open ground in front, then a long covered market lane that recedes straight back to a vanishing point, a low pale fog bank lying on the ground;
+right-center: in order from left to right a jamu (herbal drink) vendor stall with a table, a big basket and tin cans; a vegetable trader stall with a table and basket; a stall wrapped in an iron chain with a loose cloth bundle tied to it (stall number 13), all at the same mid distance;
+far right, in the far distance: a roofed open pavilion (balai pasar) with empty wooden benches.
+Behind the scene: misty layered hills and a pale hazy sky, lightest near the horizon.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable shapes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. The areas behind the open ground are clearly lighter than black so characters read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Present-day Javanese village market of 1998 (wooden stalls, plastered brick, clay tile and zinc roofs). Calm, still, eerie, dreamlike.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</pre><button onclick="salin(this)">Salin</button></div>
+<div class="card"><b>Prompt 2: latar kosong + semua benda</b><div class="m">Kirim setelah master dipilih dan dinamai <code>L1-A</code>. Hasil: <code>L1_kosong</code> + benda per keadaan.</div><pre>Master yang saya pilih adalah gambar bernama @L1-A. Kerjakan berurutan:
+
+LANGKAH 1 (latar kosong): pakai @L1-A sebagai gambar yang diedit. Beri nama hasil &#x27;L1_kosong&#x27;.
+Edit the attached image: remove completely the steel safe, the office desk and ledger book, the hanging pressure lamp, the thick wooden post at the front-left corner of the office, the tarpaulin, the closed wooden double door and padlock of the rice warehouse (leave the empty doorway opening), the chain and cloth bundle and everything on and behind the table of stall number 13 (leave an empty plain stall frame), the vegetables basket and table of the neighbouring stall, and the table, basket and tin cans of the jamu vendor stall (leave the empty stall frame). Fill the freed area with whatever naturally lies behind (floor boards, wall, ground, open doorway). Change nothing else: same composition, same style, same lighting, same fog, nothing added.
+
+LANGKAH 2 (benda per keadaan): buat SATU gambar untuk tiap baris di bawah. Kerjakan baris yang acuannya @L1-A dulu, lalu baris yang acuannya hasil gambar lain (supaya ukuran dan posisinya sama). Semua di latar hijau #00FF00.
+
+- Nama file: brankas_tertutup | referensi: @L1-A
+  Isi: Show ONLY the steel safe (brankas) with its door closed and locked, nothing else from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: brankas_buka_kosong | pakai hasil gambar &#x27;brankas_tertutup&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the safe door swung open to the right, the inside is EMPTY and dark. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: brankas_buka_isi | pakai hasil gambar &#x27;brankas_tertutup&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the safe door swung open to the right, the inside holds neat stacks of banknotes on two shelves. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: meja_kantor | referensi: @L1-A
+  Isi: Show ONLY the small wooden office desk, empty top, nothing on it from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: meja_kantor_buku | pakai hasil gambar &#x27;meja_kantor&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: an open cash ledger book lies on the desk top. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: tiang_kantor | referensi: @L1-A
+  Isi: Show ONLY the thick wooden post at the front-left corner of the office frame, full height, plain (no rope) from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: gudang_pintu_rapat | referensi: @L1-A
+  Isi: Show ONLY the closed wooden double door of the rice warehouse held by a short iron chain, with the padlock LOCKED on the hasp from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: gudang_pintu_celah | pakai hasil gambar &#x27;gudang_pintu_rapat&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the right door leaf is pulled open by a hand-width gap, stopped by the short taut chain, padlock still locked, darkness inside the gap. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: lapak13_kosong | referensi: @L1-A
+  Isi: Show ONLY stall number 13 as a plain empty wooden stall: no chain, no cloth, no goods from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: lapak13_rantai | pakai hasil gambar &#x27;lapak13_kosong&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: a thick iron chain wrapped around the stall front, one loose cloth bundle tied to the chain. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: lapak13_dibuka | pakai hasil gambar &#x27;lapak13_kosong&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the chain hangs loose and open to the ground on the left side, the cloth bundle is gone. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: lapak13_simpul | pakai hasil gambar &#x27;lapak13_kosong&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: a double thick chain, a big knotted cloth tied across the stall front like a seal, a few withered flower petals on the counter. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: lapak_karti | referensi: @L1-A
+  Isi: Show ONLY the vegetable trader&#x27;s stall next to stall 13 with its table, vegetables and basket from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: lapak_karti_sepi | pakai hasil gambar &#x27;lapak_karti&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the table has only a few vegetables left, the basket is empty and tipped. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: los_jamu | referensi: @L1-A
+  Isi: Show ONLY the jamu vendor stall with its table, big basket and tin cans, all upright and neat from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: los_jamu_kosong | pakai hasil gambar &#x27;los_jamu&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the main tin can is tipped over and EMPTY lying on its side, the others are still upright. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: terpal_tutup | referensi: @L1-A
+  Isi: Show ONLY the tarpaulin covering the stall next to the office, tied down, hanging straight from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: terpal_buka | pakai hasil gambar &#x27;terpal_tutup&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the tarpaulin is rolled up and open, the stall behind is empty. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+- Nama file: petromaks | referensi: @L1-A
+  Isi: Show ONLY the hanging pressure lamp (petromaks) with its chain, unlit, glass dark from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: gudang_interior | referensi: @L1-A
+  Isi: Show ONLY ONLY a plain dark rectangle showing the dark inside of the warehouse doorway: sacks of rice stacked at the back, a wooden post, almost black, same width and height as the doorway opening from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: depan_tiang | referensi: @L1-A
+  Isi: Show ONLY a tall dark wooden stall post with a piece of roof beam, near-black silhouette, seen from the front-left foreground from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: depan_karung | referensi: @L1-A
+  Isi: Show ONLY a pile of rice sacks, near-black silhouette, foreground from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: depan_kain | referensi: @L1-A
+  Isi: Show ONLY a cloth tarpaulin hanging from a line, near-black silhouette, foreground from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: kerumunan_lapisan | referensi gaya: @acuan-gaya-flannan
+  Isi: Style reference only. A dense group of 14 villagers (men, women, a few old people) standing close together in a loose half circle, seen from the side facing right, simple plain Javanese village clothes (sarongs, kebaya, shirts, caps), faces turned away or in plain shadow with NO facial detail, some arms raised pointing right, some covering ears. Painted matte gouache style with a dark limited palette of indigo and grey-blue. Pure #00FF00 background everywhere, no ground, no shadow, no fog, crisp edges, fully opaque. Wide format, no text.
+
+LANGKAH 3: masukkan semua hasil ke Collection &#x27;L1_aset&#x27; dan laporkan daftar nama file.</pre><button onclick="salin(this)">Salin</button></div>
+<h2>L2 Rumah Karti</h2>
+<div class="card"><b>Prompt 1: 4 variasi master L2-A</b><div class="m">Referensi (ketik @): acuan-gaya-flannan, L1_kosong. Pilih satu, ganti namanya jadi <code>L2-A</code>.</div><pre>Buat 4 variasi gambar berikut sebagai calon master L2. Referensi: @acuan-gaya-flannan dan @L1_kosong. Beri nama L2-A_v1 sampai L2-A_v4. Jangan lanjut ke langkah lain.
+
+The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The inside of a poor Javanese village house, bamboo-wall room, Interior seen straight on from the side like a shadow puppet stage, cutaway room, back wall lit softly so dark characters read against it. Arranged from left to right:
+far left to left-center: a bamboo cot (dipan) with a thin blanket and pillow, a very dark empty gap UNDER the cot (kolong);
+center: a tiny wooden table with an unlit kerosene oil lamp (teplok) on it, bare packed-earth/plank floor;
+right-center to far right: a second bamboo cot with a thin blanket lying flat and neat;
+the far right edge: an empty doorway opening to the outside (no door leaf).
+The back wall is woven bamboo with gaps; behind the gaps it is only slightly lighter dark blue.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable shapes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. The areas behind the open ground are clearly lighter than black so characters read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Present-day Javanese village market of 1998 (wooden stalls, plastered brick, clay tile and zinc roofs). Calm, still, eerie, dreamlike.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</pre><button onclick="salin(this)">Salin</button></div>
+<div class="card"><b>Prompt 2: latar kosong + semua benda</b><div class="m">Kirim setelah master dipilih dan dinamai <code>L2-A</code>. Hasil: <code>L2_kosong</code> + benda per keadaan.</div><pre>Master yang saya pilih adalah gambar bernama @L2-A. Kerjakan berurutan:
+
+LANGKAH 1 (latar kosong): pakai @L2-A sebagai gambar yang diedit. Beri nama hasil &#x27;L2_kosong&#x27;.
+Edit the attached image: remove completely both bamboo cots with their blankets and pillows, the small table and the oil lamp (keep the dark gap along the lower left wall, keep the empty doorway). Fill the freed area with whatever naturally lies behind (floor boards, wall, ground, open doorway). Change nothing else: same composition, same style, same lighting, same fog, nothing added.
+
+LANGKAH 2 (benda per keadaan): buat SATU gambar untuk tiap baris di bawah. Kerjakan baris yang acuannya @L2-A dulu, lalu baris yang acuannya hasil gambar lain (supaya ukuran dan posisinya sama). Semua di latar hijau #00FF00.
+
+- Nama file: dipan_kiri | referensi: @L2-A
+  Isi: Show ONLY the LEFT bamboo cot with its dark gap underneath, blanket folded at the foot, empty bed from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: dipan_kanan_rata | referensi: @L2-A
+  Isi: Show ONLY the RIGHT bamboo cot with its blanket lying flat and neat, empty bed from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: dipan_kanan_angkat | pakai hasil gambar &#x27;dipan_kanan_rata&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the near end of the blanket is lifted up by an invisible hand, standing slightly raised like a small tent. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque.
+- Nama file: meja_teplok | referensi: @L2-A
+  Isi: Show ONLY the tiny table with the UNLIT oil lamp on it from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+
+LANGKAH 3: masukkan semua hasil ke Collection &#x27;L2_aset&#x27; dan laporkan daftar nama file.</pre><button onclick="salin(this)">Salin</button></div>
+<h2>L2b Gang belakang</h2>
+<div class="card"><b>Prompt 1: 4 variasi master L2b-A</b><div class="m">Referensi (ketik @): acuan-gaya-flannan, L1_kosong. Pilih satu, ganti namanya jadi <code>L2b-A</code>.</div><pre>Buat 4 variasi gambar berikut sebagai calon master L2b. Referensi: @acuan-gaya-flannan dan @L1_kosong. Beri nama L2b-A_v1 sampai L2b-A_v4. Jangan lanjut ke langkah lain.
+
+The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. A narrow back alley behind a village market, eye-level camera, running from left (far, vanishing point of the alley in the left-center) to right (near): plain back walls of wooden stalls on the left, a low brick wall on the right, damp packed earth ground with puddles, a low pale ground fog; at the far right a small step of two stones in front of an empty doorway opening (a poor house back door, NO door leaf). A thin pale strip of sky above the roofs.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable shapes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. The areas behind the open ground are clearly lighter than black so characters read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Present-day Javanese village market of 1998 (wooden stalls, plastered brick, clay tile and zinc roofs). Calm, still, eerie, dreamlike.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</pre><button onclick="salin(this)">Salin</button></div>
+<div class="card"><b>Prompt 2: latar kosong + semua benda</b><div class="m">Kirim setelah master dipilih dan dinamai <code>L2b-A</code>. Hasil: <code>L2b_kosong</code> + benda per keadaan.</div><pre>Master yang saya pilih adalah gambar bernama @L2b-A. Kerjakan berurutan:
+
+LANGKAH 1 (latar kosong): gambar @L2b-A tidak perlu diedit; cukup salin dan beri nama &#x27;L2b_kosong&#x27;.
+
+LANGKAH 2 (benda per keadaan): buat SATU gambar untuk tiap baris di bawah. Kerjakan baris yang acuannya @L2b-A dulu, lalu baris yang acuannya hasil gambar lain (supaya ukuran dan posisinya sama). Semua di latar hijau #00FF00.
+
+- Nama file: pintu_rumah_tutup | referensi: @L2b-A
+  Isi: Show ONLY a plain old wooden door leaf closed, planks with a simple latch, standing upright as if hung in the doorway of the attached image from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people. Do not show the wall.
+- Nama file: pintu_rumah_buka | pakai hasil gambar &#x27;pintu_rumah_tutup&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the door leaf is swung open inward by a wide angle, seen almost edge-on, thin. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque. Pure #00FF00.
+
+LANGKAH 3: masukkan semua hasil ke Collection &#x27;L2b_aset&#x27; dan laporkan daftar nama file.</pre><button onclick="salin(this)">Salin</button></div>
+<h2>L3 Toko emas Haji</h2>
+<div class="card"><b>Prompt 1: 4 variasi master L3-A</b><div class="m">Referensi (ketik @): acuan-gaya-flannan, L1_kosong. Pilih satu, ganti namanya jadi <code>L3-A</code>.</div><pre>Buat 4 variasi gambar berikut sebagai calon master L3. Referensi: @acuan-gaya-flannan dan @L1_kosong. Beri nama L3-A_v1 sampai L3-A_v4. Jangan lanjut ke langkah lain.
+
+The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The inside of a small old gold shop in a village market, Interior seen straight on from the side like a shadow puppet stage, cutaway room, back wall lit softly so dark characters read against it. Arranged from left to right:
+far left: a small wooden side door, closed;
+left-center: a tall wooden display cabinet (etalase) with glass front, tall enough to hide a crouching man behind it;
+center: back wall with empty wooden shelves;
+right-center: a heavy wooden desk with an open black ledger book and a few loose papers and a small balance scale;
+right: a heavy curtain hanging in an inner doorway, closed;
+far right: the front door of the shop, a wooden door with a small window, closed.
+Plank floor.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable shapes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. The areas behind the open ground are clearly lighter than black so characters read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Present-day Javanese village market of 1998 (wooden stalls, plastered brick, clay tile and zinc roofs). Calm, still, eerie, dreamlike.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</pre><button onclick="salin(this)">Salin</button></div>
+<div class="card"><b>Prompt 2: latar kosong + semua benda</b><div class="m">Kirim setelah master dipilih dan dinamai <code>L3-A</code>. Hasil: <code>L3_kosong</code> + benda per keadaan.</div><pre>Master yang saya pilih adalah gambar bernama @L3-A. Kerjakan berurutan:
+
+LANGKAH 1 (latar kosong): pakai @L3-A sebagai gambar yang diedit. Beri nama hasil &#x27;L3_kosong&#x27;.
+Edit the attached image: remove completely the tall display cabinet, the desk with ledger, papers and scale, the curtain, the leaf of the side door and the leaf of the front door (leave plain empty doorway openings, a dark opening for the curtain doorway; keep the empty shelves on the back wall). Fill the freed area with whatever naturally lies behind (floor boards, wall, ground, open doorway). Change nothing else: same composition, same style, same lighting, same fog, nothing added.
+
+LANGKAH 2 (benda per keadaan): buat SATU gambar untuk tiap baris di bawah. Kerjakan baris yang acuannya @L3-A dulu, lalu baris yang acuannya hasil gambar lain (supaya ukuran dan posisinya sama). Semua di latar hijau #00FF00.
+
+- Nama file: etalase | referensi: @L3-A
+  Isi: Show ONLY the tall wooden display cabinet with glass front from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: meja_haji | referensi: @L3-A
+  Isi: Show ONLY the heavy desk with the open black ledger book, loose papers and the small scale from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: meja_haji_tanpa_buku | pakai hasil gambar &#x27;meja_haji&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the ledger book is gone; the loose papers are slightly shifted and rumpled. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque.
+- Nama file: pintu_depan_tutup | referensi: @L3-A
+  Isi: Show ONLY the front door leaf closed with its small window from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: pintu_depan_buka | pakai hasil gambar &#x27;pintu_depan_tutup&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the door leaf swung open inward, seen at a steep angle. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque.
+- Nama file: pintu_samping_tutup | referensi: @L3-A
+  Isi: Show ONLY the small side door leaf closed from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: pintu_samping_celah | pakai hasil gambar &#x27;pintu_samping_tutup&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the door leaf ajar by a narrow gap. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque.
+- Nama file: tirai_tutup | referensi: @L3-A
+  Isi: Show ONLY the heavy curtain hanging closed straight down from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: tirai_sibak | pakai hasil gambar &#x27;tirai_tutup&#x27; sebagai referensi (buat SETELAH gambar itu jadi)
+  Isi: Same object as the attached image, same size, same position in the frame, same angle, same painted style; ONLY change: the curtain is pulled aside to the left, hanging in folds. Change nothing else. Pure #00FF00 background everywhere, no gradient, no floor, no shadow, no green spill, crisp edges, fully opaque.
+
+LANGKAH 3: masukkan semua hasil ke Collection &#x27;L3_aset&#x27; dan laporkan daftar nama file.</pre><button onclick="salin(this)">Salin</button></div>
+<h2>L4 Gubuk Mbah Joyo</h2>
+<div class="card"><b>Prompt 1: 4 variasi master L4-A</b><div class="m">Referensi (ketik @): acuan-gaya-flannan, L1_kosong. Pilih satu, ganti namanya jadi <code>L4-A</code>.</div><pre>Buat 4 variasi gambar berikut sebagai calon master L4. Referensi: @acuan-gaya-flannan dan @L1_kosong. Beri nama L4-A_v1 sampai L4-A_v4. Jangan lanjut ke langkah lain.
+
+The attached image is a style reference only: copy its brush texture, palette and contrast; do NOT copy its village, buildings, trees or mountain.
+
+Ultra-wide panoramic background for a silhouette shadow-play horror film. The inside of a tiny shabby hut of a village shaman, Interior seen straight on from the side like a shadow puppet stage, cutaway room, back wall lit softly so dark characters read against it. Arranged from left to right:
+far left: a clay stove (tungku) with a dark cold pot, NO fire, NO smoke;
+center: bare packed-earth floor with dark patches;
+right-center: a woven pandan mat (tikar) on the floor with a small clay incense burner (no smoke) and a few small offerings in banana leaf;
+far right: a plain doorway opening, no door leaf.
+Woven bamboo walls, hanging bundles of dry herbs and a rough rope.
+
+Style: painted matte background, soft gouache-like brush texture, shadow-play feel with clear readable shapes, exactly the look of the style reference. Strict limited palette: deep indigo, blue-black and misty grey-blue, no warm colors. Soft even light from a hazy sky: NO moon, NO sun, NO stars, no visible light source, no lit lamps, no lanterns, no glowing windows. The areas behind the open ground are clearly lighter than black so characters read against them. Clear depth layers: far, middle, near. Medium detail, big simple shapes, not busy. Foreground edges and corners fade into black. Present-day Javanese village market of 1998 (wooden stalls, plastered brick, clay tile and zinc roofs). Calm, still, eerie, dreamlike.
+Wide 21:9 panorama, no frame, no border, highly detailed, sharp, no people, no characters, no animals, no birds, no vehicles, no text, no watermark, keep open empty ground in front for characters.</pre><button onclick="salin(this)">Salin</button></div>
+<div class="card"><b>Prompt 2: latar kosong + semua benda</b><div class="m">Kirim setelah master dipilih dan dinamai <code>L4-A</code>. Hasil: <code>L4_kosong</code> + benda per keadaan.</div><pre>Master yang saya pilih adalah gambar bernama @L4-A. Kerjakan berurutan:
+
+LANGKAH 1 (latar kosong): pakai @L4-A sebagai gambar yang diedit. Beri nama hasil &#x27;L4_kosong&#x27;.
+Edit the attached image: remove completely the clay stove with its pot, the woven mat, the incense burner and the banana leaf offerings (keep walls, herbs and doorway). Fill the freed area with whatever naturally lies behind (floor boards, wall, ground, open doorway). Change nothing else: same composition, same style, same lighting, same fog, nothing added.
+
+LANGKAH 2 (benda per keadaan): buat SATU gambar untuk tiap baris di bawah. Kerjakan baris yang acuannya @L4-A dulu, lalu baris yang acuannya hasil gambar lain (supaya ukuran dan posisinya sama). Semua di latar hijau #00FF00.
+
+- Nama file: tungku | referensi: @L4-A
+  Isi: Show ONLY the clay stove with its dark pot, no fire, no smoke from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+- Nama file: tikar_dupa | referensi: @L4-A
+  Isi: Show ONLY the woven mat with the incense burner (no smoke) and the offerings from the attached image, nothing else, on a flat pure #00FF00 background everywhere: no gradient, no floor, no shadow, no fog, no green light spilling on the object, crisp edges, fully opaque. Same painted style, same side-on angle, same proportions as in the attached image; do not redraw or restyle it. Do not add people.
+
+LANGKAH 3: masukkan semua hasil ke Collection &#x27;L4_aset&#x27; dan laporkan daftar nama file.</pre><button onclick="salin(this)">Salin</button></div>
+<h2>Benda kecil dan sisipan tulisan</h2><div class="card"><b>Satu prompt, lima gambar</b><div class="m">Referensi: acuan-gaya-flannan. Boleh kapan saja.</div><pre>Kerjakan 5 gambar terpisah berikut (satu gambar per butir) dan beri nama persis seperti &#x27;Nama file&#x27;. Referensi gaya untuk K-1 dan K-2: @acuan-gaya-flannan. K-3: tanpa referensi (latar MAGENTA #FF00FF, bukan hijau, karena kelerengnya hijau).
+
+- Nama file: benda_kecil_1
+  Isi: Style reference only: painted matte gouache. A contact sheet of small props, each separate with wide green gaps, all on pure #00FF00 background, no shadows, crisp edges, fully opaque, side-on views, dark limited palette of indigo, brown and grey (no bright colors): 1 a thick brown wage envelope full of banknotes, 2 a small cloth bundle tied with a knot (installment money), 3 a closed black ledger book, 4 an open black ledger book showing blank ruled pages, 5 a wooden prayer bead string (tasbih), 6 a small cloth bag of mustard seeds, 7 a bowl of milk, 8 a bowl with a spoon, 9 a glass cup, 10 a rice parcel wrapped in banana leaf, 11 a woven basket with a carrying strap. No people, no text.
+- Nama file: benda_kecil_2
+  Isi: Style reference only: painted matte gouache. A contact sheet of small props, each separate with wide green gaps, all on pure #00FF00 background, no shadows, crisp edges, fully opaque, side-on views, dark limited palette of indigo, brown and grey: 1 an unlit bamboo torch with a wrapped cloth head (no fire), 2 a small unlit hand lantern, 3 a hollow wooden slit drum (kentongan) with a mallet, 4 a bundle of rolled banknotes tied with a cloth, 5 a bamboo walking stick, 6 a burlap rice sack, 7 a wet cloth, 8 a thick iron chain coiled, 9 a small hand scale. No people, no text, no fire, no glow.
+- Nama file: kelereng
+  Isi: A single glass marble, deep emerald green with a soft inner swirl and a small pale highlight, painted matte gouache style, seen straight on, centered, on a flat pure #FF00FF magenta background everywhere, no shadow, crisp edges, fully opaque, no text.
+- Nama file: sisipan_tanda_tangan
+  Isi: Close-up of one old Indonesian banknote lying flat on a wooden table, seen from above, faded paper, on the back a handwritten signature in blue ballpoint ink that reads &#x27;Suryo&#x27; and a small pencil mark in the corner. Painted matte gouache style, muted dark tones, soft even light, no hands, no other objects, no extra text, 3:2 format.
+- Nama file: sisipan_buku_hitam
+  Isi: Close-up top view of an open black ledger book with yellowed lined pages, handwritten in ink in neat old Indonesian handwriting: a column of short entries, one clearly legible line reads &#x27;K. dua lembar bertanda&#x27;. Painted matte gouache style, dark muted tones, soft even light, no hands, no other objects, 3:2 format.</pre><button onclick="salin(this)">Salin</button></div>
+<script>function salin(b){var t=b.parentNode.querySelector('pre').innerText;var d=function(){b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin'},1200)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(d,function(){f(t);d()})}else{f(t);d()}}function f(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}</script></body></html>

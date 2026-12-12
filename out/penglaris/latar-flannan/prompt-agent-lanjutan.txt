@@ -1,0 +1,24 @@
+Lanjutan: beberapa gambar tadi belum jadi atau salah keadaan. Kerjakan SENDIRI sampai SELESAI semua langkah di bawah dalam satu giliran, tanpa bertanya balik. Referensi gaya: @acuan-gaya-flannan. Aturan sama seperti sebelumnya: gaya lukisan matte gouache, palet indigo/biru-hitam/abu-biru, tanpa orang, tanpa teks, tanpa lampu menyala. Benda di latar hijau murni #00FF00 rata (tanpa gradien, lantai, bayangan, kabut, pantulan hijau), tepi tajam, utuh buram, sudut pandang samping yang sama dengan gambar acuannya. Keadaan kedua: ukuran, posisi, sudut PERSIS sama dengan keadaan pertama. Beri nama persis seperti kolom nama file.
+
+CATATAN PEMILIHAN MASTER (sudah saya putuskan): master L1 = gambar @L1-A (saya sudah mengganti namanya; ini yang ada brankas, petromaks, gembok gudang, rantai lapak 13). Master L3 = @L3-A (yang ada etalase di kiri-tengah dan tirai di kanan). Master L2 = @L2-A, L2b = @L2b-A, L4 = @L4-A tidak berubah.
+
+LANGKAH 1 | L1_kosong | edit @L1-A: hapus sepenuhnya brankas baja, petromaks yang tergantung di balok atap kantor, daun pintu ganda gudang beserta rantai pendek dan gemboknya (sisakan bukaan pintu gelap berisi karung), rantai dan kain yang membungkus lapak nomor 13 (sisakan rangka lapak polos). Isi area dengan yang wajar di belakangnya. Ubah NOL hal lain.
+LANGKAH 2 | L3_kosong | edit @L3-A: hapus sepenuhnya etalase kaca, tirai, daun pintu depan dan daun pintu samping (sisakan bukaan pintu kosong dan bukaan gelap untuk tirai). Meja dengan buku dan timbangan, rak, lantai tetap. Ubah NOL hal lain.
+LANGKAH 3 | benda L1 (dari @L1-A, Warna hijau murni #00FF00 rata, tanpa gradien/lantai/bayangan/kabut/pantulan hijau, tepi tajam, benda utuh buram, sudut pandang samping sama dengan gambar acuannya, jangan digambar ulang gayanya. ):
+ - brankas_tertutup | brankas baja berdiri tegak, pintu TERTUTUP rapat dan terkunci (file sebelumnya salah: pintunya terbuka), nol isi.
+ - brankas_buka_kosong | dari brankas_tertutup: pintu terbuka lebar ke kanan, bagian dalam KOSONG dan gelap, ukuran sama.
+ - gudang_pintu_rapat | daun pintu ganda gudang tertutup RAPAT, dipalang rantai pendek dengan gembok terkunci (file sebelumnya sedikit terbuka).
+ - gudang_pintu_celah | dari gudang_pintu_rapat: daun kanan ditarik membuka selebar telapak tangan, ditahan rantai pendek yang menegang, gembok tetap terkunci, gelap di celah.
+ - lapak13_simpul | dari lapak13_rantai: rantai ganda lebih tebal, kain besar berimpit diikat simpul menyilang di depan lapak seperti segel, beberapa kelopak bunga layu di meja lapak.
+LANGKAH 4 | benda L3 (dari @L3-A, Warna hijau murni #00FF00 rata, tanpa gradien/lantai/bayangan/kabut/pantulan hijau, tepi tajam, benda utuh buram, sudut pandang samping sama dengan gambar acuannya, jangan digambar ulang gayanya. ):
+ - pintu_depan_tutup | daun pintu kayu dengan jendela kecil, TERTUTUP penuh, tampak depan-samping, tanpa kusen terbuka (file sebelumnya terbuka).
+ - pintu_depan_buka | dari pintu_depan_tutup: daun terbuka ke dalam pada sudut curam.
+ - pintu_samping_tutup | daun pintu samping kecil tertutup rapat.
+ - pintu_samping_celah | dari pintu_samping_tutup: terbuka selebar tangan.
+ - tirai_tutup | HANYA kain tirai tebal menggantung lurus menutup penuh satu bukaan pintu (lebar kira-kira satu bukaan, tanpa batang panjang menjulur).
+ - tirai_sibak | dari tirai_tutup: tersibak ke kiri, menggantung berlipat.
+LANGKAH 5 | benda L2b (dari @L2b-A, Warna hijau murni #00FF00 rata, tanpa gradien/lantai/bayangan/kabut/pantulan hijau, tepi tajam, benda utuh buram, sudut pandang samping sama dengan gambar acuannya, jangan digambar ulang gayanya. ):
+ - pintu_rumah_tutup | satu daun pintu kayu tua tertutup, tampak DEPAN-SAMPING utuh (bukan tampak tepi), palang dan kait sederhana, tanpa dinding.
+ - pintu_rumah_buka | dari pintu_rumah_tutup: daun terayun membuka ke dalam sekitar 60 derajat.
+LANGKAH 6 | sisipan_buku_hitam | ulangi gambar sisipan buku hitam lama, tapi ganti tahun di kepala halaman menjadi 1998 (bukan 1952), baris 'K. dua lembar bertanda' tetap terbaca jelas SATU kali saja dan tulisan lain dibuat samar; latar kayu gelap, tanpa tangan.
+LANGKAH 7 | masukkan semua hasil ke Collection 'lanjutan_aset' dan laporkan nama file serta mana yang gagal.

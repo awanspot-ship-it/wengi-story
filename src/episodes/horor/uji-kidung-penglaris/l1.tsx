@@ -9,6 +9,18 @@ export const LANTAI = 668;
 const TINGGI = 1080;
 const LAMPU_X = 882;
 
+
+// Palet per waktu: [pusat, tengah, jauh, tepi] dinding, [dekat, tengah, jauh] lantai, ubin terang/gelap, dasar, kecerahan, pendar lampu, tokoh {redup, rim, nada}
+export type Palet = { dinding: [string, string, string, string]; lantai: [string, string, string]; ubin: [string, string]; dasar: string; g: number; pendar: number; balok: string; tokoh: { redup: number; rim: string; nada: string } };
+export const PALET: Record<Waktu, Palet> = {
+  pagigelap: { dinding: ["#f0c890", "#a8603a", "#3a2848", "#0e0a1c"], lantai: ["#6a3a2a", "#2a1a2a", "#0a0610"], ubin: ["#5a2a30", "#1e1226"], dasar: "#120c1c", g: 0.85, pendar: 0.16, balok: "#241028", tokoh: { redup: 0.46, rim: "#ffb870", nada: "#1a1018" } },
+  pagi: { dinding: ["#fff0c8", "#e8b070", "#a8643c", "#4a2a24"], lantai: ["#b88458", "#7a4a34", "#3a2420"], ubin: ["#a06a46", "#6a4030"], dasar: "#3a2420", g: 1, pendar: 0.04, balok: "#5a3022", tokoh: { redup: 0.14, rim: "#fff0c8", nada: "#3a2418" } },
+  sore: { dinding: ["#ffc070", "#e0501e", "#8a1a2a", "#2a0a1c"], lantai: ["#a84a22", "#4a1a1a", "#12060c"], ubin: ["#8a2c20", "#3a1214"], dasar: "#1c0a14", g: 1, pendar: 0.1, balok: "#3a0e14", tokoh: { redup: 0.3, rim: "#ff9a50", nada: "#2a1210" } },
+  malam: { dinding: ["#f0c890", "#7a4a40", "#262a52", "#080a1a"], lantai: ["#4a3038", "#1c1a34", "#06060e"], ubin: ["#3a2a40", "#141428"], dasar: "#0a0c1a", g: 0.8, pendar: 0.2, balok: "#14162c", tokoh: { redup: 0.48, rim: "#a8b0e8", nada: "#10121e" } },
+  malamgelap: { dinding: ["#ffcf8a", "#703a24", "#1e1a30", "#04040a"], lantai: ["#40241c", "#161220", "#040308"], ubin: ["#2a1418", "#0e0c18"], dasar: "#06060c", g: 0.7, pendar: 0.24, balok: "#0e0c1a", tokoh: { redup: 0.55, rim: "#ff9a50", nada: "#0c0a10" } },
+  sepia: { dinding: ["#ecd4a0", "#a8804c", "#5a4228", "#1c140c"], lantai: ["#7a5c38", "#403020", "#14100a"], ubin: ["#6a4e30", "#34281a"], dasar: "#1c140c", g: 0.95, pendar: 0.1, balok: "#3a2a18", tokoh: { redup: 0.3, rim: "#e8c88a", nada: "#2a1e10" } },
+};
+
 const acak = (i: number) => {
   const v = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -77,28 +89,29 @@ export const Brankas: React.FC<{ keadaan?: "awal" | "kosong" | "isi" | "tutup" }
 
 type Props = { waktu: Waktu; t: number; brankas?: "awal" | "kosong" | "isi" | "tutup" };
 export const LatarL1: React.FC<Props> = ({ waktu, t, brankas = "awal" }) => {
-  const g = waktu === "pagigelap" ? 0.78 : waktu === "pagi" ? 1 : 0.7;
+  const P = PALET[waktu];
+  const g = P.g;
   const kedip = 0.94 + 0.06 * Math.sin(t * 13) * Math.sin(t * 5.3);
   return (
     <g>
       <defs>
         <radialGradient id="l1-wall" gradientUnits="userSpaceOnUse" cx={LAMPU_X} cy={380} r={1400}>
-          <stop offset="0" stopColor="#ffd9a0" />
-          <stop offset="0.2" stopColor="#c8581e" />
-          <stop offset="0.5" stopColor="#6a1a14" />
-          <stop offset="1" stopColor="#14060a" />
+          <stop offset="0" stopColor={P.dinding[0]} />
+          <stop offset="0.2" stopColor={P.dinding[1]} />
+          <stop offset="0.5" stopColor={P.dinding[2]} />
+          <stop offset="1" stopColor={P.dinding[3]} />
         </radialGradient>
         <radialGradient id="l1-lantai" gradientUnits="userSpaceOnUse" cx={LAMPU_X} cy={LANTAI} r={1500}>
-          <stop offset="0" stopColor="#7a3a1c" />
-          <stop offset="0.5" stopColor="#2a0e0e" />
-          <stop offset="1" stopColor="#0a0408" />
+          <stop offset="0" stopColor={P.lantai[0]} />
+          <stop offset="0.5" stopColor={P.lantai[1]} />
+          <stop offset="1" stopColor={P.lantai[2]} />
         </radialGradient>
       </defs>
-      <rect x={0} y={0} width={LEBAR} height={TINGGI} fill="#1a0a10" />
+      <rect x={0} y={0} width={LEBAR} height={TINGGI} fill={P.dasar} />
       <g opacity={g}>
         <rect x={0} y={90} width={LEBAR} height={LANTAI - 90} fill="url(#l1-wall)" />
         <g opacity={0.55}><Papan lebar={96} /></g>
-        <rect x={0} y={90} width={LEBAR} height={34} fill="#2a0c0c" />
+        <rect x={0} y={90} width={LEBAR} height={34} fill={P.balok} />
         <rect x={0} y={124} width={LEBAR} height={5} fill="#c49a4a" opacity={0.55} />
         {Array.from({ length: 31 }, (_, i) => (
           <path key={i} d={`M ${i * 84 + 12} 107 q 14 -14 28 0 q 14 14 28 0`} stroke="#c49a4a" strokeWidth={2.2} fill="none" opacity={0.45} />
@@ -124,11 +137,11 @@ export const LatarL1: React.FC<Props> = ({ waktu, t, brankas = "awal" }) => {
       <rect x={0} y={LANTAI} width={LEBAR} height={TINGGI - LANTAI} fill="url(#l1-lantai)" />
       {Array.from({ length: 4 }, (_, r) =>
         Array.from({ length: 27 }, (_, c) => (
-          <rect key={`${r}-${c}`} x={c * 104 + (r % 2) * 52 - 40} y={LANTAI + 10 + r * 100} width={100} height={92} fill={(r + c) % 2 ? "#6a1218" : "#2a0c10"} opacity={0.2 * g} />
+          <rect key={`${r}-${c}`} x={c * 104 + (r % 2) * 52 - 40} y={LANTAI + 10 + r * 100} width={100} height={92} fill={(r + c) % 2 ? P.ubin[0] : P.ubin[1]} opacity={0.2 * g} />
         ))
       )}
       <rect x={0} y={LANTAI} width={LEBAR} height={5} fill="#000" opacity={0.6} />
-      <circle cx={LAMPU_X} cy={380} r={200 * kedip} fill="#ffcf8a" opacity={0.14} />
+      <circle cx={LAMPU_X} cy={380} r={200 * kedip} fill="#ffcf8a" opacity={P.pendar} />
     </g>
   );
 };

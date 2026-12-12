@@ -5,10 +5,11 @@ import type { Pose, Spek } from "../penglaris/tokoh";
 import { M } from "../penglaris/wajah";
 import { P } from "../penglaris/gestur";
 import { Series } from "remotion";
+import type { Waktu } from "../penglaris/film/dasar";
 import { SHOTS } from "../penglaris/film/Film";
 import { ShotGambar } from "../penglaris/film/panggung";
 import { SuaraFilm } from "../penglaris/film/suara";
-import { LatarL1 } from "./l1";
+import { LatarL1, PALET } from "./l1";
 import { Depan, GarisBantu, H, LAMPU, Pasar, W, skalaDi } from "./latar";
 
 // Tokoh asli proyek Penglaris (wajah, kulit, baju berwarna), digelapkan lewat redup agar menyatu dengan latar Kidung.
@@ -77,7 +78,7 @@ const FilmUji: React.FC = () => (
     <Series>
       {SHOTS.map((s) => (
         <Series.Sequence key={s.id} name={s.id} durationInFrames={s.frame} premountFor={30}>
-          <ShotGambar s={s} latarKode={latarKode} />
+          <ShotGambar s={s} latarKode={latarKode} tona={(w) => PALET[w].tokoh} />
         </Series.Sequence>
       ))}
     </Series>
@@ -85,8 +86,15 @@ const FilmUji: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Banding palet: shot 2.1 dengan waktu dipaksa (props.waktu)
+const Palet: React.FC<{ waktu: Waktu }> = ({ waktu }) => {
+  const s = SHOTS.find((x) => x.id === "2.1")!;
+  return <ShotGambar s={{ ...s, waktu }} latarKode={latarKode} tona={(w) => PALET[w].tokoh} />;
+};
+
 export const RootUji: React.FC = () => (
   <>
+    <Composition id="UjiKP-Palet" component={Palet} defaultProps={{ waktu: "pagi" as Waktu }} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="UjiKP-Menit" component={FilmUji} durationInFrames={1800} fps={30} width={1920} height={1080} />
     <Composition id="UjiKP-A2" component={() => <Layar tokoh={A2} />} durationInFrames={60} fps={30} width={W} height={H} />
     <Composition id="UjiKP-A2-Garis" component={() => <Layar tokoh={A2} garis />} durationInFrames={60} fps={30} width={W} height={H} />

@@ -49,7 +49,7 @@ const mimikDi = (j: Aktor["mimik"], p: number): Mimik => {
   return o;
 };
 
-const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; sepia?: boolean; lampu: Lampu[]; hangat?: boolean }> = ({ a, lok, waktu, k, sepia, lampu, hangat }) => {
+const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; sepia?: boolean; lampu: Lampu[]; hangat?: { redup: number; rim: string; nada: string } }> = ({ a, lok, waktu, k, sepia, lampu, hangat }) => {
   const { p, t } = k;
   const x = angka(a.x, p), y = angka(a.y, p);
   const s = a.s ?? skala(lok, y);
@@ -71,7 +71,7 @@ const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; sepia?
   const ekspresi = mimikDi(a.mimik, p);
   const mimik = a.baris?.length ? { ...ekspresi, buka: 0 } : ekspresi;
   // hangat = latar kode gaya Kidung: tokoh digelapkan ke cokelat hangat (bukan ungu) dengan rim petromaks
-  const terang = hangat ? { ...TERANG[waktu], redup: 0.46, rim: "#ffb870", nada: "#1a0e0c" } : TERANG[waktu];
+  const terang = hangat ? { ...TERANG[waktu], ...hangat } : TERANG[waktu];
   // garis tepi tokoh mengambil warna dan arah lampu terdekat
   const dekat = lampu.filter((l) => !l.matahari).map((l) => ({ l, j: Math.hypot(l.x - x, (l.y - y + 200) * 1.3) })).sort((a, b) => a.j - b.j)[0];
   const kena = dekat && dekat.j < dekat.l.r * 1.3 ? dekat.l : undefined;
@@ -174,7 +174,7 @@ const Teks: React.FC<{ t: number; jadwal: ShotJadi["jadwal"] }> = ({ t, jadwal }
   );
 };
 
-export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s: ShotJadi, t: number) => React.ReactNode }> = ({ s, teks = true, latarKode }) => {
+export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s: ShotJadi, t: number) => React.ReactNode; tona?: (w: Waktu) => { redup: number; rim: string; nada: string } }> = ({ s, teks = true, latarKode, tona }) => {
   const t = useCurrentFrame() / FPS;
   const p = Math.max(0, Math.min(1, t / s.dur));
   // mulut mengikuti kerasnya rekaman; baris yang belum direkam memakai gerak taksiran
@@ -216,7 +216,7 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s:
     ...(s.lapis ?? []).map((l: Lapis) => ({ dasar: l.dasar, el: blur && l.jauh && l.dasar < terdepan ? <g style={{ filter: latarKode ? "blur(2px) sepia(0.8) saturate(1.4)" : "blur(2px)" }}>{l.gambar(k)}</g> : latarKode && l.jauh ? <g style={{ filter: "sepia(0.8) saturate(1.4)" }}>{l.gambar(k)}</g> : l.gambar(k) })),
     ...(s.aktor ?? []).map((a) => ({
       dasar: angka(a.y, p),
-      el: <Pemain a={a} lok={s.lokasi} waktu={s.waktu} k={k} sepia={s.sepia} lampu={lampu} hangat={!!latarKode} />,
+      el: <Pemain a={a} lok={s.lokasi} waktu={s.waktu} k={k} sepia={s.sepia} lampu={lampu} hangat={latarKode ? (tona?.(s.waktu) ?? { redup: 0.46, rim: "#ffb870", nada: "#1a0e0c" }) : undefined} />,
     })),
   ].sort((a, b) => a.dasar - b.dasar);
 

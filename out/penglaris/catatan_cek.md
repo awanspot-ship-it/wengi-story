@@ -502,3 +502,90 @@ Lembar shot yang berhasil bisa langsung dibangun tanpa tebak, sedangkan yang bia
 6. **Satu bingkai dua lapisan lebih kuat dari dua potongan.** Menguping, bersembunyi, mengintai: penonton depan besar-gelap, sasaran kecil di belakang.
 7. **Kolom ekspresi = perintah rig**, bukan salinan gaya suara: alis, mata, mulut, kepala, tangan; baris panjang tidak pernah di shot jauh/badan penuh diam.
 8. **Tabel bunyi diturunkan dengan skrip** dari kolom Suara dan Jembatan, lalu dicocokkan balik; bunyi pembuka film selalu ada di tabel.
+
+# Catatan cek lembar shot, draft 5
+
+Penilai: subagent segar (bukan penulis). Dasar: `naskah.md` BEKU 1-141, `shot.md` DRAFT 5, `tokoh.md`, `keputusan.md`, catatan draft 4. Tidak ada berkas lain yang diubah. Hitungan kamera: x kamera = titik tengah jendela; jendela z = (1920/z) x (1080/z); tengah x sah = 960/z sampai 2546 - 960/z.
+
+## Verifikasi 12 temuan draft 4
+1. Skala vs zoom: **beres** (tabel skala + sisipan 9.2/14.2). Sisa: label ukuran tak cocok tabel (temuan 8) dan skala gudang 9B (temuan 1).
+2. Kantor/brankas: **beres** (kantor = los terbuka x120-720, brankas x400).
+3. Benda ganda A/B: **sebagian**. A sudah bersih. Sisa: buku hitam masih di dua lapisan (meja Haji dan "Buku hitam Haji"), petromaks (rangka x700 di 1.1 vs dibawa Suryo di 1.6), lapisan depan gelap (1.1, 8.1, 9.1 karung) belum di B (temuan 6).
+4. Benda belum terdaftar: **sebagian**. Lapak Karti, daun pintu depan L3, lingkaran biji, keadaan lapak 13 sudah masuk. Sisa: Dirman dalam gudang + varian tali, timbangan (temuan 6).
+5. Kamera: **sebagian**. Awal -> akhir hampir semua shot ada, pembuka cukup bervariasi. Sisa: "maju" bertumpuk di 14 dan 15, pembuka kembar 3 dan 3B (temuan 14).
+6. Reveal/perspektif: **sebagian**. 18.3 beres. Adegan 4 dan 13 dibuat bertingkat tapi bingkainya tidak muat (temuan 3, 11); geser z1,0-1,2 kini melewati tepi panorama (temuan 2).
+7. Wajah: **sebagian**. Kosakata rig dipakai, W1/W2 ada, 11.4 sudah setengah badan. Sisa ±20 shot masih menyalin gaya suara (temuan 10), 15.4 masih badan penuh diam (temuan 5), `tokoh.md` dan wujud Si Kecil 16.2 belum (temuan 15).
+8. Denah L1: **beres** (koordinat lengkap). Sisa: tempat sembunyi 13 masih los jamu (temuan 11).
+9. 9B gembok: **belum** (tetap "gembok terbuka, Haji lalai"; lapisan Dirman-di-dalam tidak ada). Plus masalah skala baru (temuan 1).
+10. Tabel bunyi: **sebagian**. Kelereng 1.1 sudah masuk; sisa 14.10, 15.10, 5.6 salah dan ±10 bunyi tak tercatat (temuan 9).
+11. Adegan 17: **sebagian**. Waktu per shot ditulis dan varian Karti sakit ada di E; 17.4 tak disebut di daftar waktu (temuan 13); 17.7 kolong tak mungkin (temuan 7).
+12. Produksi: **sebagian** (terpal dan tikar kosong tetap jadi PNG; selera, tidak dihitung).
+
+## Temuan (urut dari terparah)
+
+**1. 9B: gudang di kedalaman terdalam tapi dipakai close-up.** PATAH.
+A menaruh gudang di x560, kaki y700 (orang ±190 px). 9B.2, 9B.4, 9B.5 "setengah badan" di z2,6-2,8: figur 190 px hanya mengisi 45-49% tinggi bingkai (seluruh badan, wajah ±70 px, mulut tak terbaca); setengah badan sungguhan butuh z ±5-6 (>4x). Rangka kantor (x120-720, kedalaman tengah) juga berdiri di depan pintu gudang x560 sehingga menutup. Lapisan "Dirman terikat di dalam gelap, tali terbaca lewat celah" (9B.1, 9B.2, 9B.4) tidak ada di B.
+Perbaikan: pindahkan pintu gudang ke kedalaman tengah (kaki y≈900) dan x≈900 (di belakang lorong, tidak tertutup kantor); atau jadikan 9B.2-9B.6 sisipan dekat (satu PNG: daun pintu celah + dalam gelap + Dirman terikat) dan daftarkan di B. Putuskan gembok: tergantung terbuka (sekarang) cocok dengan Karti bisa masuk, tapi tulis di 9B.1 bahwa Haji menaruh kuncinya di gembok; baris 68 "dia yang pegang kuncinya" tetap benar.
+
+**2. Kamera di luar batas panorama.** PATAH (angka tertulis tak bisa dijalankan Visual).
+Tengah x harus 960/z sampai 2546 - 960/z. Melanggar: 2.3 (x1300 -> 1900 di z1,0; maks 1586), 5.1 (mulai x400, z1,1; min 873), 7.2 (x1850, z1,0), **12.1 (x500 -> 2250, z1,0: sebenarnya hanya 960 -> 1586, jadi "geser 1750 px dibagi dua shot" fiktif)**, 13B.1 (mulai x500, z1,2; min 800), 14.1 (x2000, z1,2; maks 1746), 14.4 (x2300, z1,6; maks 1946), 14.5 (x400, z1,1), 15.1 (x -> 2000, z1,2; maks 1746), 18.1 (z1,6 ke x480; min 600). Akibatnya geser nyata jauh lebih pendek dan reveal 12.1 sudah tampak di bingkai awal.
+Perbaikan: tulis ulang tiap x dalam batas (mis. 2.3: 1000 -> 1586; 12.1: 960 -> 1586 lalu cut 12.2; 14.5: 873 -> 873 diam atau cut; 15.1: 1000 -> 1746), atau beri z lebih besar bila perlu geser jauh.
+
+**3. 4.1: "bingkai bertingkat" tidak muat.** PATAH.
+Kamera x1050, z1,9 = jendela x545-1555; Suryo-Yem di x450 (belakang) **di luar bingkai**. Karti baris depan 520 px di z1,9 = 92% tinggi bingkai, jadi bukan "setengah badan".
+Perbaikan: kamera x≈800 (jendela 295-1305), z1,5 (Karti depan x1100 ±64% tinggi, Suryo-Yem x450 kecil tampak). Ukuran ditulis "badan penuh depan".
+
+**4. Adegan 15-16: lima tokoh menumpuk di ±200 px.** PATAH.
+Karti 1900-1950, Rani 1950, Haji 1900 (15.7), Dirman 2000, Si Kecil dan kelereng 2000, Haji 2100 (lapak): lebar satu tokoh ±150 px. Lebih parah 16.4: Karti x1900 ada di **kiri** Rani 1950 dan Si Kecil 2000, jadi ia tidak bisa "menutupi Rani" dari Si Kecil.
+Perbaikan: denah mini 15-16 berkoordinat: lapak 13 + Haji x2100, Dirman x2050 (terikat), lingkaran dan kelereng x1850, Si Kecil muncul x1850, Karti x1780 (di antara), Rani x1700, W1/W2 x1550-1600, Suryo x1450, Yem x2200. 15.9: Karti 1780 menggulirkan kelereng 1850 (±70 px); 15.7 Haji tetap 2100.
+
+**5. Baris 113 (terpanjang, ±15 dtk) masih di badan penuh diam.** LEMAH.
+15.4 z1,6 (bingkai 1200 px; kepala ±12% bingkai, mulut tak terbaca). Juga 15.7 (117-118, dua baris panjang) dan 12.5 (89-90).
+Perbaikan: pecah 15.4 jadi 15.4a badan penuh (Karti maju, "Lepaskan Dirman... tidak mencuri") dan 15.4b setengah badan z2,6 (pengakuan dan "Itu dosa saya"); 15.7 setengah badan z2,6 pada Suryo.
+
+**6. Bagian B masih bolong.** LEMAH.
+(a) Dirman: varian "terikat ke depan" (15.1), "dilepas" (16.6), "dalam gudang" tidak di B maupun E. (b) Buku hitam: meja Haji sudah memuat buku + lapisan buku sendiri; satu saja (buku hanya lapisan sendiri, meja polos + lembaran). (c) Petromaks: B tidak punya; pilih dibawa Suryo (1.6) dan 1.1 ayunan di tangan, tiang rangka tanpa petromaks. (d) Lapisan depan gelap parallax (1.1, 8.1, 9.1 karung): tambah 2-3 PNG. (e) Timbangan kecil (5.1, bunyi di C) tak ada. (f) Daun pintu L2 dalam (13.6 "menoleh ke pintu", 17.7 hujan di luar pintu): putuskan tanpa daun (selalu bukaan) dan tulis. (g) 18.4 kelereng "dari bawah lapak" padahal tak ada lapak dekat kantor x430: ganti "dari bawah brankas baru" (cermin 1.5).
+
+**7. 17.7: Karti menatap "kolong" yang tidak ada di bingkai.** LEMAH.
+Karti di dipan kanan x1800; satu-satunya kolong di A x600 (dipan Hartono). 17.7 kamera x1800 -> 1500, z1,1 -> 1,6 = jendela 900-2100: kolong tak tampak. Dipan kanan tak punya kolong.
+Perbaikan: jadikan "kolong dipan kanan" bagian lapisan dipan Rani (bukaan gelap di bawah, x≈1850) dan kamera 17.7 maju ke sana; atau 17.7 jauh z1,0 x1270 dengan garis pandang ke kiri.
+
+**8. Label ukuran vs zoom dan kecepatan zoom.** LEMAH.
+Label tak cocok tabel: 4.1 (lihat 3), 14.6 "setengah badan" di z1,6 (itu badan penuh; setengah badan z2,6), **16.1 "jauh" di z3,4 -> 2,6**, 16.7 setengah badan z2,2, 13.6 "badan penuh" z1,4 -> 2,6.
+Zoom > 0,15 z/s: 3.1 (3,5 -> 1,1 dalam ±12 dtk = 0,2), 9B.1 (1,0 -> 2,0 ±6 dtk = 0,17), dan dari panjang baris: 1.4 (2,4 -> 3,6, baris 5 ±5 dtk = 0,24), 8.5 (2,2 -> 1,0, baris "Ikat dia!" ±4 dtk = 0,3), 15.9 (2,0 -> 3,4, "Le... keluar." ±4 dtk = 0,35), 3B.1 (3,5 -> 1,6 butuh ≥12,7 dtk, baris 26 ±9 dtk).
+Perbaikan: 1.4 z2,4 -> 3,0; 8.5 z1,6 -> 1,0; 15.9 z2,6 -> 3,2; 3B.1 z3,0 -> 1,8; 3.1 z3,0 -> 1,3 (atau durasi ≥16 dtk); 9B.1 z1,0 -> 1,8. Geser tanpa detik: 14.4 (1500 px), 14.10 (1050 px), 17.5 (1000 px) tertulis "cut jika..."; putuskan cut saja.
+
+**9. Tabel bunyi C vs kolom Suara.** LEMAH.
+Salah: **14.10 dan 15.10 di C = napas, di kolom = hening dan angin**; 5.6 di C = timbangan, di kolom = ketukan. Tak tercatat: kelereng 3.6, 11.5, 16.4; tasbih 5.4, 14.1, 14.7, 14.9; selimut 6.3; amplop 8.4; buku menutup 5.3; bisik warga 2.3; pintu 14.6; kertas 14.3; tali tegang 9.3; napas 3.2, 3B.3, 6.5, 14.8; obor 8.3; tik biji 13.1, 13.3, 13.5 (C hanya "13"). Perbaikan: turunkan ulang C dengan skrip dari kolom Suara + Jembatan.
+
+**10. Kolom Wajah masih menyalin gaya suara.** LEMAH.
+Kata persis dari kolom Gaya suara: 2.3 ("pelan"), 2.5 ("menggumam"), 4.2 ("runtut"), 4.3 ("lelah"), 5.3 ("ramah"), 5.5 ("licin"), 6.2 ("memohon"), 6.3 ("polos"), 6.4 ("bohong cepat"), 7.3 ("tegas", "geram"), 9B.4/9B.6 ("lelah", "lirih"), 12.2 ("membujuk"), 12.4 ("halus memaksa"), 15.3 ("licin"), 15.8 ("tinggi tersinggung"), 16.4 ("memohon tegas"), 17.4 ("pasrah"); yang menyebut suara bukan wajah: 9B.2, 11.2, 11.4, 12.5 ("serak"/"parau"), 14.9 ("suara pelan"), 17.3, 17.6 ("lirih"/"parau"). Ganti dengan alis/mata/mulut/kepala/tangan, mis. 5.5 "mulut tertutup tersenyum, mata menyipit, kepala miring"; 6.4 "mata melirik ke jejak, kaki menggeser".
+
+**11. 13.3 dan tempat sembunyi: bingkai tertingkat tidak terjadi.** LEMAH.
+Suryo-Yem (x1800) ditulis "depan kiri-kanan bingkai" tapi keduanya di kanan; Si Kecil x420 terpisah 1380 px di tepi kiri (jendela 300-1900, z1,2). Sembunyi masih los jamu di ujung kanan (sisa temuan 8 draft 4).
+Perbaikan: sembunyi di tepi lapak Karti (x1450, state "sepi", malam); kamera x≈930, z1,3; Suryo-Yem besar gelap di kanan depan, Si Kecil x420 di kiri tengah, jarak ±1000 px; 13.1 Yem 420 -> 1450.
+
+**12. Buku hitam jatuh dari tangan siapa?** LEMAH.
+Suryo membawa buku sejak 14.3 dan memegangnya di 15.7; 16.8 "buku jatuh terbuka, Suryo memungutnya" tanpa ada yang menjatuhkan. Perbaikan: 15.8 Haji merebut buku saat berkata "dicuri" (baris 119), Suryo menarik, buku terlepas jatuh di 16.7; 16.8 Suryo memungut.
+
+**13. Waktu dan transisi adegan 17 dan 4.** LEMAH.
+Daftar waktu 17 tidak menyebut 17.4 (Yem menyuapi, tertulis di antara 17.4a pagi-gelap dan 17.5 malam). Tulis "17.4 L2 malam" (Yem: "Dirman tadi lewat" = subuh tadi). 4.1 transisi "fade" dari 3B.3 (L2 pagi-gelap -> L1 pagi, lokasi beda waktu dekat) melanggar aturan: seharusnya kabut atau benda depan.
+
+**14. Pembuka dan "maju" belum dijatah.** LEMAH.
+3.1 dan 3B.1 pembuka kembar berturut (mundur dari detail z3,5); 13B.1, 14.1, 15.1 tiga pembuka berturut "geser lebar". "Maju" per adegan: 14 = 4 (14.2, 14.7, 14.9, 14.10), 15 = 4 (15.3, 15.5a, 15.6, 15.9; 15.5a dan 15.6 berurutan, z2,6 -> 3,0 / 3,2). 1.1 "detik pertama hampir hitam" melanggar aturan ±40 detik pertama tanpa layar hitam. Perbaikan: 3B.1 buka diam di wajah Karti atau tangan Hartono; 14.1 diam parallax tirai; kunci 14.7, 15.5a, 15.6 (diam); 1.1 mulai dengan petromaks sudah menyala redup (bukan hitam).
+
+**15. `tokoh.md` dan wujud Si Kecil belum diputuskan.** LEMAH.
+`tokoh.md`: Mbah Joyo "siluet, mata putih" dan "tidak bicara", padahal baris Peran, Catatan rig, dan naskah 79-85 = rig berwarna dan bicara; Si Kecil "tidak punya wajah kecuali di puncak" vs 16.2. 16.2 dan E masih "mata besar tanpa kelopak (atau dua titik putih bila mahal)". Putuskan satu (saran: dua titik putih besar, sebagai siluet; mudah dan konsisten) dan betulkan `tokoh.md` (bukan tugas penilai).
+
+## Pemetaan baris ke shot
+Semua baris 1-141 punya shot; tidak ada baris yang jatuh ke shot salah (urutan 11.2-11.6, 14.2-14.4, 16.5-16.6 diperiksa dan cocok).
+
+## Kesimpulan
+**Belum siap dikirim ke Visual** (4 PATAH: skala gudang 9B, kamera di luar panorama, bingkai 4.1, tumpukan posisi 15-16); **Suara boleh mulai merekam narasi dan dialog dari naskah beku, tapi tabel C jangan dipakai sebelum temuan 9 diturunkan ulang.**
+
+## Yang BELUM bisa dinilai dari kertas
+- Apakah lukisan tahan zoom 3,5-4x dan PNG sisipan terbaca di layar.
+- Apakah lapisan benda menyatu cahaya dengan pewarnaan waktu.
+- Mulut rig terbaca pada setengah badan z2,6; lipsync baris panjang.
+- Durasi shot (menunggu wav) dan kecepatan geser yang tak bertuliskan detik.
+- Seram sebenarnya: kelereng, dengung 16, jeda 3 dan 4.

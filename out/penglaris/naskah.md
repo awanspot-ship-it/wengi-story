@@ -1,6 +1,6 @@
 # Naskah: Penglaris
 
-Status: **DRAFT 4** (perbaikan dari cek putaran 1 dan 2; belum dicek putaran 3, belum dibekukan) (12 Des 2026), belum dicek subagent, belum dibekukan. Label fiksi hanya di akhir. Modus ironi: adegan 1-2 dari sisi warga, rahasia dibuka di adegan 3.
+Status: **DRAFT 5** (perbaikan dari cek putaran 1-3; belum dibekukan, menunggu baca ulang user) (12 Des 2026), belum dicek subagent, belum dibekukan. Label fiksi hanya di akhir. Modus ironi: adegan 1-2 dari sisi warga, rahasia dibuka di adegan 3.
 
 ## ADEGAN 1: Pasar Kliwon, hari 1 subuh (tokoh: Suryo)
 Aksi: Pasar masih gelap, lampu petromaks. Suryo membuka kantor paguyuban dan memutar kunci brankas. Kosong. Sebutir kelereng hijau menggelinding dari bawah brankas. Telapak kaki kecil yang basah melintasi lantai kering menuju lorong.
@@ -25,11 +25,11 @@ Aksi: Warga berkerumun di depan kantor paguyuban. Dirman memanggul karung beras 
 | 10 | DIRMAN | (menurunkan karung) Saya? Saya cuma angkat beras, Pak! | tersinggung, keras |
 | 11 | WARGA | Dulu dia pernah ketahuan ambil ayam orang. | menuduh |
 | 12 | DIRMAN | Itu sepuluh tahun lalu! Saya sudah bayar di penjara! | keras, tersinggung |
+| 12a | WARGA | Kasihan Bu Karti, suaminya sakit. Untung dagangannya masih laris, padahal pasar sepi sejak krismon. | iba |
+| 12b | WARGA | Lapak 13 itu kosong dari dulu. Lapak sial, tak ada yang mau sewa. | pelan |
 | 13 | SURYO | Tenang dulu. Brankasnya tidak dibobol. Jangan asal menuduh. | tegas |
 | 14 | HAJI | Bapak-bapak, ibu-ibu. Kas paguyuban harus tetap jalan. Saya talangi dulu, nggih. | ramah, tenang |
 | 15 | YEM | (menggumam) Uang kok bisa hilang tanpa dibuka... | lirih |
-| 15a | WARGA | Pasar sepi sejak krismon. Cuma lapak Bu Karti yang masih laris. | iri, menggerutu |
-| 15b | WARGA | Lapak 13 itu dari dulu sial, tak ada yang mau sewa. | pelan |
 | 16 | SURYO | Terima kasih, Pak Haji Sulaiman. | lega |
 
 ## ADEGAN 3: rumah Karti, hari 1 malam (tokoh: Karti, Hartono, Rani, Si Kecil)
@@ -221,13 +221,13 @@ Aksi: Obor. Warga menggiring Dirman ke lapak 13. Haji di depan. Karti datang den
 | 101 | HAJI | Malam ini selesai. Tahan dia di lapak itu sampai pagi. | tenang, memerintah |
 | 101a | HAJI | (mendekati Dirman, berbisik) Bilang saja kamu rela, Man. Utangmu lunas, kamu bebas. | membujuk, licin |
 | 101b | DIRMAN | (menunduk, hampir mengangguk) Kalau... kalau utang saya lunas... | lemah, tergoda |
-| 102 | KARTI | (maju) Lepaskan Dirman. Dia tidak mencuri. Saya yang memelihara tuyul itu, sejak Januari, karena utang rumah sakit suami saya. Semua yang hilang di pasar ini, dia yang ambil. Dan saya diam waktu Dirman diikat. Itu dosa saya. | terbata, tegas |
+| 102 | KARTI | (maju) Lepaskan Dirman. Dia tidak mencuri. Saya yang memelihara tuyul itu, sejak Januari, karena utang rumah sakit suami saya. Dan saya diam waktu Dirman diikat. Itu dosa saya. | terbata, tegas |
 | 103 | WARGA | Apa?! | kaget |
-| 103a | SURYO | Dua malam lalu saya dan Mbok Yem lihat sendiri tuyulnya makan biji sawi. Dirman tidak bersalah. Saya yang salah menuduh. | berat, menyesal |
+| 103a | SURYO | Dua malam lalu saya dan Mbok Yem lihat sendiri tuyulnya makan biji sawi. Dirman tidak bersalah. Saya salah menuduh. | berat, menyesal |
 | 104 | DIRMAN | (lirih) Ibu tahu... dari awal ibu tahu. | patah |
-| 105 | SURYO | (mengangkat buku) Ini catatan Pak Haji. Dua lembar bertanda tangan saya masuk di sini, setoran Bu Karti. Satu lagi di saku Dirman, upah dari Bu Karti. | tegas |
+| 105 | SURYO | (mengangkat buku) Ini catatan Pak Haji. Dua lembar bertanda tangan saya masuk di sini, setoran Bu Karti. Satu lagi di saku Dirman. | tegas |
 | 105a | SURYO | Kemarin sore saya sembunyi di toko Pak Haji. Saya dengar sendiri: satu orang untuk satu pasar, Dirman tumbalnya. | tegas, marah |
-| 106 | HAJI | Itu fitnah! Perempuan itu gila! | tinggi, tersinggung |
+| 106 | HAJI | Itu fitnah! Buku itu dicuri dari toko saya kemarin! | tinggi, tersinggung |
 | 107 | KARTI | (menggulirkan kelereng hijau) Le... keluar. | lirih, memanggil |
 | 108 | YEM | (lirih) Tuyul. | takut |
 
@@ -241,13 +241,15 @@ Aksi: Kelereng menggelinding; bayangan naik dan Si Kecil tampak untuk pertama ka
 | 111 | NARATOR | Si Kecil tidak mengambil nyawanya. Itu terlalu murah. | dingin |
 | 112 | NARATOR | Sejak malam itu, bayangan kecil itu tak pernah lagi turun dari bahunya. | pelan |
 | 113 | HAJI | (diseret) Saya bisa bayar! Lepaskan saya! | panik |
+| 113a | NARATOR | Selama ini ia hidup dari utang orang lain. Malam itu bukunya sendiri yang menagihnya. | dingin |
+| 113b | WARGA | Bawa ke balai desa! Kali ini kita lapor polisi! | marah |
 
 ## ADEGAN 17: rumah Karti dan pasar, beberapa bulan kemudian (tokoh: Karti, Rani, Yem, Dirman)
 Aksi: (jeda 4 di tengah, tanpa dialog: kelereng bergulir, bayangan di dada.) Montase. Hartono di dipan seberang menatap istrinya, tak bisa berbuat apa-apa. Warga menutup pintu saat Karti lewat. Karti di dipan, kurus, batuk, rambut memutih. Tiap malam kelereng bergulir; bayangan kecil duduk di dadanya. Dirman melintas di depan rumah dan tak menoleh. Yem menyuapi; Rani menggenggam tangan ibunya. Karti meninggal menatap kolong dipan.
 
 | No | Tokoh | Dialog | Gaya suara |
 |---|---|---|---|
-| 114 | NARATOR | Sejak malam itu, tak seorang pun membeli dari lapak 13. Orang menyebutnya lapak sial. | pelan |
+| 114 | NARATOR | Sejak malam itu, orang menyebut lapak 13 lapak keramat. Tak seorang pun berani menyewanya. | pelan |
 | 115 | NARATOR | Tidur tak pernah datang. Tiap malam ada yang duduk di dadanya dan menghitung napasnya. | pelan, dingin |
 | 116 | KARTI | Ibu salah, Nduk. Ibu pikir bisa menyuruhnya berhenti. | lemah, lirih |
 | 117 | YEM | (menyuapi) Dirman tadi lewat. Tidak masuk. | pelan |
@@ -255,6 +257,7 @@ Aksi: (jeda 4 di tengah, tanpa dialog: kelereng bergulir, bayangan di dada.) Mon
 | 119 | KARTI | (batuk) Rani... jangan pegang kelereng itu. | lemah, parau |
 | 120 | RANI | Ibu... jangan pergi. | menahan tangis |
 | 121 | NARATOR | Ia meninggal di musim hujan, matanya terbuka, menatap kolong dipan. | pelan |
+| 121a | NARATOR | Hartono masih di dipan seberang. Rani yang menyuapinya sekarang, dan tak pernah lagi menyentuh kelereng itu. | pelan |
 
 ## ADEGAN 18: Pasar, pagi hari berikutnya (tokoh: Suryo, Rani, Yem)
 Aksi: Pasar ramai. Suryo membuka brankas baru, mulai menghitung lembar. Kelereng hijau bergulir pelan dari bawah lapak dan berhenti di ujung sepatunya.

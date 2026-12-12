@@ -1,0 +1,11 @@
+SESI 3, PERBAIKAN (3 gambar). Kerjakan SENDIRI sampai selesai tanpa bertanya balik. Referensi gaya: @acuan-gaya-flannan. Master: @L1-A. Benda yang sudah benar untuk acuan: @brankas_buka_kosong dan @gudang_pintu_celah dan @lapak13_simpul.
+
+ATURAN: benda di latar hijau murni #00FF00 rata (tanpa gradien, lantai, bayangan, kabut, pantulan hijau, dan tanpa warna hijau di dalam benda), tepi tajam, benda utuh buram, sudut pandang dan ukuran PERSIS sama dengan acuan, di tengah dengan margin hijau, gaya matte gouache palet indigo dan abu-biru. Buat 2 hasil per gambar, BUKA keduanya, periksa kolom 'harus tampak', pilih yang benar, ulang maksimal 2 kali bila salah. Jangan memberi nama sebelum diperiksa.
+
+1. Nama: brankas_tertutup | acuan: @brankas_buka_kosong | KEADAAN BEDA: brankas YANG SAMA, tetapi pintunya DITUTUP RAPAT menutupi seluruh bagian depan; tampak muka pintu dengan roda putar dan engsel, terkunci. Bagian dalam sama sekali tidak terlihat, tidak ada uang. Ukuran dan posisi badan brankas persis sama dengan acuan. | harus tampak: pintu menutup penuh, tidak ada celah, tidak ada isi.
+
+2. Nama: gudang_pintu_rapat | acuan: @gudang_pintu_celah | KEADAAN BEDA: pintu gudang YANG SAMA, tetapi kedua daun pintu TERTUTUP RAPAT rata tanpa celah, rantai besi pendek melintang dan gembok terkunci di pengait. Bingkai, ukuran, warna kayu persis sama. | harus tampak: tidak ada celah gelap di antara daun pintu, rantai dan gembok.
+
+3. Nama: lapak13_rantai | acuan: @lapak13_simpul | KEADAAN BEDA (ini KEADAAN PERTAMA, lebih sederhana): lapak YANG SAMA, tetapi hanya dililit SATU lapis rantai besi tebal secara sederhana dan SATU buntalan kain kecil terikat di rantai. Tanpa simpul kain besar, tanpa kelopak bunga di meja, meja kosong. Ukuran dan bentuk lapak persis sama. | harus tampak: satu lapis rantai, satu buntalan kecil, meja kosong.
+
+Masukkan ke Collection 'L1_aset'. Laporan: nama berkas dan mana yang gagal.

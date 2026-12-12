@@ -22,6 +22,23 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**12 Des, Visual: tampilan disetujui user ("cukup"), tahap berikutnya Suara.** Untuk: **Suara**.
+- **Selesai:** latar pakai palet indigo ungu (pagi dan malam), sore oranye berbayang ungu; digelapkan, lampu bohlam remang dengan warna khusus di momen horor (`film/cahaya.tsx`); kerumunan pakai rig SVG berskala sama dengan tokoh (`film/kerumunan.tsx`); shot dekat latarnya buram; posisi tokoh disamakan di beberapa shot.
+- **Sudah dicek:** tsc; beberapa frame contoh.
+- **BELUM dicek:** semua shot setelah perubahan warna/cahaya (lembar `qc/` sudah basi); gerak apa pun dengan diputar. Cahaya obor adegan 15 masih samar (tertimpa lapisan gelap).
+- **Untuk Suara:** belum ada halaman rekam maupun audio. `film/suara.tsx` masih kosong (milik Suara). Durasi asli per baris diisi di `VO` pada `film/dasar.ts` (nomor baris -> detik). Total sekarang masih taksiran (±16 mnt).
+- **Belum di-commit.**
+
+**12 Des (sesi rakit), Visual: semua adegan sudah dirakit, menunggu preview user.** Untuk: user, lalu Suara.
+- **Selesai:** adegan 1-18 (termasuk 3B, 9B, 13B) sesuai `shot.md` draft 6; kamera bergerak di panorama; subtitle warna tanpa nama; logo. Upscale latar **sudah ada** (5091x2160, disalin ke `latar/`). Total sementara 16 mnt 7 dtk (durasi taksiran dari jumlah kata).
+- **Berkas:** `src/episodes/horor/penglaris/film/`; aset `public/wengi/penglaris/` (dibuat ulang dengan `siapkan_aset.py`); lembar kontak `qc/lembar-00..11.png`. Studio: `Wengi-Penglaris-Film`, `Wengi-Penglaris-QC`.
+- **Sudah dicek:** tsc; satu still tiap shot (bagian ke-60% durasi); frame pertama film di Studio.
+- **BELUM dicek:** gerak (jalan, mulut, kamera, transisi) dengan diputar; awal dan akhir tiap shot; subtitle di tiap shot; match cut 15.9 ke 16.1; 40 detik pertama terhadap kata.
+- **Revisi user:** tangan sisipan terpisah dihapus semua (1.4, 1.5, 4.4, 5.2, 5.6, 9B.3, 11.5, 13.7, 14.2, 18.2); sekarang tangan rig tokoh asli (`film/raih.ts`). Sudah dicek lewat still; gerak belum diputar. Lembar `qc/` untuk shot itu masih versi lama.
+- **Untuk Suara:** `film/suara.tsx` masih kosong (milik Suara). Durasi asli per baris diisi di `VO` pada `film/dasar.ts` (nomor baris -> detik); panjang shot ikut otomatis.
+- **Butuh keputusan:** sisipan tanda tangan (9.2) berupa uang bertuliskan "BANK INDONESIA 100", padahal dimintanya polos.
+- **Dikirim ke:** user (belum ada pesan ke sesi lain).
+
 **12 Des, Visual: rig tokoh berwarna jadi, menunggu penilaian user.** Untuk: user. Selesai: 10 tokoh (Karti, Rani, Suryo, Haji, Dirman, Mbok Yem, Hartono, Joyo, W1, W2) + Si Kecil siluet, ±25 mimik, pose kunci dari `shot.md`. Berkas: `src/episodes/horor/penglaris/` (`tokoh.tsx`, `wajah.tsx`, `gestur.ts`, `SiKecil.tsx`, `TokohLembar.tsx`); komposisi Studio `Wengi-Penglaris-Tokoh` dan `-Ekspresi`; lembar di `out/penglaris/rig/`. Sudah dicek: tsc dan dua still. BELUM dicek: gerak (kedip, jalan, mulut ikut suara), tampilan di latar asli, lapisan kerumunan, Si Kecil di bahu/dada Karti. Revisi user sudah masuk (noda pipi dihapus, rambut dan jenggot Haji hitam, leher di balik baju); user menyetujui commit. Langkah berikut: upscale latar, ukur posisi benda, rakit adegan.
 
 **12 Des 14:20, Visual.** Untuk: user (lalu Penulis bila perlu). Hasil Flow Agent putaran 1 (28 gambar) disimpan di `latar-flannan/kandidat/`. Penilaian: gaya bagus dan konsisten. Master dipilih Visual: **L1 = kandidat "cadangan"** (ada brankas, petromaks, gembok gudang, rantai lapak 13; master yang diberi nama L1-A oleh Agent tidak memuat benda itu), **L3 = kandidat "cadangan"** (ada etalase dan tirai), L2 = L2-A, L2b = L2b-A, L4 = L4-A. Kurang: L1_kosong, L3_kosong, semua keadaan kedua (brankas buka, gudang celah, lapak 13 simpul, pintu buka, tirai sibak), keadaan pertama yang salah (brankas_tertutup tampil terbuka, pintu_depan tampil terbuka, pintu_rumah tampak tepi, tirai berbatang panjang), sisipan buku bertahun 1952. Prompt lanjutan: `latar-flannan/prompt-agent-lanjutan.txt`. BELUM dicek: hz dan letak benda (diukur setelah master final), resolusi 4K (master 1493-1584 px lebar; perlu upscale).

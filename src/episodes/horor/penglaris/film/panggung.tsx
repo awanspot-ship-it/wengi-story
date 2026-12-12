@@ -1,0 +1,230 @@
+import React from "react";
+import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
+import { MerekWengi } from "../../logo-wengi-story";
+import { Orang, Pose, Titik } from "../tokoh";
+import { Mimik } from "../wajah";
+import ASET from "./aset.json";
+import { Gelap, Lampu, Lentera, Sinar, sumber, pendarDekat, suasana, TERANG } from "./cahaya";
+import { Aktor, antara, FPS, Jalur, Kam, kameraDi, Konteks, Lapis, Lokasi, ShotJadi, skala, Waktu } from "./dasar";
+import { BARIS } from "./naskah";
+
+// ---------- keyframe ----------
+const cari = <T,>(k: [number, T][], p: number): [T, T, number] => {
+  if (p <= k[0][0]) return [k[0][1], k[0][1], 0];
+  for (let i = 1; i < k.length; i++) {
+    if (p <= k[i][0]) {
+      const f = (p - k[i - 1][0]) / Math.max(1e-6, k[i][0] - k[i - 1][0]);
+      return [k[i - 1][1], k[i][1], f * f * (3 - 2 * f)];
+    }
+  }
+  const z = k[k.length - 1][1];
+  return [z, z, 0];
+};
+const angka = (j: Jalur<number>, p: number) => {
+  if (!Array.isArray(j)) return j;
+  const [a, b, f] = cari(j, p);
+  return antara(a, b, f);
+};
+const ANGKA = ["kepala", "condong", "bahu", "duduk", "jongkok", "lutut", "simpuh", "lesehan", "sujud", "baring"] as const;
+const poseDi = (j: Aktor["pose"], p: number): Pose => {
+  if (!j) return {};
+  if (!Array.isArray(j)) return j;
+  const [a, b, f] = cari(j, p);
+  const o: Pose = { ...(f < 0.5 ? a : b) };
+  for (const k of ANGKA) if (a[k] !== undefined || b[k] !== undefined) o[k] = antara(a[k] ?? 0, b[k] ?? 0, f);
+  const tt = (u: Titik, v: Titik): Titik => [antara(u[0], v[0], f), antara(u[1], v[1], f)];
+  o.tangan = tt(a.tangan ?? [6, 22], b.tangan ?? [6, 22]);
+  o.tangan2 = tt(a.tangan2 ?? [-4, 20], b.tangan2 ?? [-4, 20]);
+  return o;
+};
+const mimikDi = (j: Aktor["mimik"], p: number): Mimik => {
+  if (!j) return {};
+  if (!Array.isArray(j)) return j;
+  const [a, b, f] = cari(j, p);
+  const o: Mimik = { ...(f < 0.5 ? a : b) };
+  for (const k of ["alis", "angkat", "mata", "lirik", "tunduk", "senyum", "buka", "basah", "gemetar"] as const) {
+    if (a[k] !== undefined || b[k] !== undefined) o[k] = antara(a[k] ?? (k === "mata" ? 1 : 0), b[k] ?? (k === "mata" ? 1 : 0), f);
+  }
+  return o;
+};
+
+const Pemain: React.FC<{ a: Aktor; lok: Lokasi; waktu: Waktu; k: Konteks; jadwal: ShotJadi["jadwal"]; sepia?: boolean; lampu: Lampu[] }> = ({ a, lok, waktu, k, jadwal, sepia, lampu }) => {
+  const { p, t } = k;
+  const x = angka(a.x, p), y = angka(a.y, p);
+  const s = a.s ?? skala(lok, y);
+  let pose = poseDi(a.pose, p);
+  let arah: 1 | -1 = 1;
+  if (a.arah !== undefined) arah = Array.isArray(a.arah) ? cari(a.arah, p)[p >= 1 ? 1 : 0] : a.arah;
+  // berjalan otomatis bila posisinya sedang berubah
+  if (Array.isArray(a.x) || Array.isArray(a.y)) {
+    const q = Math.min(1, p + 0.02);
+    const dx = angka(a.x, q) - x, dy = angka(a.y, q) - y;
+    if (Math.hypot(dx, dy) > 0.6 && !pose.baring) {
+      pose = { ...pose, langkah: (Math.abs(x - angka(a.x, 0)) + Math.abs(y - angka(a.y, 0)) * 2) / (30 * s) };
+      if (a.arah === undefined && Math.abs(dx) > 0.3) arah = dx > 0 ? 1 : -1;
+    } else if (a.arah === undefined && Array.isArray(a.x)) arah = a.x[a.x.length - 1][1] >= a.x[0][1] ? 1 : -1;
+  }
+  const bicara = (a.baris ?? []).some((n) => jadwal[n] && t >= jadwal[n][0] && t <= jadwal[n][1] - 0.4);
+  const mulut = bicara ? 0.15 + 0.85 * Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3 + 0.6)) : 0;
+  const terang = TERANG[waktu];
+  // garis tepi tokoh mengambil warna dan arah lampu terdekat
+  const dekat = lampu.filter((l) => !l.matahari).map((l) => ({ l, j: Math.hypot(l.x - x, (l.y - y + 200) * 1.3) })).sort((a, b) => a.j - b.j)[0];
+  const kena = dekat && dekat.j < dekat.l.r * 1.3 ? dekat.l : undefined;
+  return (
+    <g>
+      {!a.tanpaBayang && !pose.baring && !pose.duduk ? <ellipse cx={x} cy={y + 3 * s} rx={(pose.sujud ? 130 : 64) * s} ry={11 * s} fill="#000" opacity={terang.bayang} /> : null}
+      <g style={sepia ? { filter: "sepia(0.85)" } : undefined}>
+        <Orang spek={a.siapa} pose={pose} mimik={mimikDi(a.mimik, p)} mulut={mulut} x={x} y={y} s={s} arah={arah} t={t} rim={kena ? kena.warna : terang.rim} rimDari={kena && kena.x > x ? 1 : -1} rimTebal={kena ? 4.4 : 3.4} redup={terang.redup} isiTokoh={terang.nada} />
+      </g>
+    </g>
+  );
+};
+
+// ---------- benda lukisan ----------
+const gbr = (n: string) => staticFile(`wengi/penglaris/benda/${n}.png`);
+const aset = ASET as unknown as Record<string, { kotak?: number[]; isi?: number[]; ukuran?: number[] }>;
+const Awal: React.FC<{ n: string; waktu: Waktu }> = ({ n, waktu }) => {
+  const [x, y, w, h] = aset[n].kotak!;
+  return <image href={gbr(`${n}_awal_${waktu}`)} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />;
+};
+// benda keadaan lain: tinggi pas, rata tengah, alas sejajar
+const Pasang: React.FC<{ n: string; waktu: Waktu; x: number; y: number; h: number; kiri?: boolean }> = ({ n, waktu, x, y, h, kiri }) => {
+  const [w0, h0] = aset[n].ukuran!;
+  const w = (h * w0) / h0;
+  return <image href={gbr(`${n}_${waktu}`)} x={kiri ? x : x - w / 2} y={y - h} width={w} height={h} />;
+};
+
+const lukisanBenda = (s: ShotJadi): { dasar: number; el: React.ReactNode }[] => {
+  const { lokasi, waktu, keadaan: k } = s;
+  const h: { dasar: number; el: React.ReactNode }[] = [];
+  const w = waktu === "sepia" ? "sore" : waktu;
+  if (lokasi === "L1") {
+    const br = k.brankas ?? "awal";
+    h.push({ dasar: 670, el: br === "awal" ? <Awal n="brankas" waktu={w} /> : <Pasang n={`brankas_${br}`} waktu={w} x={693} y={668} h={187} kiri /> });
+    h.push({ dasar: 789, el: (k.gudang ?? "awal") === "awal" ? <Awal n="gudang" waktu={w} /> : <Pasang n="gudang_celah" waktu={w} x={272} y={792} h={418} /> });
+    if ((k.petromaks ?? "awal") === "awal") h.push({ dasar: 0, el: <Awal n="petromaks" waktu={w} /> });
+    h.push({ dasar: 676, el: (k.lapak13 ?? "awal") === "awal" ? <Awal n="lapak13" waktu={w} /> : <Pasang n="lapak13_simpul" waktu={w} x={2058} y={680} h={308} /> });
+  }
+  if (lokasi === "L3") {
+    h.push({ dasar: 800, el: <Awal n="etalase" waktu={w} /> });
+    h.push({ dasar: 760, el: (k.pdepan ?? "awal") === "awal" ? <Awal n="pdepan" waktu={w} /> : <Pasang n="pdepan_buka" waktu={w} x={2296} y={884} h={632} /> });
+    h.push({ dasar: 760, el: (k.psamping ?? "awal") === "awal" ? <Awal n="psamping" waktu={w} /> : <Pasang n="psamping_celah" waktu={w} x={297} y={881} h={551} /> });
+    h.push({ dasar: 740, el: (k.tirai ?? "awal") === "awal" ? <Awal n="tirai" waktu={w} /> : <Pasang n="tirai_sibak" waktu={w} x={1788} y={748} h={546} kiri /> });
+  }
+  if (lokasi === "L2b" && k.rumah === "tutup") h.push({ dasar: 800, el: <Pasang n="rumah_tutup" waktu={w} x={2194} y={822} h={575} /> });
+  return h;
+};
+
+// potongan lukisan yang berdiri di depan tokoh (tiang, meja, lapak)
+const OKLUSI: Partial<Record<Lokasi, { dasar: number; titik: string }[]>> = {
+  L1: [
+    { dasar: 762, titik: "946,380 977,380 980,730 988,744 986,762 940,762 938,740 946,730" },
+    { dasar: 686, titik: "826,574 870,558 989,562 989,588 978,592 978,684 962,684 962,606 905,610 903,686 888,686 886,610 836,602 826,590" },
+    { dasar: 688, titik: "1518,572 1734,576 1736,600 1722,602 1722,688 1530,688 1530,602 1518,598" },
+    { dasar: 690, titik: "1740,576 1960,580 1960,604 1950,606 1950,690 1934,690 1930,620 1766,620 1764,690 1748,690 1748,602 1740,600" },
+  ],
+  L3: [{ dasar: 830, titik: "1390,578 1832,578 1836,640 1818,644 1818,830 1786,830 1784,800 1452,800 1450,830 1424,830 1422,642 1392,620" }],
+};
+
+const pecah = (s: string) => {
+  if (s.length <= 62) return [s];
+  const kata = s.split(" ");
+  const hasil: string[] = [];
+  const target = Math.ceil(s.length / Math.ceil(s.length / 62)) + 4;
+  let a = "";
+  for (const k of kata) {
+    if ((a + " " + k).trim().length > target && a) { hasil.push(a); a = k; } else a = (a + " " + k).trim();
+  }
+  hasil.push(a);
+  return hasil;
+};
+const Teks: React.FC<{ t: number; jadwal: ShotJadi["jadwal"] }> = ({ t, jadwal }) => {
+  const aktif = Object.entries(jadwal).find(([, [a, b]]) => t >= a && t <= b + 0.2);
+  if (!aktif) return null;
+  const [siapa, teks] = BARIS[Number(aktif[0])];
+  const warna = siapa === "NARATOR" ? "#f3e9d2" : siapa === "SI KECIL" ? "#a9dcf5" : "#ffc766";
+  const baris = pecah(teks);
+  return (
+    <g fontSize={42} textAnchor="middle" fill={warna} fontFamily="sans-serif" stroke="#000" strokeWidth={7} paintOrder="stroke">
+      {baris.map((s, i) => <text key={i} x={960} y={1026 - (baris.length - 1 - i) * 52}>{s}</text>)}
+    </g>
+  );
+};
+
+export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean }> = ({ s, teks = true }) => {
+  const t = useCurrentFrame() / FPS;
+  const p = Math.max(0, Math.min(1, t / s.dur));
+  const k: Konteks = { lok: s.lokasi, t, p, dur: s.dur, lama: (n) => (s.jadwal[n] ? s.jadwal[n][1] - s.jadwal[n][0] : 0), mulai: (n) => s.jadwal[n]?.[0] ?? 0 };
+  const [cx, cy, z] = kameraDi(s.kam, p, t);
+  const dunia = `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
+  const href = staticFile(`wengi/penglaris/latar/${s.lokasi}_${s.waktu}.jpg`);
+  const latar = <image href={href} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" />;
+  // shot dekat bertokoh: latar di belakang tokoh diburamkan, kecuali shot yang fokusnya benda (blur: false)
+  const zMin = Array.isArray(s.kam[0]) ? Math.min((s.kam as [Kam, Kam])[0][2], (s.kam as [Kam, Kam])[1][2]) : (s.kam as Kam)[2];
+  const blur = s.blur ?? (zMin >= 2.2 && !!s.aktor?.length);
+  const buram = blur ? <image href={href.replace(".jpg", "_blur.jpg")} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" /> : latar;
+  const terdepan = Math.min(...(s.aktor ?? []).map((a) => angka(a.y, p)), 2000);
+
+  // urutan kedalaman: benda lukisan, potongan penutup, benda adegan, tokoh
+  const lampu = pendarDekat(suasana(sumber(s.lokasi, s.waktu), s.id, s.waktu), [cx, cy, z]);
+  const tumpuk: { dasar: number; el: React.ReactNode }[] = [
+    ...lukisanBenda(s).map((o) => ({ dasar: o.dasar, el: blur && o.dasar < terdepan ? <g style={{ filter: "blur(2.4px)" }}>{o.el}</g> : o.el })),
+    ...(OKLUSI[s.lokasi] ?? []).map((o, i) => ({
+      dasar: o.dasar,
+      el: (
+        <>
+          <clipPath id={`okl-${s.id}-${i}`}><polygon points={o.titik} /></clipPath>
+          <g clipPath={`url(#okl-${s.id}-${i})`}>{o.dasar < terdepan ? buram : latar}</g>
+        </>
+      ),
+    })),
+    ...(s.lapis ?? []).map((l: Lapis) => ({ dasar: l.dasar, el: blur && l.jauh && l.dasar < terdepan ? <g style={{ filter: "blur(2px)" }}>{l.gambar(k)}</g> : l.gambar(k) })),
+    ...(s.aktor ?? []).map((a) => ({
+      dasar: angka(a.y, p),
+      el: <Pemain a={a} lok={s.lokasi} waktu={s.waktu} k={k} jadwal={s.jadwal} sepia={s.sepia} lampu={lampu} />,
+    })),
+  ].sort((a, b) => a.dasar - b.dasar);
+
+  const masuk = s.masuk === "fade" ? Math.max(0, 1 - t / 0.7) : 0;
+  const keluar = s.keluarFade ? Math.max(0, 1 - (s.dur - t) / 0.6) : 0;
+  const kabutMasuk = s.masuk === "kabut" ? Math.max(0, 1 - t / 1.1) : 0;
+
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+        <g transform={dunia}>
+          {buram}
+          <Lentera lampu={lampu} />
+          {s.belakang?.(k)}
+          {tumpuk.map((o, i) => <React.Fragment key={i}>{o.el}</React.Fragment>)}
+          {s.depan?.(k)}
+          <Gelap lampu={lampu} waktu={s.waktu} t={t} id={s.id} />
+          <Sinar lampu={lampu} t={t} id={s.id} />
+        </g>
+        {s.layar?.(k)}
+        <radialGradient id="vinyet" cx="50%" cy="46%" r="72%">
+          <stop offset="46%" stopColor="#000" stopOpacity={0} />
+          <stop offset="100%" stopColor="#000" stopOpacity={0.74} />
+        </radialGradient>
+        <rect width={1920} height={1080} fill="url(#vinyet)" />
+        {kabutMasuk > 0 ? (
+          <g opacity={kabutMasuk}>
+            <radialGradient id="gumpal">
+              <stop offset="0%" stopColor="#c3d0e0" stopOpacity={0.85} />
+              <stop offset="100%" stopColor="#c3d0e0" stopOpacity={0} />
+            </radialGradient>
+            <rect width={1920} height={1080} fill="#8ea0b8" opacity={0.6} />
+            {Array.from({ length: 9 }, (_, i) => <ellipse key={i} cx={((i * 560 + t * 420) % 2800) - 440} cy={140 + ((i * 7) % 9) * 110} rx={760} ry={300} fill="url(#gumpal)" />)}
+          </g>
+        ) : null}
+        {masuk + keluar > 0 ? <rect width={1920} height={1080} fill="#000" opacity={Math.min(1, masuk + keluar)} /> : null}
+        {teks ? <Teks t={t} jadwal={s.jadwal} /> : null}
+      </svg>
+      {teks ? (
+        <div style={{ position: "absolute", top: 34, right: 40, opacity: 0.85 }}>
+          <MerekWengi tinggi={60} />
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};

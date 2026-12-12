@@ -1,0 +1,346 @@
+{
+ "brankas": {
+  "kotak": [
+   686,
+   472,
+   146,
+   196
+  ],
+  "isi": [
+   686.0,
+   481.0,
+   137.5,
+   187.0
+  ]
+ },
+ "gudang": {
+  "kotak": [
+   140,
+   360,
+   265,
+   440
+  ],
+  "isi": [
+   140.0,
+   363.5,
+   265.0,
+   426.5
+  ]
+ },
+ "petromaks": {
+  "kotak": [
+   854,
+   368,
+   56,
+   98
+  ],
+  "isi": [
+   854.0,
+   368.0,
+   40.0,
+   92.0
+  ],
+  "ukuran": [
+   250,
+   906
+  ]
+ },
+ "lapak13": {
+  "kotak": [
+   1945,
+   445,
+   227,
+   223
+  ],
+  "isi": [
+   1947.5,
+   449.0,
+   224.5,
+   192.0
+  ]
+ },
+ "etalase": {
+  "kotak": [
+   586,
+   214,
+   410,
+   590
+  ],
+  "isi": [
+   586.0,
+   214.0,
+   410.0,
+   590.0
+  ]
+ },
+ "pdepan": {
+  "kotak": [
+   2206,
+   196,
+   196,
+   722
+  ],
+  "isi": [
+   2222.0,
+   251.5,
+   147.0,
+   632.0
+  ]
+ },
+ "psamping": {
+  "kotak": [
+   212,
+   306,
+   164,
+   590
+  ],
+  "isi": [
+   218.5,
+   330.5,
+   157.5,
+   550.5
+  ]
+ },
+ "tirai": {
+  "kotak": [
+   1786,
+   196,
+   286,
+   552
+  ],
+  "isi": [
+   1786.0,
+   201.5,
+   275.0,
+   546.5
+  ]
+ },
+ "brankas_tutup": {
+  "ukuran": [
+   573,
+   723
+  ]
+ },
+ "brankas_kosong": {
+  "ukuran": [
+   732,
+   723
+  ]
+ },
+ "brankas_isi": {
+  "ukuran": [
+   738,
+   723
+  ]
+ },
+ "gudang_celah": {
+  "ukuran": [
+   600,
+   928
+  ]
+ },
+ "lapak13_simpul": {
+  "ukuran": [
+   890,
+   817
+  ]
+ },
+ "depan_tiang": {
+  "ukuran": [
+   369,
+   850
+  ]
+ },
+ "depan_karung": {
+  "ukuran": [
+   750,
+   696
+  ]
+ },
+ "kerumunan": {
+  "ukuran": [
+   1444,
+   586
+  ]
+ },
+ "pdepan_buka": {
+  "ukuran": [
+   402,
+   816
+  ]
+ },
+ "psamping_celah": {
+  "ukuran": [
+   437,
+   784
+  ]
+ },
+ "tirai_sibak": {
+  "ukuran": [
+   583,
+   869
+  ]
+ },
+ "selimut": {
+  "ukuran": [
+   964,
+   354
+  ]
+ },
+ "rumah_tutup": {
+  "ukuran": [
+   570,
+   892
+  ]
+ },
+ "amplop": {
+  "ukuran": [
+   289,
+   136
+  ]
+ },
+ "bungkusan": {
+  "ukuran": [
+   150,
+   156
+  ]
+ },
+ "buku_tutup": {
+  "ukuran": [
+   314,
+   151
+  ]
+ },
+ "buku_buka": {
+  "ukuran": [
+   288,
+   143
+  ]
+ },
+ "tasbih": {
+  "ukuran": [
+   241,
+   103
+  ]
+ },
+ "kantong_biji": {
+  "ukuran": [
+   128,
+   151
+  ]
+ },
+ "mangkuk_susu": {
+  "ukuran": [
+   193,
+   176
+  ]
+ },
+ "mangkuk_sendok": {
+  "ukuran": [
+   220,
+   138
+  ]
+ },
+ "gelas": {
+  "ukuran": [
+   153,
+   155
+  ]
+ },
+ "nasi": {
+  "ukuran": [
+   180,
+   152
+  ]
+ },
+ "bakul": {
+  "ukuran": [
+   161,
+   176
+  ]
+ },
+ "kaleng": {
+  "ukuran": [
+   204,
+   155
+  ]
+ },
+ "biji_lingkar": {
+  "ukuran": [
+   218,
+   92
+  ]
+ },
+ "kertas_rapi": {
+  "ukuran": [
+   215,
+   121
+  ]
+ },
+ "kertas_geser": {
+  "ukuran": [
+   211,
+   134
+  ]
+ },
+ "buku_kas": {
+  "ukuran": [
+   217,
+   137
+  ]
+ },
+ "obor": {
+  "ukuran": [
+   317,
+   212
+  ]
+ },
+ "lentera": {
+  "ukuran": [
+   111,
+   226
+  ]
+ },
+ "kentongan": {
+  "ukuran": [
+   294,
+   180
+  ]
+ },
+ "gulungan_uang": {
+  "ukuran": [
+   295,
+   223
+  ]
+ },
+ "tongkat": {
+  "ukuran": [
+   351,
+   238
+  ]
+ },
+ "karung": {
+  "ukuran": [
+   197,
+   230
+  ]
+ },
+ "kain_basah": {
+  "ukuran": [
+   301,
+   186
+  ]
+ },
+ "rantai": {
+  "ukuran": [
+   268,
+   174
+  ]
+ },
+ "timbangan": {
+  "ukuran": [
+   249,
+   192
+  ]
+ }
+}

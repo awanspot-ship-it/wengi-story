@@ -22,7 +22,7 @@ export const PALET_VARIASI: Record<Waktu, Palet> = {
 };
 
 // Palet bawaan = tampilan marun-oranye hangat gaya Kidung (dipilih user). Variasi per waktu disimpan di PALET_VARIASI.
-const LAMA: Palet = { dinding: ["#ffd9a0", "#c8581e", "#6a1a14", "#14060a"], lantai: ["#7a3a1c", "#2a0e0e", "#0a0408"], ubin: ["#6a1218", "#2a0c10"], dasar: "#1a0a10", g: 1, pendar: 0.14, balok: "#2a0c0c", tokoh: { redup: 0.76, rim: "#ffb870", nada: "#0e0707" } };
+const LAMA: Palet = { dinding: ["#ffd9a0", "#c8581e", "#6a1a14", "#14060a"], lantai: ["#7a3a1c", "#2a0e0e", "#0a0408"], ubin: ["#6a1218", "#2a0c10"], dasar: "#1a0a10", g: 1, pendar: 0.14, balok: "#2a0c0c", tokoh: { redup: 0.86, rim: "#ffb870", nada: "#0a0505" } };
 export const PALET: Record<Waktu, Palet> = {
   pagigelap: { ...LAMA, g: 0.78 }, pagi: LAMA, sore: LAMA, malam: { ...LAMA, g: 0.7 }, malamgelap: { ...LAMA, g: 0.7 }, sepia: LAMA,
 };

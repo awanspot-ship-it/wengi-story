@@ -196,8 +196,6 @@ export const SuaraFilm: React.FC = () => {
       <Panjang f="horor/dengung.wav" v={0.12} dari={awal("16.1")} ke={akhir("16.2")} masuk={20} keluar={45} nama="dengung 16" />
       {/* M1 menuju puncak, mati total saat kelereng digulirkan */}
       <Panjang f="horor/musik/hantu-nada-rendah.ogg" v={0.2} dari={awal("15.1")} ke={awal("15.9")} masuk={90} keluar={4} nama="musik M1" />
-      {/* M2 montase sakit */}
-      <Panjang f="horor/musik/kebenaran-tersembunyi.ogg" v={0.12} dari={awal("17.1")} ke={akhir("17.8")} masuk={90} keluar={90} nama="musik M2" />
     </>
   );
 };

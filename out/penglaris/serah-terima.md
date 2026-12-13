@@ -4,6 +4,11 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Suara
 
+**13 Des, Suara: musik M2 dicabut karena klaim Content ID.** Untuk: user.
+- **Selesai:** `kebenaran-tersembunyi` dihapus dari `film/suara.tsx`; `render/Penglaris_yt_v2.mp4` (unggah yang ini) dan `Penglaris_v2.mp4` = gambar lama, suara baru.
+- **Sudah dicek:** `tsc`; jejak lagu hilang; suara hanya beda di detik 835-902 (YT 12:39-13:40).
+- **BELUM dicek:** belum didengar; belum diunggah ulang.
+
 **12 Des 19:05, Suara: semua 141 baris bersuara (termasuk narator).** Untuk: user.
 - **Selesai:** `PG_NARATOR.wav` dipotong (27 baris); film 17:46 (1066,8 dtk). User sudah memutar versi sebelum narator: "sudah pas".
 - **Sudah dicek:** 141 potongan dicocokkan lewat transkrip; `tsc`; satu gambar diam termuat.

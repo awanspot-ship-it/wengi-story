@@ -28,3 +28,5 @@ kekacauan-pikiran.ogg     <- "Mind Chaos"
 kebenaran-tersembunyi.ogg <- "Hidden Truth"
 intro-terkutuk.ogg        <- "Cursed Intro"
 Catatan: FreePD menyatakan semua musik CC0, tetapi lagu populer kadang kena klaim Content ID palsu dari pihak lain; bila ada klaim, ajukan sanggahan atau ganti lagunya.
+
+PERINGATAN (Des 2026): kebenaran-tersembunyi.ogg KENA KLAIM Content ID (Penglaris, 12:40-13:39; Instant Music Licensing / Superlala X). Jangan dipakai lagi.

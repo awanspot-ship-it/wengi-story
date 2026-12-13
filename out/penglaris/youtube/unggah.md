@@ -1,6 +1,6 @@
 # Unggah: Penglaris (Pesugihan Tuyul)
 
-Video: `out/penglaris/render/Penglaris_yt.mp4` (17:46). Thumbnail: `out/penglaris/render/thumbnail.png`.
+Video: `out/penglaris/render/Penglaris_yt_v2.mp4` (14:02, kecepatan 1,1x). Thumbnail: `out/penglaris/render/thumbnail.png`.
 
 ## Judul (pilih satu)
 1. Pesugihan Tuyul di Pasar Kliwon | Cerita Horor Jawa  ← saran
@@ -21,16 +21,16 @@ Sebuah cerita horor tentang pesugihan tuyul, utang, dan orang tak bersalah yang 
 
 ⏱️ Bab cerita
 0:00 Brankas terkunci, uang hilang
-0:38 Tuduhan di pasar
-1:43 Rahasia di bawah dipan
-3:11 Kata Mbok Yem
-5:25 Uang jamu ikut hilang
-7:01 Gudang yang dikunci
-8:24 Gubuk Mbah Joyo
-10:39 Jebakan biji sawi
-12:00 Buku catatan
-13:14 Malam Jumat Kliwon
-15:51 Berbulan-bulan kemudian
+0:28 Tuduhan di pasar
+1:24 Rahasia di bawah dipan
+2:39 Kata Mbok Yem
+4:28 Uang jamu ikut hilang
+5:42 Gudang yang dikunci
+6:49 Gubuk Mbah Joyo
+8:45 Jebakan biji sawi
+9:47 Buku catatan
+10:38 Malam Jumat Kliwon
+12:38 Berbulan-bulan kemudian
 
 🎧 Lebih enak didengar pakai headset.
 

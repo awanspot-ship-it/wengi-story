@@ -133,7 +133,7 @@ const OKLUSI: Partial<Record<Lokasi, { dasar: number; titik: string }[]>> = {
 
 // Subtitle: satu baris pendek sekali tampil, dipotong di tanda baca.
 const MAKS = 40; // huruf per tampilan
-const potongan = (teks: string): string[] => {
+export const potongan = (teks: string): string[] => {
   const hasil: string[] = [];
   for (const klausa of teks.match(/[^.!?,;:]+[.!?,;:]*["')]*\s*/g) ?? [teks]) {
     const kata = klausa.trim().split(/\s+/);
@@ -174,7 +174,7 @@ const Teks: React.FC<{ t: number; jadwal: ShotJadi["jadwal"] }> = ({ t, jadwal }
   );
 };
 
-export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s: ShotJadi, t: number) => React.ReactNode }> = ({ s, teks = true, latarKode }) => {
+export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s: ShotJadi, t: number) => React.ReactNode; tegak?: Kam }> = ({ s, teks = true, latarKode, tegak }) => {
   const t = useCurrentFrame() / FPS;
   const p = Math.max(0, Math.min(1, t / s.dur));
   // mulut mengikuti kerasnya rekaman; baris yang belum direkam memakai gerak taksiran
@@ -190,13 +190,16 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s:
   const ke = s.potong ? s.potong.reduce((n, x, i) => (t >= x.dari ? i : n), 0) : 0;
   const potong = s.potong?.[ke];
   const kam = potong?.kam ?? s.kam;
-  const [cx, cy, z] = ke ? kameraDi(kam, Math.min(1, (t - potong!.dari) / ((s.potong![ke + 1]?.dari ?? s.dur) - potong!.dari)), t - potong!.dari) : kameraDi(kam, p, t);
-  const dunia = `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
+  // tegak: bidikan potret 1080x1920 untuk Short (tanpa lapisan layar landscape)
+  const W = tegak ? 1080 : 1920, H = tegak ? 1920 : 1080;
+  const zt = tegak ? Math.max(H / 1080, tegak[2]) : 1;
+  const [cx, cy, z] = tegak ? [Math.max(W / 2 / zt, Math.min(2546 - W / 2 / zt, tegak[0])), Math.max(H / 2 / zt, Math.min(1080 - H / 2 / zt, tegak[1])), zt] : ke ? kameraDi(kam, Math.min(1, (t - potong!.dari) / ((s.potong![ke + 1]?.dari ?? s.dur) - potong!.dari)), t - potong!.dari) : kameraDi(kam, p, t);
+  const dunia = `translate(${W / 2} ${H / 2}) scale(${z}) translate(${-cx} ${-cy})`;
   const href = staticFile(`wengi/penglaris/latar/${s.lokasi}_${s.waktu}.jpg`);
   const latar = latarKode ? latarKode(s, t) : <image href={href} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" />;
   // shot dekat bertokoh: latar di belakang tokoh diburamkan, kecuali shot yang fokusnya benda (blur: false)
   const zMin = Array.isArray(kam[0]) ? Math.min((kam as [Kam, Kam])[0][2], (kam as [Kam, Kam])[1][2]) : (kam as Kam)[2];
-  const blur = s.blur ?? (zMin >= 2.2 && !!s.aktor?.length);
+  const blur = s.blur ?? ((tegak ? z >= 3.2 : zMin >= 2.2) && !!s.aktor?.length);
   const buram = latarKode ? latar : blur ? <image href={href.replace(".jpg", "_blur.jpg")} x={0} y={0} width={2546} height={1080} preserveAspectRatio="none" /> : latar;
   const terdepan = Math.min(...(s.aktor ?? []).map((a) => angka(a.y, p)), 2000);
 
@@ -226,7 +229,7 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s:
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
         <g transform={dunia}>
           {buram}
           <Lentera lampu={lampu} />
@@ -236,12 +239,12 @@ export const ShotGambar: React.FC<{ s: ShotJadi; teks?: boolean; latarKode?: (s:
           {latarKode ? null : <Gelap lampu={lampu} waktu={s.waktu} t={t} id={s.id} />}
           <Sinar lampu={lampu} t={t} id={s.id} />
         </g>
-        {s.layar?.(k)}
+        {tegak ? null : s.layar?.(k)}
         <radialGradient id="vinyet" cx="50%" cy="46%" r="72%">
           <stop offset="46%" stopColor="#000" stopOpacity={0} />
           <stop offset="100%" stopColor="#000" stopOpacity={0.74} />
         </radialGradient>
-        <rect width={1920} height={1080} fill="url(#vinyet)" />
+        <rect width={W} height={H} fill="url(#vinyet)" />
         {kabutMasuk > 0 ? (
           <g opacity={kabutMasuk}>
             <radialGradient id="gumpal">

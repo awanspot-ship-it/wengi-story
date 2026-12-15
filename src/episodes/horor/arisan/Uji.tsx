@@ -16,6 +16,7 @@ export const DARSIH: Spek = { nama: "darsih", tinggi: 0.94, badan: 0.9, bungkuk:
 export const ENDANG: Spek = { nama: "endang", tinggi: 0.9, badan: 1.1, bungkuk: 4, kepala: 1.12, perempuan: true, kulit: "#a87250", rambut: "#1d1210", atasan: "#6a4a32", bawahan: "#3e2a1e", bawah: "rok", lengan: "panjang", wajah: { tebalAlis: 1.8 } };
 // Spek profil lama Wulan, hanya dipakai sebagai pengisi tipe; wujudnya digambar rig hantu `Wulan` (wulan.tsx).
 export const WULAN: Spek = { nama: "wulan", tinggi: 0.95, badan: 0.82, bungkuk: 0, kepala: 1.14, perempuan: true, kulit: "#cfd9d2", rambut: "#0c1210", atasan: "#a9c8b0", bawahan: "#8fae98", motif: "#e2f2e6", bawah: "jarik", lengan: "panjang", wajah: { cekung: true, lentik: true, tebalAlis: 1.4, bibir: "#7a8c84" } };
+export const WULAN_SIL: Spek = { nama: "wulan", tinggi: 0.95, badan: 0.82, bungkuk: 0, kepala: 1.14, perempuan: true, kulit: "#d6e2db", rambut: "#030303", atasan: "#0a0405", bawahan: "#0a0405", motif: "#0a0405", bawah: "jarik", lengan: "panjang", wajah: { cekung: true, tebalAlis: 1.2, bibir: "#5a6a62" } };
 const IBU = (atasan: string, motif: string): Spek => ({ nama: "ibu", tinggi: 0.92, badan: 1.02, bungkuk: 2, kepala: 1.1, perempuan: true, kulit: "#a8744f", rambut: "#161010", atasan, bawahan: "#3a241a", motif, bawah: "jarik", lengan: "panjang", wajah: { tebalAlis: 1.8 } });
 
 const RIM = "#ffb870";
@@ -27,8 +28,24 @@ type Tok = { spek: Spek; x: number; y: number; arah: 1 | -1; pose?: Pose; mimik?
 const Tokoh: React.FC<{ d: Tok; t: number; siluet?: boolean }> = ({ d, t, siluet }) => {
   const s = skalaDi(d.y);
   if (d.hantu) {
-    // Wulan: rig hantu tampak depan, varian 2 (badan gelap, wajah dan tangan pucat), duduk di kursi ketiga belas
-    return <Wulan x={d.x} y={d.y} s={s * 0.95} t={t} varian="gelap" pose="duduk" siluet={siluet} />;
+    if (siluet) {
+      // Wulan gaya siluet: rig samping yang SAMA dengan tokoh lain, duduk di kursi ketiga belas.
+      // Baju hitam, kulit pucat (tanpa redup), kepala terkulai patah, tepi dingin.
+      return (
+        <g>
+          <defs>
+            <radialGradient id="wulan-dingin">
+              <stop offset="0" stopColor="#bfe8d4" stopOpacity={0.4} />
+              <stop offset="1" stopColor="#9fd8bc" stopOpacity={0} />
+            </radialGradient>
+          </defs>
+          <ellipse cx={d.x} cy={d.y - 150 * s} rx={150 * s} ry={210 * s} fill="url(#wulan-dingin)" />
+          <ellipse cx={d.x + 8} cy={d.y + 4} rx={70 * s} ry={10 * s} fill="#000" opacity={0.55} />
+          <Orang spek={WULAN_SIL} pose={{ duduk: 1, kepala: 105, tangan: [30, 34], tangan2: [22, 38] }} mimik={{ mata: 1.5, alis: 0.4, buka: 0.6, senyum: -1 }} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh="#cfe3d9" redup={0.9} rim="#f2fff8" rimDari={(d.x < LAMPU.x ? 1 : -1) as 1 | -1} rimTebal={1.4} volume={0} />
+        </g>
+      );
+    }
+    return <Wulan x={d.x} y={d.y} s={s * 0.95} t={t} varian="gelap" pose="duduk" />;
   }
   const rimDari = (d.x < LAMPU.x ? 1 : -1) as 1 | -1;
   return (
@@ -47,7 +64,7 @@ const pemain = (wulan: boolean): Tok[] => {
     return { spek, x: k.x + k.arah * 6, y: k.y, arah: k.arah, pose: DUDUK, mimik: i === 8 ? M.takut : i === 11 ? M.ramah : M.tenang };
   });
   arr.push({ spek: SEKAR, x: DINGKLIK.x, y: DINGKLIK.y, arah: -1, pose: { duduk: 0.75, tangan: [40, -20], tangan2: [30, -18], kepala: -6 }, mimik: M.takut });
-  if (wulan) arr.push({ spek: WULAN, x: KURSI13.x, y: KURSI13.y, arah: KURSI13.arah, pose: { ...DUDUK, kepala: 78, tangan: [40, -30], tangan2: [30, -26] }, mimik: { mata: 1.5, alis: 0.4, buka: 0.55, senyum: -1 }, hantu: true });
+  if (wulan) arr.push({ spek: WULAN, x: KURSI13.x + KURSI13.arah * 6, y: KURSI13.y, arah: KURSI13.arah, pose: { ...DUDUK, kepala: 78, tangan: [40, -30], tangan2: [30, -26] }, mimik: { mata: 1.5, alis: 0.4, buka: 0.55, senyum: -1 }, hantu: true });
   return arr;
 };
 

@@ -190,15 +190,25 @@ const Rambut: React.FC<{ n: Nama; w: Warna; rambut: string }> = ({ n, w, rambut 
         <path d="M -27 -4 C -36 -36 6 -46 22 -32 C 8 -32 -6 -26 -12 -12 C -16 0 -20 14 -27 22 Z" fill={w("#6b5a48")} />
       </>
     );
-  if (n === "wulan") // leher patah ±78°: rambut panjang digambar terbalik terhadap putaran kepala supaya tetap menggantung lurus ke bawah, menutup separuh wajah
+  if (n === "wulan") // leher patah ±105° (kepala terkulai melewati dada): rambut panjang digambar terbalik terhadap putaran kepala supaya tetap menggantung lurus ke bawah, menutup separuh wajah
     return (
       <>
         <path d="M -26 -2 C -30 -34 8 -42 22 -30 C 26 -26 28 -18 26 -12 C 10 -20 -6 -16 -14 0 Z" fill={r} />
-        <g transform="rotate(-78 -4 24)">
-          {[[-24, 118, 9], [-13, 132, 7], [-3, 104, 6], [9, 126, 7], [19, 96, 5]].map(([x, p, l], k) => (
-            <path key={k} d={`M ${x - l} -22 C ${x - l - 3} 30 ${x - l + 4} ${p * 0.7} ${x - 1} ${p} L ${x + 1} ${p - 6} C ${x + l} ${p * 0.6} ${x + l + 2} 20 ${x + l} -22 Z`} fill={r} />
-          ))}
-        </g>
+        {/* helai tumbuh dari lengkung kulit kepala, arahnya = bawah dunia dalam koordinat kepala (kepala diputar ±105°) */}
+        {/* bayangan rambut di wajah: wajah terbaca samar, tidak kartun */}
+        <ellipse cx={14} cy={4} rx={17} ry={24} fill="#000" opacity={0.42} />
+        {[-168, -150, -132, -114, -96, -78, -60, -42, -26, -12, 4, 20, 34].map((sd, k) => {
+          const a = (sd * Math.PI) / 180;
+          const px = 25 * Math.cos(a), py = 25 * Math.sin(a) - 4;
+          const th = (105 * Math.PI) / 180;
+          const dx = Math.sin(th), dy = Math.cos(th);
+          if (sd === 4) return null; // celah: satu mata mengintip
+          const L = (sd > -20 ? 95 : 70) + ((k * 37) % 5) * 14;
+          const l = sd > -20 ? 5.5 : 4.5 - (k % 3);
+          const nx = -dy, ny = dx; // tegak lurus arah jatuh
+          const ex = px + dx * L, ey = py + dy * L;
+          return <path key={k} d={`M ${px + nx * l} ${py + ny * l} Q ${px + dx * L * 0.55 + nx * l * 0.8} ${py + dy * L * 0.55 + ny * l * 0.8} ${ex} ${ey} Q ${px + dx * L * 0.5 - nx * l * 0.6} ${py + dy * L * 0.5 - ny * l * 0.6} ${px - nx * l} ${py - ny * l} Z`} fill={r} />;
+        })}
       </>
     );
   if (n === "ibu")

@@ -30,8 +30,10 @@ export const Wulan: React.FC<{
   x: number; y: number; s?: number; t: number; varian?: VarianWulan; pose?: PoseWulan;
   miring?: number; // sudut patah kepala (derajat, + = rebah ke bahu kanan layar)
   pendar?: number; // 0..1
-}> = ({ x, y, s = 1, t, varian = "gelap", pose = "berdiri", miring = 80, pendar = 1 }) => {
-  const w = WARNA[varian];
+  siluet?: boolean; // gaya siluet ala Kidung: badan hitam polos + tepi dingin, hanya wajah dan tangan pucat
+}> = ({ x, y, s = 1, t, varian = "gelap", pose = "berdiri", miring = 80, pendar = 1, siluet = false }) => {
+  const HITAM = "#0a0405";
+  const w = siluet ? { ...WARNA[varian], kebaya: HITAM, jarik: HITAM, motif: "transparent", kebayaTepi: "transparent" } : WARNA[varian];
   const duduk = pose === "duduk";
   const meraih = pose === "meraih";
   const ty = duduk ? 62 : -8; // duduk: badan turun; berdiri: melayang sedikit, kaki menjinjit
@@ -55,7 +57,7 @@ export const Wulan: React.FC<{
     const ar = Math.atan2(b[1] - siku[1], b[0] - siku[0]);
     return (
       <g>
-        <path d={`M ${siku[0]} ${siku[1]} L ${b[0]} ${b[1]}`} stroke={w.kulit} strokeWidth={6.5} strokeLinecap="round" fill="none" />
+        <path d={`M ${siku[0]} ${siku[1]} L ${b[0]} ${b[1]}`} stroke={siluet ? HITAM : w.kulit} strokeWidth={siluet ? 8 : 6.5} strokeLinecap="round" fill="none" />
         <path d={`M ${a[0]} ${a[1]} L ${siku[0]} ${siku[1]}`} stroke={w.kebaya} strokeWidth={12} strokeLinecap="round" fill="none" />
         <path d={`M ${siku[0] - 6} ${siku[1] + 2} l 4 6 l 4 -5 l 4 6`} stroke={w.kebaya} strokeWidth={3} fill="none" />
         {[-0.55, -0.22, 0.1, 0.42].map((d, k) => {
@@ -87,16 +89,17 @@ export const Wulan: React.FC<{
           <stop offset="1" stopColor={w.jarik} stopOpacity={0.35} />
         </linearGradient>
       </defs>
-      <ellipse cx={0} cy={-170 + ty} rx={180} ry={240} fill={`url(#wl-pendar-${varian})`} />
+      <ellipse cx={0} cy={-170 + ty} rx={180} ry={240} fill={`url(#wl-pendar-${varian})`} opacity={siluet ? 0.75 : 1} />
+      {siluet ? <circle cx={pusat[0]} cy={pusat[1]} r={70} fill={`url(#wl-pendar-${varian})`} /> : null}
       {duduk ? null : <ellipse cx={0} cy={4} rx={40} ry={6} fill="#000" opacity={0.35} />}
 
       {rambutBelakang}
 
       {/* kaki: menjinjit (berdiri, melayang) atau duduk tegak di kursi */}
       {duduk ? (
-        <path d={`M -16 -6 L -18 ${-92 + ty} M 16 -6 L 18 ${-92 + ty}`} stroke={w.kulit} strokeWidth={7} strokeLinecap="round" />
+        <path d={`M -16 -6 L -18 ${-92 + ty} M 16 -6 L 18 ${-92 + ty}`} stroke={siluet ? HITAM : w.kulit} strokeWidth={7} strokeLinecap="round" />
       ) : (
-        <path d={`M -10 ${-12 + ty} l -3 16 M 10 ${-12 + ty} l 3 16`} stroke={w.kulit} strokeWidth={5.5} strokeLinecap="round" />
+        <path d={`M -10 ${-12 + ty} l -3 16 M 10 ${-12 + ty} l 3 16`} stroke={siluet ? HITAM : w.kulit} strokeWidth={5.5} strokeLinecap="round" />
       )}
       {/* jarik, ujung sobek dan memudar */}
       {duduk ? (
@@ -138,10 +141,10 @@ export const Wulan: React.FC<{
         {/* mata: rongga gelap + bola mata putih + pupil kecil */}
         {[-8, 8].map((ex) => (
           <g key={ex}>
-            <ellipse cx={ex} cy={-2} rx={7.5} ry={6} fill="#26302b" opacity={0.75} />
-            <path d={`M ${ex - 6.4} -2 Q ${ex} -7.4 ${ex + 6.4} -2 Q ${ex} 3.4 ${ex - 6.4} -2 Z`} fill="#f4f6ee" />
-            <circle cx={ex + 0.4} cy={-2} r={1.05} fill="#000" />
-            <path d={`M ${ex - 5.6} -2 Q ${ex} 2.6 ${ex + 5.6} -2`} stroke="#8a2a22" strokeWidth={1.1} fill="none" opacity={0.85} />
+            <ellipse cx={ex} cy={-2} rx={7.5} ry={6} fill="#26302b" opacity={siluet ? 0.95 : 0.75} />
+            {siluet ? null : <path d={`M ${ex - 6.4} -2 Q ${ex} -7.4 ${ex + 6.4} -2 Q ${ex} 3.4 ${ex - 6.4} -2 Z`} fill="#f4f6ee" />}
+            <circle cx={ex + 0.4} cy={-2} r={siluet ? 1.3 : 1.05} fill={siluet ? "#e8fff2" : "#000"} />
+            <path d={`M ${ex - 5.6} -2 Q ${ex} 2.6 ${ex + 5.6} -2`} stroke="#8a2a22" strokeWidth={1.1} fill="none" opacity={siluet ? 0 : 0.85} />
           </g>
         ))}
         {/* hidung tipis, mulut setengah terbuka */}

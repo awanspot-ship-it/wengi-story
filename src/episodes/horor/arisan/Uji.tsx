@@ -28,7 +28,7 @@ const Tokoh: React.FC<{ d: Tok; t: number; siluet?: boolean }> = ({ d, t, siluet
   const s = skalaDi(d.y);
   if (d.hantu) {
     // Wulan: rig hantu tampak depan, varian 2 (badan gelap, wajah dan tangan pucat), duduk di kursi ketiga belas
-    return <Wulan x={d.x} y={d.y} s={s * 0.95} t={t} varian="gelap" pose="duduk" />;
+    return <Wulan x={d.x} y={d.y} s={s * 0.95} t={t} varian="gelap" pose="duduk" siluet={siluet} />;
   }
   const rimDari = (d.x < LAMPU.x ? 1 : -1) as 1 | -1;
   return (

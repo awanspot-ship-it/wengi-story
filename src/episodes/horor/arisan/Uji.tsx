@@ -24,7 +24,7 @@ const DUDUK: Pose = { duduk: 1, tangan: [44, -40], tangan2: [36, -36] };
 
 type Tok = { spek: Spek; x: number; y: number; arah: 1 | -1; pose?: Pose; mimik?: any; hantu?: boolean };
 
-const Tokoh: React.FC<{ d: Tok; t: number }> = ({ d, t }) => {
+const Tokoh: React.FC<{ d: Tok; t: number; siluet?: boolean }> = ({ d, t, siluet }) => {
   const s = skalaDi(d.y);
   if (d.hantu) {
     // Wulan: rig hantu tampak depan, varian 2 (badan gelap, wajah dan tangan pucat), duduk di kursi ketiga belas
@@ -34,7 +34,7 @@ const Tokoh: React.FC<{ d: Tok; t: number }> = ({ d, t }) => {
   return (
     <g>
       <ellipse cx={d.x + 8} cy={d.y + 4} rx={70 * s} ry={10 * s} fill="#000" opacity={0.55} />
-      <Orang spek={d.spek} pose={d.pose} mimik={d.mimik} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh={GELAP} redup={0.55} rim={RIM} rimDari={rimDari} rimTebal={3.4} volume={1} />
+      <Orang spek={d.spek} pose={d.pose} mimik={d.mimik} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh={siluet ? "#0a0405" : GELAP} redup={siluet ? 0.93 : 0.55} rim={siluet ? "#ff9a48" : RIM} rimDari={rimDari} rimTebal={siluet ? 1.8 : 3.4} volume={siluet ? 0 : 1} />
     </g>
   );
 };
@@ -51,34 +51,34 @@ const pemain = (wulan: boolean): Tok[] => {
   return arr;
 };
 
-const Dunia: React.FC<{ t: number; wulan: boolean; garis?: boolean; kocok?: number }> = ({ t, wulan, garis, kocok }) => {
+const Dunia: React.FC<{ t: number; wulan: boolean; garis?: boolean; kocok?: number; siluet?: boolean }> = ({ t, wulan, garis, kocok, siluet }) => {
   const tokoh = pemain(wulan);
   // urut menurut kedalaman: kursi dan tokoh digambar dari yang paling jauh
   const isi: { y: number; el: React.ReactNode }[] = [
     ...KURSI.map((k) => ({ y: k.y - 0.5, el: <Kursi key={`k${k.i}`} x={k.x} y={k.y} arah={k.arah} /> })),
     { y: LINGKAR.y - 6, el: <MejaGelas key="meja" t={t} kocok={kocok} /> },
     { y: DINGKLIK.y - 0.5, el: <rect key="dingklik" x={DINGKLIK.x - 30} y={DINGKLIK.y - 70 * skalaDi(DINGKLIK.y)} width={60} height={70 * skalaDi(DINGKLIK.y)} fill="#2a120c" /> },
-    ...tokoh.map((d, i) => ({ y: d.y, el: <Tokoh key={`t${i}`} d={d} t={t} /> })),
+    ...tokoh.map((d, i) => ({ y: d.y, el: <Tokoh key={`t${i}`} d={d} t={t} siluet={siluet} /> })),
   ].sort((a, b) => a.y - b.y);
   return (
     <g>
-      <RuangTamu t={t} />
+      <RuangTamu t={t} siluet={siluet} />
       {isi.map((o) => o.el)}
-      <DepanRuang />
+      <DepanRuang berat={siluet ? 0.95 : 0.85} />
       {garis ? <GarisBantu kaki={tokoh.map((d) => ({ x: d.x, y: d.y, nama: d.spek.nama }))} /> : null}
     </g>
   );
 };
 
 // kamera: pusat (cx, cy) di dunia, zoom z
-const Layar: React.FC<{ cx: number; cy: number; z: number; wulan?: boolean; garis?: boolean; utuh?: boolean; kocok?: number }> = ({ cx, cy, z, wulan = true, garis, utuh, kocok }) => {
+const Layar: React.FC<{ cx: number; cy: number; z: number; wulan?: boolean; garis?: boolean; utuh?: boolean; kocok?: number; siluet?: boolean }> = ({ cx, cy, z, wulan = true, garis, utuh, kocok, siluet }) => {
   const t = useCurrentFrame() / 30;
   const tr = utuh ? `translate(0 ${(1080 - DH * (1920 / DW)) / 2}) scale(${1920 / DW})` : `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <svg width={1920} height={1080} viewBox="0 0 1920 1080">
         <g transform={tr}>
-          <Dunia t={t} wulan={wulan} garis={garis} kocok={kocok} />
+          <Dunia t={t} wulan={wulan} garis={garis} kocok={kocok} siluet={siluet} />
         </g>
       </svg>
     </AbsoluteFill>
@@ -91,6 +91,8 @@ export const RootUjiArisan: React.FC = () => (
     <Composition id="UjiAMJ-Panorama" component={() => <Layar cx={0} cy={0} z={1} utuh />} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="UjiAMJ-PanoramaGaris" component={() => <Layar cx={0} cy={0} z={1} utuh garis />} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="UjiAMJ-Lingkaran" component={() => <Layar cx={1180} cy={600} z={1.15} kocok={1} />} durationInFrames={90} fps={30} width={1920} height={1080} />
+    <Composition id="UjiAMJ-LingkaranSiluet" component={() => <Layar cx={1180} cy={600} z={1.15} siluet />} durationInFrames={90} fps={30} width={1920} height={1080} />
+    <Composition id="UjiAMJ-WulanSiluet" component={() => <Layar cx={(KURSI13.x + DINGKLIK.x) / 2} cy={KURSI13.y - 190} z={2.2} siluet />} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="UjiAMJ-Wulan" component={() => <Layar cx={(KURSI13.x + DINGKLIK.x) / 2} cy={KURSI13.y - 190} z={2.6} />} durationInFrames={60} fps={30} width={1920} height={1080} />
   </>
 );

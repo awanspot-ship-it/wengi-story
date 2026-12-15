@@ -47,7 +47,7 @@ export const Kursi: React.FC<{ x: number; y: number; arah: 1 | -1; terang?: numb
   const dudukY = y - t * 0.27;
   const sandar = y - t * 0.6;
   const lebar = t * 0.2;
-  const kayu = terang ? "#5a2c18" : "#2a120c";
+  const kayu = terang ? "#5a2c18" : "#160806";
   const tepi = "#c86a32";
   const bx = x - arah * lebar * 0.55; // sandaran di belakang punggung
   return (
@@ -139,7 +139,7 @@ const PintuKamarRatmi: React.FC<{ bukaCahaya?: number }> = ({ bukaCahaya = 0 }) 
   </g>
 );
 
-export const RuangTamu: React.FC<{ t: number; lampu?: number }> = ({ t, lampu = 1 }) => {
+export const RuangTamu: React.FC<{ t: number; lampu?: number; siluet?: boolean }> = ({ t, lampu = 1, siluet = false }) => {
   const kedip = (0.95 + 0.05 * Math.sin(t * 11) * Math.sin(t * 4.7)) * lampu;
   return (
     <g>
@@ -159,8 +159,9 @@ export const RuangTamu: React.FC<{ t: number; lampu?: number }> = ({ t, lampu = 
       {/* dinding belakang (plester) + lambris kayu */}
       <rect x={0} y={0} width={DW} height={KAKI_DINDING} fill="url(#rt-dinding)" opacity={0.35 + 0.65 * kedip} />
       <rect x={0} y={0} width={DW} height={KAKI_DINDING} fill="#0c0406" opacity={0.65 * (1 - kedip)} />
+      {siluet ? <rect x={0} y={0} width={DW} height={KAKI_DINDING} fill="#0a0304" opacity={0.45} /> : null}
       {/* motif tipis wallpaper */}
-      {Array.from({ length: 34 }, (_, i) =>
+      {!siluet && Array.from({ length: 34 }, (_, i) =>
         Array.from({ length: 6 }, (_, k) => (
           <path key={`${i}-${k}`} d={`M ${i * 76 + (k % 2) * 38} ${40 + k * 72} l 8 14 l -8 14 l -8 -14 Z`} fill="#000" opacity={0.08} />
         ))
@@ -186,20 +187,27 @@ export const RuangTamu: React.FC<{ t: number; lampu?: number }> = ({ t, lampu = 
       <line x1={LAMPU.x} y1={0} x2={LAMPU.x} y2={LAMPU.y - 18} stroke="#120604" strokeWidth={3} />
       <path d={`M ${LAMPU.x - 34} ${LAMPU.y - 8} L ${LAMPU.x + 34} ${LAMPU.y - 8} L ${LAMPU.x + 18} ${LAMPU.y - 30} L ${LAMPU.x - 18} ${LAMPU.y - 30} Z`} fill="#1a0a06" />
       <Pendar id="rt-lampu" x={LAMPU.x} y={LAMPU.y} r={520} warna="#ffbf5a" op={0.32 * kedip} />
+      {siluet ? (
+        <>
+          {/* kerucut cahaya bohlam + kabut hangat di belakang lingkaran (cahaya dari belakang tokoh) */}
+          <path d={`M ${LAMPU.x - 14} ${LAMPU.y} L ${LAMPU.x - 520} ${LINGKAR.y + 40} L ${LAMPU.x + 520} ${LINGKAR.y + 40} L ${LAMPU.x + 14} ${LAMPU.y} Z`} fill="#ffb060" opacity={0.07 * kedip} />
+          <Pendar id="rt-kabut" x={LAMPU.x} y={LINGKAR.y - 160} r={900} warna="#e07a30" op={0.35 * kedip} />
+        </>
+      ) : null}
       <circle cx={LAMPU.x} cy={LAMPU.y} r={13} fill="#fff1c8" opacity={kedip} />
     </g>
   );
 };
 
 // Lapis depan gelap: tepi lemari ruang tamu (tempat Sekar bersembunyi, adegan 13) + vinyet
-export const DepanRuang: React.FC = () => (
+export const DepanRuang: React.FC<{ berat?: number }> = ({ berat = 0.85 }) => (
   <g>
     <rect x={0} y={120} width={150} height={DH - 120} fill="#050203" />
     <rect x={150} y={120} width={6} height={DH - 120} fill="#ff9a50" opacity={0.18} />
     <defs>
       <radialGradient id="rt-vinyet" gradientUnits="userSpaceOnUse" cx={LAMPU.x} cy={LINGKAR.y - 200} r={1500}>
         <stop offset="0.45" stopColor="#000" stopOpacity={0} />
-        <stop offset="1" stopColor="#000" stopOpacity={0.85} />
+        <stop offset="1" stopColor="#000" stopOpacity={berat} />
       </radialGradient>
     </defs>
     <rect x={0} y={0} width={DW} height={DH} fill="url(#rt-vinyet)" />

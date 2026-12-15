@@ -7,6 +7,7 @@ dist
 out/*
 !out/panggilan-ketiga/
 !out/penglaris/
+!out/arisan-malam-jumat/
 
 .claude/settings.local.json
 coldframe-bundle

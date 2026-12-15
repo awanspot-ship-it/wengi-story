@@ -3,7 +3,7 @@ import { AbsoluteFill, Composition, useCurrentFrame } from "remotion";
 import { Orang } from "./tokoh";
 import type { Pose, Spek } from "./tokoh";
 import { M } from "./wajah";
-import { WulanLembarCompositions } from "./wulan";
+import { Wulan, WulanLembarCompositions } from "./wulan";
 import { DepanRuang, DH, DINGKLIK, DW, GarisBantu, Kursi, KURSI, KURSI13, LAMPU, LINGKAR, MejaGelas, RuangTamu, skalaDi } from "./latar";
 
 // Uji Visual Arisan Malam Jumat (Mode 2): latar ruang tamu panorama + rig, sebelum ada shot.md dan rekaman.
@@ -14,6 +14,7 @@ export const BAGAS: Spek = { nama: "bagas", tinggi: 1.04, badan: 1.02, bungkuk: 
 export const RATMI: Spek = { nama: "ratmi", tinggi: 0.93, badan: 1.12, bungkuk: 2, kepala: 1.12, perut: 0.6, perempuan: true, kulit: "#b5805c", rambut: "#141010", atasan: "#7a1e24", bawahan: "#4a2a1a", motif: "#d4a24a", bawah: "jarik", lengan: "panjang", wajah: { tua: true, lentik: true, tebalAlis: 1.8, bibir: "#8a3a34" } };
 export const DARSIH: Spek = { nama: "darsih", tinggi: 0.94, badan: 0.9, bungkuk: 0, kepala: 1.1, perempuan: true, kulit: "#a8744f", rambut: "#1a1210", atasan: "#b08a3a", bawahan: "#3a2a22", motif: "#e0c070", bawah: "jarik", lengan: "panjang", wajah: { cekung: true, tebalAlis: 1.6 } };
 export const ENDANG: Spek = { nama: "endang", tinggi: 0.9, badan: 1.1, bungkuk: 4, kepala: 1.12, perempuan: true, kulit: "#a87250", rambut: "#1d1210", atasan: "#6a4a32", bawahan: "#3e2a1e", bawah: "rok", lengan: "panjang", wajah: { tebalAlis: 1.8 } };
+// Spek profil lama Wulan, hanya dipakai sebagai pengisi tipe; wujudnya digambar rig hantu `Wulan` (wulan.tsx).
 export const WULAN: Spek = { nama: "wulan", tinggi: 0.95, badan: 0.82, bungkuk: 0, kepala: 1.14, perempuan: true, kulit: "#cfd9d2", rambut: "#0c1210", atasan: "#a9c8b0", bawahan: "#8fae98", motif: "#e2f2e6", bawah: "jarik", lengan: "panjang", wajah: { cekung: true, lentik: true, tebalAlis: 1.4, bibir: "#7a8c84" } };
 const IBU = (atasan: string, motif: string): Spek => ({ nama: "ibu", tinggi: 0.92, badan: 1.02, bungkuk: 2, kepala: 1.1, perempuan: true, kulit: "#a8744f", rambut: "#161010", atasan, bawahan: "#3a241a", motif, bawah: "jarik", lengan: "panjang", wajah: { tebalAlis: 1.8 } });
 
@@ -26,19 +27,8 @@ type Tok = { spek: Spek; x: number; y: number; arah: 1 | -1; pose?: Pose; mimik?
 const Tokoh: React.FC<{ d: Tok; t: number }> = ({ d, t }) => {
   const s = skalaDi(d.y);
   if (d.hantu) {
-    // Wulan: pucat, sedikit bercahaya, tanpa redup; kepala rebah patah ke bahu
-    return (
-      <g>
-        <defs>
-          <radialGradient id="wulan-pendar">
-            <stop offset="0" stopColor="#bfe8d0" stopOpacity={0.35} />
-            <stop offset="1" stopColor="#bfe8d0" stopOpacity={0} />
-          </radialGradient>
-        </defs>
-        <ellipse cx={d.x} cy={d.y - 150 * s} rx={170 * s} ry={230 * s} fill="url(#wulan-pendar)" />
-        <Orang spek={d.spek} pose={d.pose} mimik={d.mimik} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh={GELAP} redup={0} rim="#d8fff0" rimDari={d.arah} rimTebal={3} volume={1} />
-      </g>
-    );
+    // Wulan: rig hantu tampak depan, varian 2 (badan gelap, wajah dan tangan pucat), duduk di kursi ketiga belas
+    return <Wulan x={d.x} y={d.y} s={s * 0.95} t={t} varian="gelap" pose="duduk" />;
   }
   const rimDari = (d.x < LAMPU.x ? 1 : -1) as 1 | -1;
   return (
@@ -57,7 +47,7 @@ const pemain = (wulan: boolean): Tok[] => {
     return { spek, x: k.x + k.arah * 6, y: k.y, arah: k.arah, pose: DUDUK, mimik: i === 8 ? M.takut : i === 11 ? M.ramah : M.tenang };
   });
   arr.push({ spek: SEKAR, x: DINGKLIK.x, y: DINGKLIK.y, arah: -1, pose: { duduk: 0.75, tangan: [40, -20], tangan2: [30, -18], kepala: -6 }, mimik: M.takut });
-  if (wulan) arr.push({ spek: WULAN, x: KURSI13.x + KURSI13.arah * 6, y: KURSI13.y, arah: KURSI13.arah, pose: { ...DUDUK, kepala: 78, tangan: [40, -30], tangan2: [30, -26] }, mimik: { mata: 1.5, alis: 0.4, buka: 0.55, senyum: -1 }, hantu: true });
+  if (wulan) arr.push({ spek: WULAN, x: KURSI13.x, y: KURSI13.y, arah: KURSI13.arah, pose: { ...DUDUK, kepala: 78, tangan: [40, -30], tangan2: [30, -26] }, mimik: { mata: 1.5, alis: 0.4, buka: 0.55, senyum: -1 }, hantu: true });
   return arr;
 };
 

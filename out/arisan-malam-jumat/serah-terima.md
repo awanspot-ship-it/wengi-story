@@ -2,6 +2,15 @@
 
 Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah dicek / BELUM dicek.
 
+## Visual
+
+**16 Des, Visual: latar ruang tamu (Mode 2) + rig, hantu Wulan disetujui.** Untuk: user, Penulis.
+- **Keputusan user:** wujud Wulan = **varian 2** (badan gelap, wajah dan tangan pucat; user: "Varian 2"). Rig manusia profil untuk Wulan ditolak ("wujud wulan kaya gitu kamu tanya lanjut?"): hantu memakai rig khusus tampak depan (`src/episodes/horor/arisan/wulan.tsx`, varian bawaan `gelap`).
+- **Berkas:** `src/episodes/horor/arisan/` (`latar.tsx` ruang tamu panorama 2546x1080, `tokoh.tsx`/`wajah.tsx` salinan rig Penglaris + rambut tokoh baru, `wulan.tsx`, `Uji.tsx` komposisi `UjiAMJ-*`).
+- **Sudah dicek:** `tsc`; still `UjiAMJ-Panorama`, `-Lingkaran`, `-Wulan`, `-WulanLembar`, `-WulanDekat`.
+- **BELUM dicek:** gerak (patah-patah, kepala berputar ke Sekar), kursi ketiga belas tertutup badan Wulan, ibu-ibu masih satu bentuk, latar lain (L1, L3-L6) belum dibuat.
+- **Butuh dari Penulis:** `shot.md` (framing per kalimat) sebelum adegan dirakit.
+
 ## Penulis
 
 **16 Des, Penulis: naskah beku, silakan buat halaman rekam.** Untuk: **Suara**.

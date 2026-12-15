@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Composition, useCurrentFrame } from "remotion";
 
-// Rig hantu Wulan, TAMPAK DEPAN (seperti hantu Sinden/Laras), bukan rig manusia profil.
+// Rig hantu Wulan, TAMPAK DEPAN. Varian bawaan "gelap" = pilihan user 16 Des ("Varian 2").
+// (seperti hantu Sinden/Laras), bukan rig manusia profil.
 // Titik asal = di antara kaki. Tinggi berdiri ±330 pada s = 1.
 // Ciri: leher patah, kepala rebah ±80° ke bahu kanan; rambut basah menggantung mengikuti gravitasi; lengan terlalu panjang.
 
@@ -29,7 +30,7 @@ export const Wulan: React.FC<{
   x: number; y: number; s?: number; t: number; varian?: VarianWulan; pose?: PoseWulan;
   miring?: number; // sudut patah kepala (derajat, + = rebah ke bahu kanan layar)
   pendar?: number; // 0..1
-}> = ({ x, y, s = 1, t, varian = "pucat", pose = "berdiri", miring = 80, pendar = 1 }) => {
+}> = ({ x, y, s = 1, t, varian = "gelap", pose = "berdiri", miring = 80, pendar = 1 }) => {
   const w = WARNA[varian];
   const duduk = pose === "duduk";
   const meraih = pose === "meraih";
@@ -45,8 +46,9 @@ export const Wulan: React.FC<{
     const [rx, ry] = putar(lx, ly, sudut + g);
     return [pusat[0] + rx, pusat[1] + ry];
   };
-  const tangKanan: [number, number] = meraih ? [170, -236 + ty] : [46, -66 + ty];
-  const tangKiri: [number, number] = [-42, -58 + ty];
+  // duduk: lengan yang terlalu panjang menjuntai sampai jari menyentuh lantai
+  const tangKanan: [number, number] = meraih ? [170, -236 + ty] : duduk ? [50, -26] : [46, -66 + ty];
+  const tangKiri: [number, number] = duduk ? [-46, -24] : [-42, -58 + ty];
 
   const Lengan: React.FC<{ a: [number, number]; b: [number, number]; sisi: 1 | -1 }> = ({ a, b, sisi }) => {
     const siku: [number, number] = [(a[0] + b[0]) / 2 + sisi * (meraih && sisi === 1 ? 0 : 7), (a[1] + b[1]) / 2 - (meraih && sisi === 1 ? 14 : 0)];

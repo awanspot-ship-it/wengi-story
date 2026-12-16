@@ -1,0 +1,16 @@
+Arisan Malam Jumat: BU_DARSIH
+Voice: Pulcherrima (cadangan: Laomedeia). Satu pembicara. Simpan sebagai AM_BU_DARSIH.wav
+
+=== GAYA ===
+Bu Darsih, a 50-year-old arisan treasurer. VOICE IDENTITY: a sharp, flat, slightly nasal female voice, curt and emotionless, every word clipped. Speak Indonesian with an everyday urban Javanese accent. Not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Sekar = SE-kar; Bagas = BA-gas; Ratmi = RAT-mi; Haryo = HAR-yo; Kliwon = KLI-won; Pon = 'pon' (one syllable).
+
+=== TEKS ===
+<curt> Jangan dihitung.
+<long pause>
+<flat> Pak Haryo. Selasa Kliwon.
+<long pause>
+<flat> Sekar Ayu. Rabu Pon.
+<long pause>
+<flat> Arisannya tetap jalan Mas Bagas.
+<long pause>
+<flat> Kursi Bu Ratmi harus diisi.

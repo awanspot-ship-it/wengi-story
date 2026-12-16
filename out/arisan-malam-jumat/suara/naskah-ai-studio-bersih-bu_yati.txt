@@ -1,0 +1,18 @@
+Arisan Malam Jumat: BU_YATI
+Voice: Gacrux (cadangan: Erinome). Satu pembicara. Simpan sebagai AM_BU_YATI.wav
+
+=== GAYA ===
+Bu Yati, a 60-year-old village stall owner who lost her son. VOICE IDENTITY: an old, hoarse, gravelly female voice, blunt and plain-spoken, slow and heavy; it cracks once on her son's name. Speak Indonesian with a thick village Central Javanese accent. Not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Ratmi = RAT-mi; Rio = RI-o.
+
+=== TEKS ===
+<suspicious> Kamu mantunya Ratmi to?
+<long pause>
+<serious> Pas arisan kemarin kamu didudukkan di mana?
+<long pause>
+<breaking> Anakku Rio. Empat tahun lalu. Aku sendiri yang nulis namanya.
+<long pause>
+<heavy> Punya penjemput. Orang terakhir yang dijemput dari keluarga itu.
+<long pause>
+<low, firm> Isinya cuma kelihatan kalau namamu sudah di gelas.
+<long pause>
+<low, firm> Atau kalau dia manggil namamu.

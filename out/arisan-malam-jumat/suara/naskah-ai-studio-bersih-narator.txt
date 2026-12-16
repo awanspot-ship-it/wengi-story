@@ -1,0 +1,209 @@
+Arisan Malam Jumat: NARATOR
+Voice: Leda (cadangan: Zephyr). Satu pembicara. Simpan sebagai AM_NARATOR.wav
+
+=== GAYA ===
+A young female narrator in her mid 20s telling a horror story about a deadly neighbourhood arisan. VOICE IDENTITY: a young, clear, warm female voice with a slightly low register, like a young woman telling a ghost story to friends at night; calm, intimate, quietly ominous, never girlish. Not a news reader and not a movie trailer. PACE: a steady, engaging storytelling pace of about 125 words per minute; keep moving, short natural pauses at full stops, a longer pause only where <long pause> is written. Read the opening rules ('Kalau kamu... jangan...') directly to the listener, low and pressing. Speak standard Indonesian with a neutral accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Sekar = SE-kar; Bagas = BA-gas; Ratmi = RAT-mi; Darsih = DAR-sih; Endang = EN-dang; Yati = YA-ti; Wulan = WU-lan; Haryo = HAR-yo; Kliwon = KLI-won; Pon = 'pon' (one syllable); weton = WE-ton; selapan = se-LA-pan; dingklik = DING-klik; Kenanga = ke-NA-nga.
+
+=== TEKS ===
+<calm, pressing> Kalau kamu diajak arisan oleh ibu-ibu yang semuanya mendadak kaya jangan pernah menyerahkan wetonmu.
+<calm, pressing> Kalau di lingkaran arisan itu ada satu kursi kosong jangan duduk di sebelahnya.
+<low> Dan kalau gelas kocokan sudah berbunyi jangan hitung kursinya.
+<low, slow> Karena di arisan itu yang dikocok bukan uang.
+<flat, cold> Dua belas ibu ikut arisan itu.
+<flat, cold> Dalam lima tahun dua belas orang dari keluarga mereka dikubur.
+<quiet> Ini cerita tentang orang yang ketiga belas.
+<storytelling> Sekar Ayu berumur dua puluh tujuh tahun ketika ia pindah ke kompleks Griya Kenanga.
+<storytelling> Bukan karena ingin. Suaminya Bagas baru saja kehilangan pekerjaan di pabrik.
+<storytelling> Utang resepsi pernikahan mereka masih tiga puluh juta atas nama Sekar.
+<storytelling> Satu-satunya tempat yang tersisa adalah rumah ibu Bagas.
+<storytelling> Motor mereka melaju pelan di jalan kompleks yang terlalu rapi.
+<storytelling> Rumah-rumahnya baru dicat. Jok mobil di garasi masih terbungkus plastik.
+<lower> Tetapi di banyak pagar terikat bendera kuning yang sudah pudar.
+<quiet> Sekar menghitungnya tanpa sadar. Satu dua empat tujuh.
+<quiet> Hampir semuanya di rumah yang paling mewah.
+<storytelling> Di ujung jalan berdiri rumah yang paling besar. Rumah Bu Ratmi.
+<warm> Bu Ratmi menyambut mereka dengan kebaya marun pelukan dan bau minyak cendana.
+<storytelling> Gelang emas di tangannya berdenting setiap kali ia menepuk punggung Sekar.
+<storytelling> Ruang tamunya luas. Kursi-kursi kayu berjajar melingkar rapi seperti menunggu tamu.
+<quiet> Di dinding ada satu paku yang kosong.
+<quiet> Bekas bingkai foto masih tercetak lebih terang di catnya.
+<storytelling> Malam itu Sekar membawa tas ke kamar di lantai atas.
+<quicker> Di anak tangga ketujuh kakinya tersandung.
+<quiet> Kayunya lebih muda dari anak tangga yang lain. Seperti baru diganti.
+<storytelling> Sebelum tidur Bu Ratmi mengetuk pintu kamar mereka.
+<storytelling> Sekar tidak berpikir dua kali.
+<quiet> Bu Ratmi tersenyum lalu mencatatnya di buku kecil bersampul batik.
+<low> Itulah pantangan pertama yang Sekar langgar.
+<long pause>
+<storytelling> Tiga hari kemudian malam Jumat Kliwon rumah itu penuh.
+<storytelling> Dua belas ibu datang dengan kebaya terbaik dan gelang emas bertumpuk.
+<storytelling> Arisan Kenanga. Arisan yang didirikan Bu Ratmi lima tahun lalu.
+<storytelling> Sekar membantu menyajikan teh sampai Bu Ratmi menarik tangannya.
+<quiet> Sekar disuruh duduk di dingklik kecil di antara kursi Bu Ratmi dan satu kursi yang kosong.
+<low> Sekar duduk. Pantangan kedua.
+<storytelling> Di tengah lingkaran ada sebuah gelas kaca bertutup kain hijau.
+<quiet> Di dalamnya gulungan kertas cokelat. Sebagian diikat benang putih. Sebagian diikat benang merah.
+<tense> Bu Ratmi mengangkat gelas itu dan mengocoknya. Kertas-kertas di dalamnya bergemerisik di kaca.
+<slow> Sambil menunggu Sekar menghitung kursi tanpa sadar. Sebelas. Dua belas.
+<low> Dua belas ibu. Tetapi kursinya tiga belas.
+<low> Bu Darsih bendahara arisan menatapnya dari balik kacamata. Pantangan ketiga.
+<tense> Gelas itu terus berguncang.
+<tense> Satu gulungan jatuh ke pangkuan Bu Darsih. Benangnya merah.
+<quiet> Ruangan mendadak sunyi.
+<low> Itu nama suami Bu Endang.
+<tense> Wajah Bu Endang pucat. Tangannya mencengkeram tas di pangkuannya.
+<cold> Lalu satu per satu ibu-ibu yang lain bertepuk tangan.
+<cold> Pelan. Rapi. Seperti merayakan sesuatu.
+<quicker> Lampu ruang tamu berkedip.
+<tense> Dalam sekejap gelap itu mata Sekar jatuh pada kursi ketiga belas. Kursi di sebelahnya.
+<low, slow> Seorang perempuan berkebaya hijau pucat duduk di sana.
+<low, slow> Kepalanya rebah ke bahu kanan seperti lehernya tidak lagi menopang apa pun.
+<quicker> Lampu menyala. Kursi itu kosong lagi.
+<quiet> Tidak ada satu ibu pun yang menoleh ke sana.
+<long pause>
+<quiet> Malam berikutnya tepat pukul dua belas Sekar terbangun.
+<quiet> Dari lantai bawah dari kamar Bu Ratmi terdengar bunyi yang ia kenal.
+<low> Kertas bergemerisik di dalam kaca. Seperti gelas kocokan yang sedang diguncang.
+<storytelling> Bunyi itu datang lagi malam berikutnya. Dan malam berikutnya lagi.
+<quiet> Selalu pukul dua belas. Selalu dari kamar yang sama.
+<low> Padahal gelas itu dikunci Bu Ratmi di dalam lemari.
+<tense> Pada malam ketujuh bunyinya paling keras. Lalu berhenti begitu saja.
+<quiet> Di kejauhan sebuah sirene meraung.
+<long pause>
+<flat> Pak Haryo meninggal malam itu. Motornya menabrak tiang listrik di jalan yang lurus dan kosong.
+<storytelling> Pagi harinya ia dimakamkan di makam kompleks di balik rumpun bambu.
+<quiet> Sekar berdiri di belakang para pelayat. Matanya membaca nisan-nisan di sekitarnya.
+<quiet> Nisan-nisan baru. Berderet rapi seperti ditanam berurutan.
+<counting> Ia memotret tanggal-tanggalnya lalu menghitung selisihnya di ponsel.
+<low> Selisihnya selalu kelipatan tiga puluh lima hari. Selapan.
+<quiet> Di seberang liang Bu Endang menatap Sekar. Lama. Terlalu lama.
+<cold> Bu Ratmi merangkul Bu Endang dan mengelus punggungnya. Gelangnya berdenting.
+<low> Sore itu dari bawah pintu kamar Bu Ratmi tercium bau kertas terbakar.
+<long pause>
+<storytelling> Malam itu Sekar mencari mukena di laci lemari kamar mereka.
+<quiet> Di bawah tumpukan kain tangannya menyentuh sebuah bingkai foto.
+<quiet> Foto pernikahan. Ukurannya pas dengan bekas di dinding ruang tamu. Mempelai prianya Bagas.
+<low> Mempelai wanitanya bukan Sekar. Perempuan itu memakai kebaya hijau pucat.
+<tense> Sekar mengenali kebaya itu. Ia pernah melihatnya di kursi ketiga belas.
+<quiet> Bagas diam lama sebelum menjawab.
+<quiet> Bagas tidak menjawab. Ia hanya menoleh ke pintu ke arah tangga di baliknya.
+<low> Sekar teringat kayu yang lebih muda itu. Teringat kakinya yang tersandung.
+<quiet> Malam itu ia tidak berani turun untuk minum.
+<long pause>
+<storytelling> Di depan gerbang kompleks ada warung kecil yang selalu sepi.
+<storytelling> Pemiliknya Bu Yati. Kata orang dulu ia juga pernah kaya.
+<quiet> Sekar membeli gula. Bu Yati tidak langsung memberikan kembaliannya.
+<quiet> Bu Yati memejamkan mata. Lalu ia bercerita.
+<storytelling> Lima tahun lalu ia ikut mendirikan Arisan Kenanga.
+<storytelling> Setiap selapan setiap anggota memasukkan satu gulungan ke dalam gelas.
+<storytelling> Benang putih berarti kosong. Arisan uang biasa.
+<low> Benang merah berisi nama dan weton satu anggota keluarga.
+<low> Kalau yang keluar benang merah pemilik nama itu dijemput dalam tujuh malam.
+<cold> Dan semua anggota kebagian rezeki. Tidak ada yang tahu bagaimana gelas itu memilih.
+<quiet> Sesudah itu Bu Yati keluar dari arisan. Toko kainnya bangkrut dalam setahun.
+<quiet> Sekar menceritakan perempuan berkebaya hijau itu.
+<quiet> Wajah Bu Yati berubah.
+<low> Bungkusan gula di tangan Sekar terjatuh ke tanah.
+<long pause>
+<storytelling> Dua malam kemudian Sekar diam-diam mendatangi rumah Bu Endang.
+<quiet> Bendera kuning masih terikat di pagarnya.
+<quiet> Bu Endang membuka pintu sebelum Sekar sempat mengetuk seolah sudah menunggu.
+<storytelling> Ia menyerahkan sebuah buku bersampul batik. Buku catatan arisan. Tahun ini Bu Endang yang memegangnya.
+<quiet> Di dalamnya ada tanggal arisan nama weton dan siapa yang menulis setiap gulungan bertali merah.
+<low> Setiap nama bertanggal tujuh hari sesudah arisan. Sama dengan tanggal di nisan-nisan itu.
+<low> Tiga tahun lalu satu nama ditulis dengan tulisan tangan yang rapi dan miring. Wulan Sari.
+<cold> Tulisan tangan Bu Ratmi.
+<quiet> Halaman terakhir buku itu robek separuh.
+<quiet> Sekar tidak menjawab. Bu Endang menutup pintu pelan-pelan.
+<long pause>
+<storytelling> Hari-hari berikutnya Sekar membujuk Bagas untuk pergi.
+<quiet> Bagas tidak pernah mau membaca buku itu sampai habis.
+<low> Lemari Bu Ratmi selalu terkunci. Kuncinya tergantung di lehernya bahkan saat ia tidur.
+<quiet> Sekali Sekar mencoba membuka lemari itu dengan jepit rambut. Gagal.
+<low> Tetapi lewat pintu yang terbuka ia sempat melihat Bu Ratmi memasukkan sesuatu ke kotak kayu kecil di dalam lemari.
+<low> Dan setiap kali lampu ruang tamu padam kursi ketiga belas tidak pernah kosong.
+<quiet> Di kalender dapur Sekar mencoret hari satu per satu.
+<low> Sampai yang tersisa hanya satu lingkaran merah. Jumat Kliwon.
+<long pause>
+<firm> Malam itu Sekar menolak ikut arisan.
+<low> Tetapi Bu Ratmi menggenggam tangannya dan tidak melepaskannya.
+<quiet> Ia didudukkan di dingklik yang sama.
+<low> Kali ini kursi di sebelahnya tidak kosong.
+<low, slow> Wulan duduk di sana dengan kepala rebah ke bahu. Diam. Sangat dekat.
+<quiet> Sekar bisa mencium bau tanah dari kebayanya.
+<cold> Dua belas ibu tersenyum. Tidak satu pun melihat ke kursi itu.
+<tense> Bu Ratmi mengocok gelas. Gemerisiknya terdengar lebih lama dari biasanya.
+<tense> Satu gulungan jatuh. Benangnya merah.
+<slow> Bu Darsih membukanya membacanya lalu mengangkat wajah ke arah Sekar.
+<cold> Tepuk tangan pelan memenuhi ruangan.
+<cold> Bu Ratmi menutup mulutnya dengan kipas. Bahunya berguncang seperti menangis.
+<low> Di sebelah Sekar terdengar bunyi tulang bergeser.
+<low, slow> Kepala Wulan berputar pelan patah-patah sampai wajahnya menghadap Sekar.
+<heavy> Hitungan tujuh malam dimulai.
+<long pause>
+<low> Malam pertama Wulan berdiri di halaman di bawah lampu jalan menghadap jendela kamar Sekar.
+<low> Malam kedua ia sudah di teras. Tepat pukul dua belas gelas kocokan berbunyi dari kamar Bu Ratmi.
+<quiet> Malam ketiga Sekar turun untuk memastikan pintu depan terkunci.
+<tense> Wulan sudah di ruang tamu. Duduk di kursi ketiga belas.
+<low> Suara itu tidak memanggil Sekar.
+<tense> Di puncak tangga Bagas berdiri membeku. Untuk pertama kalinya ia juga melihatnya.
+<heavy> Malam itu Bagas membaca buku catatan itu sampai halaman terakhir.
+<long pause>
+<storytelling> Pagi harinya Bagas meletakkan buku itu di meja makan di depan ibunya.
+<cold> Bu Ratmi tidak menyangkal. Ia hanya menuang teh pelan sampai penuh.
+<low> Bu Ratmi masuk ke kamarnya dan memutar kunci dua kali.
+<quiet> Bagas menatap Sekar. Untuk pertama kalinya sejak menikah ia tidak menunduk.
+<long pause>
+<quiet> Malam itu Bu Endang mengetuk pintu belakang.
+<quiet> Ia menyerahkan secarik kertas terlipat. Separuh halaman terakhir buku catatan itu.
+<low> Tulisan Bu Ratmi lima tahun lalu ketika perjanjian itu dibuat.
+<slow, clear> Gulungan yang kembali ke genggaman penulisnya sebelum malam ketujuh habis memindahkan jemputan kepada penulisnya.
+<quiet> Bu Endang tidak sanggup menyelesaikan kalimatnya. Ia memilih hidup.
+<low> Malam keempat Wulan berdiri di kaki tangga.
+<low> Malam kelima ia di anak tangga ketiga. Setiap kali ia naik terdengar bunyi tulang bergeser.
+<tense> Sekar membuka pintu kamar sedikit. Wulan menengadah kepalanya masih miring.
+<low> Malam keenam ia sudah di anak tangga kelima.
+<long pause>
+<tense> Malam ketujuh. Pukul setengah dua belas.
+<low> Wulan berdiri di anak tangga keenam menghadap pintu kamar di atas.
+<tense> Tetapi Sekar tidak ada di kamar itu.
+<tense> Ia bersembunyi di lantai bawah di balik lemari ruang tamu.
+<quicker> Bagas melangkah ke tengah ruang tamu lalu menjatuhkan tubuhnya ke lantai.
+<quicker> Bu Ratmi berlari keluar dari kamarnya dan memeluk kepala anaknya.
+<quiet, tense> Tangan Bagas meraba leher ibunya. Tali kunci itu putus tanpa suara.
+<quicker> Kunci kecil itu meluncur di lantai ke balik lemari ke tangan Sekar.
+<quicker> Sekar menyelinap ke kamar Bu Ratmi. Kotak kayu itu ada di dalam lemari.
+<low> Di dalamnya satu gulungan bertali merah. Sekar Ayu Rabu Pon. Tulisannya rapi dan miring.
+<low> Dari arah tangga bunyi tulang itu berhenti.
+<tense> Wulan berbalik. Ia tidak lagi naik. Ia turun.
+<slow> Satu anak tangga. Satu lagi. Mengikuti Sekar.
+<quicker> Sekar berlari ke ruang tamu. Bu Ratmi masih berlutut satu tangannya terbuka di lantai.
+<tense> Sekar meletakkan gulungan itu di telapak tangan Bu Ratmi lalu menekan jari-jarinya sampai tergenggam.
+<slow> Bu Ratmi membuka tangannya. Ia membaca tulisannya sendiri.
+<quicker> Ia melemparkan gulungan itu. Terlambat. Gulungan itu sudah pernah ia genggam.
+<tense> Dari dalam kamarnya gelas kocokan berguncang sendiri. Keras sekali.
+<low, slow> Wulan berhenti di depan Sekar. Lalu kepalanya berputar patah-patah ke arah Bu Ratmi.
+<long pause>
+<quicker> Bu Ratmi bangkit dan berlari. Ke atas satu-satunya arah yang tidak dihalangi Wulan.
+<slow> Wulan tidak berlari. Ia hanya naik. Satu anak tangga satu bunyi tulang.
+<quicker> Di anak tangga ketujuh kaki Bu Ratmi tergelincir.
+<low> Bunyinya hanya sekali.
+<quiet> Pagi harinya tangga itu kosong. Wulan tidak pernah terlihat lagi.
+<heavy> Bagas menutup mata ibunya dengan tangan yang semalam memutus tali kunci itu.
+<quiet> Sesudah pemakaman toko bangunan Bu Ratmi sepi. Penagih utang datang dua kali seminggu.
+<low> Bagas mulai pulang larut. Buku bersampul batik itu tidak pernah lagi dikembalikan kepada Bu Endang.
+<long pause>
+<quiet> Selapan kemudian. Malam Jumat Kliwon.
+<low> Seseorang mengetuk pintu depan. Tiga kali.
+<cold> Di teras berdiri Bu Darsih dan ibu-ibu arisan di belakangnya. Gelang mereka berdenting.
+<quiet> Sekar ingin menutup pintu. Tetapi Bagas sudah melangkah ke depan lalu menoleh kepadanya.
+<low> Di ruang tamu tiga belas kursi sudah melingkar.
+<low, slow> Di kursi ketiga belas seseorang sudah duduk. Berkebaya marun sanggulnya rapi.
+<low, slow> Kepalanya rebah ke bahu kanan.
+<low> Sekar bisa melihatnya. Artinya namanya sudah ada di gelas.
+<quiet> Bu Darsih menyodorkan gelas kocokan kepada Bagas.
+<low> Bagas mengeluarkan satu gulungan bertali merah dari saku kemejanya lalu memasukkannya ke dalam gelas.
+<low> Sebelum tutup kainnya dipasang Sekar sempat membaca namanya sendiri. Tulisan suaminya.
+<low, slow> Sekar tahu caranya. Gulungan itu hanya perlu kembali ke genggaman Bagas.
+<low> Ia menatap tangan suaminya. Lama.
+<flat> Kisah ini fiksi.

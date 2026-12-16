@@ -1,0 +1,24 @@
+Arisan Malam Jumat: SEKAR
+Voice: Kore (cadangan: Despina). Satu pembicara. Simpan sebagai AM_SEKAR.wav
+
+=== GAYA ===
+Sekar, a 27-year-old young wife living with her mother-in-law. VOICE IDENTITY: a warm, clear young female voice, polite and gentle, tighter and quicker when frightened. Speak Indonesian with a soft Central Javanese accent. Not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Pon = 'pon' (one syllable).
+
+=== TEKS ===
+<puzzled> Mas kok banyak bendera kuning?
+<long pause>
+<innocent> Rabu Pon Bu.
+<long pause>
+<tense> Mas. Mas dengar nggak?
+<long pause>
+<trembling> Mas. Ini siapa?
+<long pause>
+<quiet> Tangga yang mana Mas?
+<long pause>
+<confused> Di sebelah kursi kosong Bu.
+<long pause>
+<scared> Kursi yang kosong itu punya siapa Bu?
+<long pause>
+<pleading> Kita ngontrak aja Mas. Di mana aja.
+<long pause>
+<tense> Ibu harus keluar dari kamarnya Mas.

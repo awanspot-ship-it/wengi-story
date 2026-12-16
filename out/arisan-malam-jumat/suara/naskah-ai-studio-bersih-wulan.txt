@@ -1,0 +1,12 @@
+Arisan Malam Jumat: WULAN
+Voice: Achernar (cadangan: Aoede). Satu pembicara. Simpan sebagai AM_WULAN.wav
+
+=== GAYA ===
+Wulan, the ghost of a young woman who died with a broken neck. VOICE IDENTITY: a young female voice, slow, heavy and hollow, each word low and drawn out, sad rather than angry. Not whispered, not theatrical. Dry recording with no echo. Speak Indonesian with a soft Central Javanese accent. Not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Bagas = BA-gas.
+
+=== TEKS ===
+<quiet, heavy> Mas Bagas…
+<long pause>
+<quiet, heavy> Bukan aku yang milih Mbak.
+<long pause>
+<quiet, heavy> Ibu yang nulis namaku.

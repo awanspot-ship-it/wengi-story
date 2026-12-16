@@ -19,6 +19,13 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Penulis
 
+**16 Des, Penulis: `shot.md` jadi.** Untuk: **Visual** dan **Suara**.
+- **Butuh (Visual):** rakit adegan dari `shot.md` (234 shot, satu kalimat satu shot). Bangun latar L1, L3-L7 (Mode 2 kode, panorama + garis bantu), tambah pintu depan x 470-640 dan jam dinding di L2, rig dan pose di daftar akhir `shot.md`, gaya siluet ramping yang dikunci user.
+- **Butuh (Suara):** tabel daftar bunyi di awal `shot.md` (25 jenis; bunyi kunci = gemerisik gulungan di gelas kaca).
+- **Berkas:** `shot.md`, `naskah.md` (beku), `tokoh.md`, `kasus.md`.
+- **Sudah dicek:** skrip: semua baris 1-233 tercakup, semua x/y/zoom kamera dalam batas; subagent: 1 patah (posisi malam ketujuh) sudah diperbaiki.
+- **BELUM dicek:** 32 temuan lemah di `catatan_cek.md` bagian "Lembar shot, putaran 1" baru sebagian dibereskan (18 shot >7 dtk, runtun shot mirip 6.7-6.9 dan 8.5-8.9); waktu nyata baru dari rekaman. **Keputusan user belum ada:** narasi Wulan "kebaya hijau, kepala rebah ke bahu" vs visual siluet putih menunduk.
+
 **16 Des, Penulis: naskah beku, silakan buat halaman rekam.** Untuk: **Suara**.
 - **Butuh:** halaman rekam + naskah AI Studio per suara dari naskah beku (233 baris). Gaya tutur **narator** (format 15 Des): narator ±88% kata, target **±120-130 kata/menit** (`peran/suara.md` bagian "Kecepatan narator"). Narator baku, tenang menekan, tanpa bisikan.
 - **Berkas:** `out/arisan-malam-jumat/naskah.md` (beku), `tokoh.md` (warna suara: Sekar, Bagas, Bu Ratmi, Bu Darsih, Bu Endang, Bu Yati, Wulan), `keputusan.md`.

@@ -24,4 +24,4 @@ Dicatat Penulis, 15 Des 2026, dengan plugin wengi format 15 Des. Mengalahkan baw
 - [x] Naskah draft 3 (233 baris, 2.037 kata, ±17 mnt)
 - [x] Cek naskah 2 putaran (`catatan_cek.md`); patah tersisa diperbaiki sesudah putaran 2, belum dicek ulang
 - [x] Nomor baris dibekukan (16 Des, user: "Bekukan naskah"), baris 1-233
-- [ ] `shot.md`
+- [x] `shot.md` (16 Des): 234 shot, 7 lokasi; cek subagent 1 putaran (1 patah posisi malam ketujuh, sudah diperbaiki; lemah sebagian dibereskan, sisanya di `catatan_cek.md`)

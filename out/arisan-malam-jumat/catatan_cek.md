@@ -337,3 +337,89 @@ Saran (pilih satu, cukup satu baris): (a) gelas dan kotak kini dipegang Bagas/Bu
 - Daftar bunyi (gelang berdenting, kricik gelas, bunyi tulang) dan denah visual malam ketujuh: menunggu `shot.md`.
 - Durasi aktual: perkiraan dari kata, bukan rekaman.
 - Apakah formula pembuka berhasil menahan penonton WENGI: belum terbukti.
+
+
+# Lembar shot, putaran 1
+
+Penilai: subagent segar (tidak ikut menulis), 16 Des 2026. Bahan: `shot.md` utuh, `naskah.md` (beku), `kasus.md`, bagian Visual `serah-terima.md`, `latar.tsx` (cek tangga dan lemari depan sudah ada). Keputusan user soal siluet ramping dan Wulan putih pucat menunduk TIDAK dihitung sebagai kesalahan.
+
+**Angka dari skrip (bukan perasaan).** 234 shot = 233 baris + 1 kartu judul; baris 1-233 masing-masing tepat satu shot (tidak ada yang terlewat atau ganda). Perkiraan durasi per shot = kata / 2,08 + 0,4 dtk (125 kata/mnt): median 4,7 dtk (di bawah ambang lemah 6 dtk); 101 shot > 5 dtk, 45 shot (19%) > 6 dtk, 18 shot > 7 dtk. Total kata 2.037 = 16,3 mnt + jeda dan kartu ≈ 16,4 mnt (17,0 bila 120 kata/mnt): tidak melewati target ±17 mnt. Kepadatan 234 / 16,4 = 14,3 shot per menit. Campuran ukuran: lebar+badan penuh 86 (37%), setengah badan+wajah 80 (34%), benda 66 (28%) = seimbang. Kartu judul jatuh di ±25,8 dtk (target 15-25: sedikit lewat, selera). Semua x kamera dalam batas; y dan zoom ada pelanggaran (lihat f).
+
+## (a) ±40 dtk pertama (shot 0.1-0.8, baris 1-7, lalu 1.1)
+Lolos: tiap kalimat punya benda atau kejadian, tidak ada layar hitam di luar kartu, tokoh sudah dalam keanehan sejak baris 1.
+- **lemah** 0.1 (baris 1, ±7,1 dtk) dan 0.2 (baris 2, ±6,7 dtk): dua shot menghabiskan 14 dari 38 dtk pembuka, masing-masing satu gambar diam yang didorong pelan; baris 1 (17 kata) memuat dua gambar (ibu-ibu mendadak kaya + weton). Juga 1.1 (±7,1 dtk). Saran: pecah 0.1 jadi 0.1a gelang + 0.1b benda "weton" (tangan menulis atau buku), 0.2 jadi dua sudut kursi kosong.
+- **selera** 0.5 kartu: isi "ruang tamu kosong yang menggelap" padahal 0.1-0.4 berisi ibu-ibu; jaga agar tidak jadi layar hitam lebih dari ±2 dtk.
+- **selera** 0.4 (gulungan merah jatuh ke Darsih) dan 0.8 (Wulan sekejap di kursi) sudah membuka kejutan yang diulang persis di 3.16 dan 3.25. Cukup untuk kail, tapi pilih satu yang dibuka penuh di pembuka.
+
+## (b) Denah dan arah
+- **PATAH** 13.15-14.2 (baris 202-210), posisi tokoh di ruang tamu: (1) Sekar masuk dari kiri (x 400 -> 950, lalu 1040 di 13.16 tepat di titik Bu Ratmi 1050 dan Bagas 1100), tetapi di 13.20 sudah di x 1300, di kanan Bu Ratmi, tanpa shot yang memindahkannya: ia menyeberangi Bu Ratmi. (2) Wulan berhenti di x 1500, antara Bu Ratmi (1050) dan tangga (kaki 1930); lalu 14.1 Bu Ratmi berlari ke tangga ke kanan, jadi harus melewati titik Sekar dan Wulan. Ini bertabrakan dengan baris 209 ("satu-satunya arah yang tidak dihalangi Wulan"): tangga justru di balik Wulan. Saran (satu cara yang cocok dengan tulisan beku): urut kiri ke kanan Wulan x ±800 (datang lewat lajur jauh belakang lingkaran, menghadap kanan), Sekar ±950, Bu Ratmi 1050 (berdiri di 14.1), tangga kanan bebas; Sekar tidak pernah menyeberang. Tulis ulang Posisi 13.15-13.21 dan 14.1-14.2 sesuai itu.
+- **lemah** 15.12: Bu Darsih berdiri x 1450, padahal dingklik Sekar 1491, kursi 11 (Bagas) 1576, kursi 12 (hantu) 1347: empat titik dalam 230 px. Geser Darsih ke lajur depan atau ke x ±1650 (kanan Bagas), atau pakai dua shot (Darsih mendekat dulu).
+- **lemah** L5 (adegan 7): gerbang x 400 di kiri dan warung x 1100-1600 di kanan; di L1 bagian dalam kompleks justru di kanan gerbang, jadi warung "di depan gerbang" tampak berada di dalam kompleks, dan 7.18 "menunjuk ke arah rumah Bu Ratmi" tidak punya arah. Pindahkan gerbang ke kanan warung (x ±1900) atau tulis "rumah Bu Ratmi = kiri layar" dan balik arah.
+- **lemah** pintu kamar Bu Ratmi: di L2 di kiri (x 196-392), di L4 di kanan (x 2250). 13.10 Sekar masuk bergerak ke kanan di L2 lalu muncul dan jalan ke kiri di L4; arah dibalik. Tulis arah gerak tiap sisi, atau potong di ambang pintu dengan satu sisipan gelap.
+- **lemah** 15.3: Darsih x 2280 (pintu) dengan ibu-ibu x 2350-2500, yang di L1 adalah dinding rumah; mereka datang dari kiri (halaman x 1950-2150). Balik ke kiri Darsih.
+- **selera** 1.7-1.8: pagar x 980 sudah terlewat motor (x 1100-1200) saat Sekar "menoleh ke pagar"; urutan baris 13 (garasi x 1240) dan 14 (pagar x 980) terbalik terhadap arah jalan. Tidak merusak, tapi geser Posisi 1.6/1.7 agar mengikuti arah motor.
+
+## (c) Aturan hantu (kasus.md)
+Lolos: Sekar melihat Wulan sejak 3.24 (nama sudah ditulis); tahap per malam tepat (halaman x 1950 / teras 2200 / kursi 12 / kaki tangga 1930 / anak tangga 3 x 2012 / anak tangga 5 x 2094 / anak tangga 6 x 2135, koordinat cocok rumus tangga); Bagas baru bereaksi setelah Wulan memanggilnya (10.5 -> 10.7); tidak ada shot yang membuat Bagas atau ibu-ibu melihat Wulan sebelumnya; Bu Ratmi tidak bereaksi ke Wulan sebelum gulungan di tangannya.
+- **lemah** 13.20-13.21 (baris 207-208) dan 14.1: tidak ada shot yang menunjukkan Bu Ratmi kini bisa melihat Wulan (namanya sudah di gelas sejak 204). Penonton hanya melihat Wulan menghadap Ratmi. Tambah satu sisipan profil Ratmi (kepala terangkat, bahu kaku) setelah 13.21 atau sebelum 14.1.
+- **lemah** kepala Wulan: narasi 61, 145, 226 "rebah ke bahu kanan", 185 "masih miring"; kasus: tampil "miring patah ke bahu"; rig terkunci: menunduk tegak ±28°, rambut menutup. Penulis sudah menandai ini "butuh keputusan user" di bagian Selaras; masih terbuka. Saran minimum: satu pose kunci "miring ke bahu" di tiga shot yang disebut narasi (3.26, 9.6, 15.10), sisanya menunduk; atau putuskan sisipan kalimat sebelum Suara merekam.
+- **lemah** 15.9-15.10 (baris 225-226): baris 225 "sanggulnya rapi", shot 15.10 "sanggul terlepas sebagian": gambar menyalahi kalimat. Samakan ke rapi. Juga hantu Ratmi digambar "putih berpendar" seperti Wulan padahal baris 225 "berkebaya marun": beri pendar kemerahan tipis agar penonton tahu itu bukan Wulan.
+- **selera** 4.9: Wulan tampak di kursi 12 pada malam ketujuh arisan pertama tanpa saksi di ruangan dan tanpa disebut baris 72. Boleh sebagai pandangan penonton (sama seperti 9.8), tapi membuat baris 137 ("setiap kali lampu padam") kehilangan daya. Pertimbangkan hanya "kursi kosong bergetar".
+
+## (d) Logika gerak, lantai atas-bawah, tangga
+Lolos: kamar Bu Ratmi di bawah kiri (x 196-392) konsisten; kamar atas di bordes kanan (x 2480) konsisten; tangga naik ke kanan dan turun ke kiri di semua shot; Sekar kiri dan Bagas kanan di kasur konsisten di 4.1, 6.x, 8B.1, 14.8.
+- **lemah** Bagas: 13.5 (baris 192) tidak ditulis datang dari mana (kamar atas kosong di 13.3, Wulan di tangga) dan 13.7-14.4 posisinya hilang: 13.15 "Bu Ratmi masih berlutut, satu tangan terbuka di lantai" berarti Bagas sudah lepas dari pelukan, tetapi tidak ada shot Bagas bangun atau bergeser, lalu muncul di 14.6. Tulis Bagas di Posisi 13.15-14.4 (di lantai x 1100 lalu bangun ke kanan Ratmi?) dan arah datangnya di 13.5.
+- **lemah** 4.3 dan 4.9: Posisi "pandangan Sekar / dari bordes atas" padahal Sekar duduk di kasur x 1100 di L3 (4.1-4.2). Tandai sebagai sisipan sumber bunyi, bukan POV, supaya tidak dikira Sekar turun.
+- **lemah** 12.11: pintu kamar atas x 2480, bingkai 2100/2.8 hanya menampakkan x 1757-2443, jadi "celah pintu" tidak terlihat. Pakai 2150 / 2.4 atau 2250 / 2.8.
+- **lemah** 13.9: kunci berakhir di tangan Sekar x ±100-120, bingkai awal-akhir 600 / 2.4 (x 200-1000), keluar bingkai. Batas kiri z 2.4 adalah 400; akhiri di 400 dan tulis kunci berhenti di x ±300.
+- **selera** 8B.7 "dari celah pintu" (pintu x 2250) dengan bingkai 420-1380: celahnya tidak tampak; tambah bingkai gelap depan bergaris celah.
+- **selera** 12.7-12.8: Bagas "memandang ke arah kamar ibunya", tetapi denah L7 tidak punya arah kamar Ratmi; tulis arah (kiri layar) agar sejalan dengan L2.
+- **selera** 6.11: pintu kamar atas "terbuka" tanpa sebab; 2.11-2.16 Bagas tidak ada di kamar padahal baris 30 "mengetuk pintu kamar mereka". Tulis Bagas di kamar mandi atau memunggungi.
+
+## (e) Daftar bunyi dibanding naskah
+Lolos: bunyi kunci (gemerisik gelas, gelang, tepuk, bunyi tulang, leher patah, sirene, ketukan, kunci, teh dituang, gula jatuh, kamera) tercantum dengan baris yang benar.
+- **lemah** baris 195: naskah "putus tanpa suara", daftar menulis "Tali kalung putus + kunci meluncur 195-196". Hapus bunyi putus di 195, sisakan meluncur di 196.
+- **lemah** bunyi yang ada di naskah/shot tetapi tidak di daftar: langkah dan derit tangga (27, 159, 184, 201, 209-211: tangga dipakai 20+ shot); pintu kamar Bu Ratmi terbuka keras (193) dan menutup (35, 173); Bagas jatuh (192); gulungan jatuh dan kertas dibuka (4, 51, 53, 149, 150, 204); lampu berkedip di baris 7 (0.8) dan dengung di 52; tepuk tangan terus di 63 (3.28) dan 153; bunyi tulang di 155, 201, 207; kunci masuk lemari/kotak (197); gelas teh di 13.5 tidak ada di naskah (lihat h).
+- **lemah** ambien: tidak ada untuk adegan 1 (sore), 11 (pagi dapur), 14.5 (pagi), dan tidak disebut untuk 2, 3, 6, 9, 8B. Tulis apakah memakai ambien malam atau berkas lain.
+- **selera** opsional: tabrakan motor (74), kertas terbakar berderak (82), motor di baris 8 (daftar hanya 12, 19).
+
+## (f) Ritme dan teknis kamera
+- **lemah** 45 shot (19%) lebih dari 6 dtk; yang lebih dari 7 dtk: 0.1, 1.1, 3.6, 3.24, 5.1, 8.4, 8.5, 8.7, 8B.7 (±9,7 dtk), 10.1, 10.2 (±8,8 dtk), 12.4, 12.10, 13.11, 13.15, 13.16, 14.8, 15.13. Pecah jadi a/b (lebar lalu dekat, atau sisipan benda), terutama 8B.7, 10.2, 3.6.
+- **lemah** kepadatan 14,3 shot per menit, di bawah ±15-20 yang diminta aturan gaya narator. Dipenuhi dengan memecah shot di atas (±+25 shot).
+- **lemah** 8.5-8.9 (baris 123-127): lima shot benda buku dengan bingkai nyaris sama (x 830-840, y 590-595, z 4.0) ±35 dtk. Selang-seling dengan wajah Sekar atau nisan, atau buat satu halaman yang di-pan.
+- **lemah** 6.7-6.9 dan 6.12: Bagas x 1300 z 2.6-2.8 empat shot nyaris identik untuk baris 89-91 dan 94, hanya beda gestur. Sisipkan Sekar mendengarkan di antaranya, atau gabung. Adegan 7 serupa: ±10 dari 22 shot adalah Bu Yati setengah badan satu bingkai (7.2, 7.4, 7.5, 7.7, 7.14, 7.17, 7.19-7.21).
+- **lemah** 3.11: geser 700 -> 1700 dalam ±5,2 dtk = ±192 px/dtk, melebihi batas 180. Perpanjang pan atau perkecil jangkauan (kursi 4 -> 8).
+- **lemah** y tengah di luar panorama (z 1.0 harus y 540; batas y = 540/z ... 1080-540/z): 0.6, 0.7, 1.4, 2.4, 3.3, 3.12, 3.17, 5.2, 7.1, 7.13, 9.8, 9.17 (680 pada z 1.2, batas 630), 13.9 (880, batas 855), 15.8. Jalankan penjepit y di skrip pengecek; efeknya tepi hitam di bawah panorama.
+- **lemah** zoom: 20 shot ditulis z 4.0 (atau 3.8) tanpa "diam", dengan dorong +0,03 z/dtk akhirnya 4,07-4,23 > batas 4: 2.5, 3.9, 5.6, 6.4, 7.10, 7.11, 8.5, 8.6, 8.8, 8.9, 8B.6, 12.3, 13.1, 13.8, 13.11, 13.16, 13.17, 15.1, 15.13, 15.14. Mulai 3.7-3.8 atau tulis "diam".
+- **selera** wajah hanya 8 shot (3%); untuk siluet itu wajar, tapi momen puncak (13.21, 15.15) cuma satu wajah masing-masing. Dialog "Bicara" 45 shot sudah dipotong ke pembicara: baik.
+
+## (g) Yang tidak bisa digambar rig siluet samping atau tidak ada di daftar akhir
+- **lemah** ekspresi mata tidak terbaca di siluet (mata/alis sudah ditandai belum dibuang): 7.7 "memejamkan mata", 9.7 "mata terpejam rapat", 15.15 "matanya beralih", 3.19, 5.7 "menatap lurus". Ganti ke arah dan sudut kepala atau gestur (menunduk, memalingkan), atau tentukan titik cahaya kecil untuk mata.
+- **lemah** Wulan: kepala "berputar tiga pose patah-patah" (9.16, 13.20-13.21, 10.5, 12.12) dengan wajah tertutup rambut; di rig samping butuh aset pose kepala dan pembalikan arah (13.13 "arah dibalik"; di kursi 12 ia menghadap kiri, di tangga ke kanan). Serah-terima menulis gerak BELUM ada; masukkan daftar pose kepala (3 sudut) ke Visual.
+- **lemah** daftar pose akhir kurang: berlari (13.6, 13.15, 14.1), berbaring/tidur (Bagas 4.1, 4.5), menulis (2.15), menuang teh (11.3), mengetuk pintu, menunjuk (7.18, 7.20), meringkuk (13.4), memeluk lutut (6.14), tangan di mulut (12.5), memeluk diri (8.10), memotret dan memegang ponsel (5.5), membuka pintu, membalik/menekan buku (10.9, 11.2), memegang pegangan tangga (10.8), melempar (13.18), mengintip celah pintu (12.11), serta interaksi dua tokoh (memeluk 2.1, merangkul 5.8, menggenggam pergelangan 3.4 dan 9.2).
+- **lemah** benda, latar, efek yang dipakai shot tetapi tidak ada di daftar akhir atau denah: teko (11.3), nampan teh (3.4), dua tas besar (1.1, 2.7), tiang listrik bengkok dan motor ringsek (5.1), keranda (5.2), foto lama di dinding warung (7.8), garasi dan jok berplastik (1.6), uang kembalian (7.3), jepit rambut (8B.6), toko bangunan Bu Ratmi (14.7: tidak ada di denah L1), halaman buku bertulis (8.5-8.9, perlu aset sendiri karena zoom 4.0 ke buku bukan zoom siluet), efek asap tipis (5.9) dan kabut (0.7).
+- **lemah** kolom Posisi memuat lajur (depan/tengah/jauh) hanya di 21 dari 234 shot; aturan "Rancangan visual" no. 7-8 mewajibkan tiap tokoh punya lajur. Bisa diturunkan dari y kaki denah (y > 850 depan, 700-850 tengah, < 700 jauh). Kolom "Suara sambung" juga tidak ada (selera karena Suara memakai daftar bunyi).
+- **selera** siluet bertumpuk menyatu hitam di latar gelap: 2.1 (pelukan), 3.4, 5.8, 9.2, 13.7. Beri tepi hangat atau pisahkan lajur. Benda emas kecil (gelang 0.1, tusuk konde, kacamata) butuh cue tepi cahaya hangat agar terbaca.
+- **selera** 0.2 "lingkaran dari belakang": kursi 12 dan 0 di depan ring, jadi tokoh di sana membelakangi kamera dan rig samping tidak punya pose punggung. Pastikan `UjiAMJ-LingkaranSiluet` sudah menjawab: kursi depan dan belakang menghadap ke kiri atau kanan, bukan ke kamera.
+
+## (h) Kontinuitas waktu dan benda
+Lolos: jam 12.00 (4.1) dan 23.30 (13.1) cocok baris 64 dan 188; malam keempat 12.1 dan 12.9 sama malam; bau kertas terbakar sore hari kedelapan (5.9) cocok aturan; gelas di lemari L4 (4.8, 13.19); kunci di leher -> putus -> lantai -> Sekar; jepit rambut tidak membuka lemari; tulisan miring Ratmi di gulungan (13.17) sama dengan buku.
+- **lemah** buku batik: 11.1 Bagas menaruh buku di meja depan ibunya, lalu tidak ada shot buku kembali; 12.3 "tepi sobek cocok dengan buku" dan 14.8 buku di tangan Bagas. Tulis siapa mengambilnya (11.9: Bagas mengambil buku, atau Ratmi menjauh dari meja tanpa menyentuh). Juga 2.15 "buku kecil bersampul batik" (Ratmi) dan 8.4 "buku bersampul batik" (Endang) dua benda atau satu? Kalau satu, perlu shot Ratmi menyerahkannya ke Endang (adegan 3 atau 5); kalau dua, bedakan ukuran.
+- **lemah** 15.1: kalender "satu tanggal dilingkari merah" sama persis dengan 8B.10; seharusnya lingkaran lama sudah dicoret dan lingkaran baru ±35 hari kemudian (`kalender-coret-n` plus lingkaran baru).
+- **lemah** 13.5: "gelas teh pecah" tidak ada di naskah (baris 192) dan teh pagi 11.3 tidak mungkin sisa semalam. Bagas harus membawa gelas teh (tunjukkan di 13.5 awal) atau hapus bunyi gelas pecah, ganti bunyi tubuh jatuh.
+- **lemah** 13.11: kasus menyebut kotak gulungan "berkunci"; shot 13.11 hanya "dibuka". Tunjuk apakah kunci kecil yang sama membuka lemari lalu kotak (sisipan klik di 13.10-13.11) atau kotak tidak terkunci.
+- **lemah** 4.1/4.6 jam dinding ada di L3, tetapi denah L3 tidak mencantumkan jam (jam hanya di L2 x 900, 13.1). Tambah jam L3 atau pakai jam meja di lampu kecil x 1600.
+- **selera** 7.2-7.6: Sekar baru memegang gula di 7.6, tidak ditanam di 7.2-7.3; 3.10 -> 3.16, 9.9 -> 9.10: gulungan "jatuh" dari gelas di x 1240 ke pangkuan Darsih x 890 (350 px), tanpa jalur; beri satu frame gulungan melengkung keluar tanpa tangan; 15.5: Darsih membawa gelas dari lemari Ratmi tanpa asal, tetapi sudah menolong N1.
+- **selera** 15.14: tulisan Bagas harus tampak beda dari tulisan Ratmi yang miring, supaya "tulisan suaminya" terbaca.
+- **selera** header denah adegan 4, 5, 8B dan 11 tidak mencantumkan L4, L1, L2 dan L7 yang dipakai sisipan; tambahkan agar Visual tahu latar mana saja yang harus siap.
+
+## Rekap
+Patah 1, lemah 32, selera 14 (total 47).
+
+## Daftar patah
+1. **Adegan 13-14, shot 13.15-14.2**: Sekar menyeberangi Bu Ratmi tanpa shot; Wulan di x 1500 menghalangi jalur Ratmi ke tangga sehingga baris 209 ("tidak dihalangi Wulan") tidak terpenuhi; tiga tokoh bertumpuk di x 1040-1100 di 13.16.
+
+## 3 saran terpenting
+1. **Tulis ulang peta posisi 13.15-14.2** (Wulan kiri x ±800 via lajur belakang, Sekar ±950, Ratmi 1050, tangga kanan bebas), tambah posisi Bagas dan arah datangnya (13.5, 13.7-14.4), dan satu sisipan Bu Ratmi melihat Wulan.
+2. **Putuskan dan lengkapi sisi rig sebelum Visual merakit:** kepala Wulan (miring vs menunduk) lewat user; ganti aksi mata (7.7, 9.7, 15.15) jadi kepala/gestur; masukkan pose, benda, dan pose kepala Wulan yang kurang ke daftar akhir; pastikan hantu Ratmi beda dari Wulan.
+3. **Kencangkan ritme dan bereskan angka kamera lewat skrip:** pecah 18 shot di atas 7 dtk dan runtun identik (8.5-8.9, 6.7-6.9), jepit y dan zoom (14 shot y, 20 shot zoom), perbaiki pan 3.11; lalu lengkapi daftar bunyi (195 tanpa suara, langkah tangga, pintu, ambien adegan 1 dan 11) dan kontinuitas benda (buku, kalender 15.1, gelas teh 13.5).

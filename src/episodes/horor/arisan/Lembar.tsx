@@ -23,7 +23,7 @@ const Orang: React.FC<{ c: Ciri; p: Pose; x: number; y: number; s: number; hantu
         <radialGradient id="lb-pendar"><stop offset="0" stopColor="#bfe8d4" stopOpacity={0.28} /><stop offset="1" stopColor="#bfe8d4" stopOpacity={0} /></radialGradient>
       </defs>
       <ellipse cx={x} cy={y - 170 * s} rx={120 * s} ry={220 * s} fill="url(#lb-pendar)" />
-      <Siluet ciri={c} pose={p} x={x} y={y} s={s} arah={arah} isi="#e4efe9" rim="#ffffff" rimDari={-1} rimTebal={1.4} rambutJatuh={c.nama === "Wulan" ? 125 : 40} tutupWajah={c.nama === "Wulan"} />
+      <Siluet ciri={c} pose={p} x={x} y={y} s={s} arah={arah} isi="#e4efe9" rim="#ffffff" rimDari={-1} rimTebal={1.4} rambutJatuh={c.nama === "Wulan" ? 125 : 40} tutupWajah={c.nama === "Wulan"} kilauMata={c.nama === "Wulan" && (p.hadapKepala ?? 1) < 1} />
     </g>
   ) : (
     <Siluet ciri={c} pose={p} x={x} y={y} s={s} arah={arah} rimDari={-1} />

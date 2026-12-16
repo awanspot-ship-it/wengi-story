@@ -128,7 +128,8 @@ export const Siluet: React.FC<{
   isi?: string; rim?: string; rimDari?: 1 | -1; rimTebal?: number;
   rambutJatuh?: number; // panjang rambut terurai yang menggantung (satuan rig), untuk hantu
   tutupWajah?: boolean; // rambut jatuh menutup wajah
-}> = ({ ciri, pose = {}, x, y, s = 1, arah = 1, t = 0, isi = "#0a0405", rim = "#ff9a48", rimDari = -1, rimTebal = 1.8, rambutJatuh = 0, tutupWajah = false }) => {
+  kilauMata?: boolean; // satu titik mata menyala di sela rambut (hantu menghadap kamera/belakang)
+}> = ({ ciri, pose = {}, x, y, s = 1, arah = 1, t = 0, isi = "#0a0405", rim = "#ff9a48", rimDari = -1, rimTebal = 1.8, rambutJatuh = 0, tutupWajah = false, kilauMata = false }) => {
   const R = rangka(ciri, pose, t);
   const H = 330 * ciri.tinggi, u = H / 330, w = ciri.lebar;
   const hadap = pose.hadapKepala ?? 1;
@@ -141,8 +142,14 @@ export const Siluet: React.FC<{
   const kain = (() => {
     if (ciri.bawah === "celana") return null;
     const sampai = ciri.bawah === "rok" ? 0.55 : 1;
-    const ujD = add(R.lD, [(R.kD[0] - R.lD[0]) * sampai, (R.kD[1] - R.lD[1]) * sampai]);
-    const ujJ = add(R.lJ, [(R.kJ[0] - R.lJ[0]) * sampai, (R.kJ[1] - R.lJ[1]) * sampai]);
+    let ujD = add(R.lD, [(R.kD[0] - R.lD[0]) * sampai, (R.kD[1] - R.lD[1]) * sampai]);
+    let ujJ = add(R.lJ, [(R.kJ[0] - R.lJ[0]) * sampai, (R.kJ[1] - R.lJ[1]) * sampai]);
+    // jarik sempit: lebar langkah di ujung kain dibatasi
+    const maks = 0.12 * H, jarak = ujD[0] - ujJ[0];
+    if (Math.abs(jarak) > maks && ciri.bawah !== "rok" && !pose.duduk && !pose.baring) {
+      const tengah = (ujD[0] + ujJ[0]) / 2, arahJ = Math.sign(jarak);
+      ujD = [tengah + (arahJ * maks) / 2, ujD[1]]; ujJ = [tengah - (arahJ * maks) / 2, ujJ[1]];
+    }
     const tebal = 0.05 * H * w;
     const pts: V[] = [add(R.P, [-0.06 * H * w, -0.02 * H]), add(R.P, [0.055 * H * w, -0.02 * H]), add(R.lD, [tebal * 0.6, 0]), add(ujD, [tebal * 0.7, 0]), add(ujJ, [-tebal * 0.9, 0]), add(R.lJ, [-tebal, 0])];
     return `M ${pts.map((p) => p.join(" ")).join(" L ")} Z`;
@@ -218,6 +225,11 @@ export const Siluet: React.FC<{
     <g transform={`translate(${x} ${y}) scale(${s * arah} ${s})`}>
       <g transform={`translate(${geser} ${-0.6 / s})`} opacity={0.85}><Bentuk warna={rim} /></g>
       <Bentuk warna={isi} />
+      {kilauMata ? (() => {
+        const sisi = hadap === 0 ? 0.15 : hadap * 0.55;
+        const [mx, my] = add(R.K, rot([sisi * r, -0.05 * r], R.sudutKepala));
+        return <g><circle cx={mx} cy={my} r={0.2 * r} fill="#000" /><circle cx={mx} cy={my} r={0.09 * r} fill="#f4fff8" /></g>;
+      })() : null}
     </g>
   );
 };

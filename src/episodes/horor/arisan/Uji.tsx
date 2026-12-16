@@ -6,7 +6,7 @@ import { M } from "./wajah";
 import { BAGAS, DARSIH, ENDANG, RATMI, SEKAR, WULAN, WULAN_SIL } from "./pemeran";
 export { BAGAS, DARSIH, ENDANG, RATMI, SEKAR, WULAN, WULAN_SIL };
 import { Wulan, WulanLembarCompositions } from "./wulan";
-import { Adegan3Composition } from "./film/Adegan3";
+import { FilmArisanCompositions } from "./film/Film";
 import { LembarRigCompositions } from "./Lembar";
 import { DepanRuang, DH, DINGKLIK, DW, GarisBantu, Kursi, KURSI, KURSI13, LAMPU, LINGKAR, MejaGelas, RuangTamu, skalaDi } from "./latar";
 
@@ -105,7 +105,7 @@ const Layar: React.FC<{ cx: number; cy: number; z: number; wulan?: boolean; gari
 export const RootUjiArisan: React.FC = () => (
   <>
     <WulanLembarCompositions />
-    <Adegan3Composition />
+    <FilmArisanCompositions />
     <LembarRigCompositions />
     <Composition id="UjiAMJ-Panorama" component={() => <Layar cx={0} cy={0} z={1} utuh />} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="UjiAMJ-PanoramaGaris" component={() => <Layar cx={0} cy={0} z={1} utuh garis />} durationInFrames={60} fps={30} width={1920} height={1080} />

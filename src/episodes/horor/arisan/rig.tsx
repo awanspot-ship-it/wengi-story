@@ -88,7 +88,7 @@ export const rangka = (c: Ciri, p: Pose, t = 0): Rangka => {
   // kaki
   const k1 = 0.25 * H, k2 = 0.25 * H;
   let kD: V, kJ: V;
-  if (p.baring) { kD = [-0.5 * H, -0.04 * H]; kJ = [-0.48 * H, -0.02 * H]; }
+  if (p.baring) { kD = [-0.56 * H, -0.05 * H]; kJ = [-0.56 * H, -0.04 * H]; }
   else if (p.berlutut) { kD = [-0.2 * H, -naik]; kJ = [-0.22 * H, -naik]; }
   else if (p.duduk) { kD = [0.2 * H, -naik]; kJ = [0.17 * H, -naik]; }
   else if (p.langkah !== undefined) {

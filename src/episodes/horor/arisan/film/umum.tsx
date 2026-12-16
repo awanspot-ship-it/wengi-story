@@ -6,11 +6,11 @@ import { LAMPU, skalaDi } from "../latar";
 import { NASKAH } from "./naskah";
 
 // Bagian bersama film (Visual): pemain, kamera, subjudul, benda kecil.
-export type Pemain = { id: string; c: Ciri; x: number; y: number; arah: 1 | -1; p: Pose; hantu?: boolean };
+export type Pemain = { id: string; c: Ciri; x: number; y: number; arah: 1 | -1; p: Pose; hantu?: boolean; s?: number }; // s: skala tetap (tangga, lantai atas)
 
 // gaya terkunci 16 Des: manusia siluet hampir hitam + tepi hangat tipis; hantu putih pucat berpendar, rig sama
 export const Sosok: React.FC<{ d: Pemain; t: number; cahayaX?: number }> = ({ d, t, cahayaX = LAMPU.x }) => {
-  const s = skalaDi(d.y);
+  const s = d.s ?? skalaDi(d.y);
   const rimDari = (d.x < cahayaX ? 1 : -1) as 1 | -1;
   if (d.hantu) {
     const wulan = d.c.nama === "Wulan";

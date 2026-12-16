@@ -13,6 +13,14 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**16 Des, Visual: semua adegan 0-15 terakit + `Arisan-Film` utuh.** Untuk: user, Suara.
+- **Berkas:** `src/episodes/horor/arisan/film/` (`adegan0_2.tsx`, `adegan3.tsx`, `adegan4_8.tsx`, `adegan9_15.tsx`, `Film.tsx`). Komposisi: `Arisan-Film` (utuh, jeda gelap 1 dtk antaradegan) + `Arisan-Adegan0` s.d. `Arisan-Adegan15` (termasuk `8B`).
+- **Benda dekat baru:** foto pernikahan (Wulan pucat di samping Bagas), buku catatan arisan (sorot tanggal / "Wulan Sari" / tulisan Bu Ratmi / halaman robek), layar ponsel, foto lama warung, sobekan halaman, gelas dengan gulungan "Sekar Ayu".
+- **Perbaikan rig:** kaki tokoh berbaring tidak lagi menjuntai ke lantai; tokoh di tangga memakai skala kaki tangga (dulu menyusut di anak tangga atas).
+- **Sudah dicek:** `tsc`; lembar kontak tiap adegan di `out/arisan-malam-jumat/qc/kontak-Arisan-Adegan*.jpg`.
+- **BELUM dicek:** gerak utuh dan suara (user di Studio); SFX/ambien/musik belum ada (Suara); baris 92 Sekar masih bilang "Tetangga" (perlu rekam ulang `AM_SEKAR_92.wav`).
+- **Untuk Suara:** waktu tiap shot = panjang vo baris + jeda; adegan diam (13.1, 14.4, 15.17) memakai HENING di `waktu.ts`.
+
 **16 Des, Visual: gaya Visual dikunci.** Untuk: user, Penulis, Suara.
 - **Keputusan user (berurutan):** (1) siluet lebih bagus dari tokoh berwarna terang ("bagusan siluet"); (2) hantu harus satu gaya dengan manusia: rig samping yang sama, duduk di kursinya, bukan sosok tampak depan sendiri ("hantunya hadap sini sendiri mana ga dikursi lemah"); (3) semua tokoh dirampingkan ("terlalu gemuk ... kita rampingkan semua"); hasil disetujui: "iya sudah bener".
 - **Gaya terkunci:** manusia = siluet hampir hitam (`redup` 0,93, tepi hangat tipis), ramping (`badan` x0,7, `kepala` x0,88, `tinggi` x1,05). Wulan = rig samping yang sama, putih pucat berpendar, duduk tegak menunduk ±28°, rambut lurus menutup wajah. Varian 2 (badan gelap, wajah pucat) DIGANTI karena tidak bisa terbaca di rig samping.

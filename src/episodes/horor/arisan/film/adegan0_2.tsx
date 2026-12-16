@@ -50,7 +50,8 @@ export const ADEGAN1: Shot[] = [
 
 // ADEGAN 2: rumah Bu Ratmi malam (baris 20-35). Ruang tamu kosong dari arisan; tangga kanan; kamar atas L3.
 const P = (id: string, c: keyof typeof C, x: number, y: number, arah: 1 | -1, p = G.berdiri): Pemain => ({ id, c: C[c], x, y, arah, p });
-const anakTangga = (n: number): [number, number] => [1930 + 41 * (n - 1) + 20, 770 - 40 * n];
+export const anakTangga = (n: number): [number, number] => [1930 + 41 * (n - 1) + 20, 770 - 40 * n];
+export const S_TANGGA = skalaDi(770);
 export const ADEGAN2: Shot[] = [
   { id: "2.1", baris: 20, kam: [680, 600, 2.0], gambar: (t) => <Ruang t={t} pintuDepan={0.8} pemain={[P("ratmi", "ratmi", 640, 760, -1, { tangan: [60, 30], tangan2: [56, 34] }), P("sekar", "sekar", 720, 770, -1, { tangan: [40, 40], tangan2: [-4, 104] }), P("bagas", "bagas", 820, 790, -1, { tangan: [20, 90], pegang: "tas" })]} /> },
   { id: "2.2", baris: 21, kam: [660, 560, 2.8], gambar: (t) => <Ruang t={t} pintuDepan={0.8} pemain={[P("ratmi", "ratmi", 640, 760, -1, { tangan: [66, 8], tangan2: [-4, 104], kepala: 8 }), P("sekar", "sekar", 720, 770, -1)]} /> },
@@ -59,11 +60,11 @@ export const ADEGAN2: Shot[] = [
   { id: "2.5", baris: 24, kam: [735, 260, 4.0], diam: true, gambar: (t) => <Ruang t={t} pemain={[]} /> },
   { id: "2.6", baris: 25, kam: [735, 300, 3.4], gambar: (t) => <Ruang t={t} pemain={[]} /> },
   { id: "2.7", baris: 26, kam: [2010, 520, 2.0], gambar: (t) => { const n = Math.min(5, 1 + Math.floor(t * 1.4)); const [x, y] = anakTangga(n);
-      return <Ruang t={t} pemain={[P("sekar", "sekar", x, y, 1, { ...G.naikTangga(n % 2), pegang: "tas" })]} />; } },
-  { id: "2.8", baris: 27, kam: [2176, 470, 3.6], gambar: (t) => { const [x, y] = anakTangga(6); return <Ruang t={t} pemain={[P("sekar", "sekar", x, y, 1, G.tersandung)]} />; } },
+      return <Ruang t={t} pemain={[{ ...P("sekar", "sekar", x, y, 1, { ...G.naikTangga(n % 2), pegang: "tas" }), s: S_TANGGA }]} />; } },
+  { id: "2.8", baris: 27, kam: [2176, 470, 3.6], gambar: (t) => { const [x, y] = anakTangga(6); return <Ruang t={t} pemain={[{ ...P("sekar", "sekar", x, y, 1, G.tersandung), s: S_TANGGA }]} />; } },
   { id: "2.9", baris: 28, kam: [2176, 490, 4.0], diam: true, gambar: (t) => <Ruang t={t} pemain={[]} /> },
   { id: "2.10", baris: 29, kam: [2010, 520, 1.8], gambar: (t) => { const [x, y] = anakTangga(7);
-      return <Ruang t={t} pemain={[P("ratmi", "ratmi", 1860, 800, 1, { tangan: [70, -30], tangan2: [-4, 104], kepala: -14 }), P("sekar", "sekar", x, y, 1, { ...G.berdiri, pegang: "tas" })]} />; } },
+      return <Ruang t={t} pemain={[P("ratmi", "ratmi", 1860, 800, 1, { tangan: [70, -30], tangan2: [-4, 104], kepala: -14 }), { ...P("sekar", "sekar", x, y, 1, { ...G.berdiri, pegang: "tas" }), s: S_TANGGA }]} />; } },
   { id: "2.11", baris: 30, kam: [700, 560, 1.8], gambar: (t) => diL3(t, [P("sekar", "sekar", 1100, 820, -1, { ...G.tepiKasur, kepala: -4 })], { pintuBuka: 0 }) },
   { id: "2.12", baris: 31, kam: [400, 560, 2.8], gambar: (t) => diL3(t, [P("ratmi", "ratmi", 330, 650, 1, { kepala: 10, tangan: [40, 40], tangan2: [-4, 104] }), P("sekar", "sekar", 1100, 820, -1, G.tepiKasur)], { pintuBuka: 0.35 }) },
   { id: "2.13", baris: 32, kam: [1100, 620, 2.6], gambar: (t) => diL3(t, [P("sekar", "sekar", 1100, 820, -1, { ...G.tepiKasur, kepala: 4 })], { pintuBuka: 0.35 }) },

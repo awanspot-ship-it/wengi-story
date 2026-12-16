@@ -1,0 +1,11 @@
+import type { Spek } from "./tokoh";
+
+// Spek tokoh Arisan Malam Jumat (dipakai Uji dan film/). Gaya ramping diterapkan saat menggambar (film/panggung.tsx).
+export const SEKAR: Spek = { nama: "sekar", tinggi: 0.95, badan: 0.86, bungkuk: 0, kepala: 1.14, perempuan: true, kulit: "#b07a56", rambut: "#1a100e", atasan: "#5c6470", bawahan: "#2e3c5e", motif: "#8a98b8", bawah: "rok", lengan: "panjang", wajah: { lentik: true, tebalAlis: 2 } };
+export const BAGAS: Spek = { nama: "bagas", tinggi: 1.04, badan: 1.02, bungkuk: 3, kepala: 1.1, kulit: "#9c6848", rambut: "#140d0b", atasan: "#6f7a6a", bawahan: "#3a2e28", bawah: "sarung", lengan: "pendek", wajah: { tebalAlis: 2.8 } };
+export const RATMI: Spek = { nama: "ratmi", tinggi: 0.93, badan: 1.12, bungkuk: 2, kepala: 1.12, perut: 0.6, perempuan: true, kulit: "#b5805c", rambut: "#141010", atasan: "#7a1e24", bawahan: "#4a2a1a", motif: "#d4a24a", bawah: "jarik", lengan: "panjang", wajah: { tua: true, lentik: true, tebalAlis: 1.8, bibir: "#8a3a34" } };
+export const DARSIH: Spek = { nama: "darsih", tinggi: 0.94, badan: 0.9, bungkuk: 0, kepala: 1.1, perempuan: true, kulit: "#a8744f", rambut: "#1a1210", atasan: "#b08a3a", bawahan: "#3a2a22", motif: "#e0c070", bawah: "jarik", lengan: "panjang", wajah: { cekung: true, tebalAlis: 1.6 } };
+export const ENDANG: Spek = { nama: "endang", tinggi: 0.9, badan: 1.1, bungkuk: 4, kepala: 1.12, perempuan: true, kulit: "#a87250", rambut: "#1d1210", atasan: "#6a4a32", bawahan: "#3e2a1e", bawah: "rok", lengan: "panjang", wajah: { tebalAlis: 1.8 } };
+// Spek profil lama Wulan, hanya dipakai sebagai pengisi tipe; wujudnya digambar rig hantu `Wulan` (wulan.tsx).
+export const WULAN: Spek = { nama: "wulan", tinggi: 0.95, badan: 0.82, bungkuk: 0, kepala: 1.14, perempuan: true, kulit: "#cfd9d2", rambut: "#0c1210", atasan: "#a9c8b0", bawahan: "#8fae98", motif: "#e2f2e6", bawah: "jarik", lengan: "panjang", wajah: { cekung: true, lentik: true, tebalAlis: 1.4, bibir: "#7a8c84" } };
+export const WULAN_SIL: Spek = { nama: "wulan", tinggi: 0.95, badan: 0.82, bungkuk: 0, kepala: 1.14, perempuan: true, kulit: "#d6e2db", rambut: "#030303", atasan: "#0a0405", bawahan: "#0a0405", motif: "#0a0405", bawah: "jarik", lengan: "panjang", wajah: { cekung: true, tebalAlis: 1.2, bibir: "#5a6a62" } };

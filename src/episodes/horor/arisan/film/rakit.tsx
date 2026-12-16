@@ -10,6 +10,7 @@ export type Shot = {
   kam: [number, number, number]; // x, y, zoom
   geser?: [number, number]; // pan x dari .. ke
   diam?: boolean; // tanpa dorong pelan
+  durasi?: number; // shot tanpa baris (kartu judul): lama tetap, tanpa suara dan subjudul
   gambar: (t: number) => React.ReactNode;
 };
 export type { Pemain };
@@ -22,24 +23,25 @@ const ShotGambar: React.FC<{ s: Shot; d: number }> = ({ s, d }) => {
   return (
     <AbsoluteFill>
       <Kamera cx={cx} cy={cy} z={z}>{s.gambar(t)}</Kamera>
-      <Subjudul baris={s.baris} />
+      {s.baris > 0 ? <Subjudul baris={s.baris} /> : null}
     </AbsoluteFill>
   );
 };
 
-export const lamaAdegan = (shots: Shot[]) => shots.reduce((x, s) => x + lamaBaris(s.baris), 0);
+export const lamaShot = (s: Shot) => s.durasi ?? lamaBaris(s.baris);
+export const lamaAdegan = (shots: Shot[]) => shots.reduce((x, s) => x + lamaShot(s), 0);
 
 export const Adegan: React.FC<{ shots: Shot[] }> = ({ shots }) => {
   let t = 0;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {shots.map((s) => {
-        const a = t, d = lamaBaris(s.baris);
+        const a = t, d = lamaShot(s);
         t += d;
         return (
           <Sequence key={s.id} name={`${s.id} (baris ${s.baris})`} from={Math.round(a * FPS)} durationInFrames={Math.round(d * FPS)} premountFor={15}>
             <ShotGambar s={s} d={d} />
-            <Audio src={staticFile(`wengi/arisan/vo/${String(s.baris).padStart(3, "0")}.m4a`)} />
+            {s.baris > 0 ? <Audio src={staticFile(`wengi/arisan/vo/${String(s.baris).padStart(3, "0")}.m4a`)} /> : null}
           </Sequence>
         );
       })}

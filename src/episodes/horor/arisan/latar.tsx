@@ -139,7 +139,7 @@ const PintuKamarRatmi: React.FC<{ bukaCahaya?: number }> = ({ bukaCahaya = 0 }) 
   </g>
 );
 
-export const RuangTamu: React.FC<{ t: number; lampu?: number; siluet?: boolean }> = ({ t, lampu = 1, siluet = false }) => {
+export const RuangTamu: React.FC<{ t: number; lampu?: number; siluet?: boolean; pintuDepan?: number; jam?: string }> = ({ t, lampu = 1, siluet = false, pintuDepan = 0, jam }) => {
   const kedip = (0.95 + 0.05 * Math.sin(t * 11) * Math.sin(t * 4.7)) * lampu;
   return (
     <g>
@@ -174,6 +174,11 @@ export const RuangTamu: React.FC<{ t: number; lampu?: number; siluet?: boolean }
       <circle cx={735} cy={232} r={4} fill="#1a0a06" />
       <path d="M 735 232 L 735 240" stroke="#d8a060" strokeWidth={1.5} opacity={0.6} />
       <PintuKamarRatmi />
+      {/* pintu depan (dinding belakang, x 470-640) */}
+      <rect x={462} y={292} width={186} height={KAKI_DINDING - 292} fill="#2a1410" />
+      <rect x={476} y={306} width={158} height={KAKI_DINDING - 306} fill={pintuDepan > 0 ? "#0a0c16" : "#180a08"} />
+      {pintuDepan > 0 ? <rect x={476 + 158 * pintuDepan} y={306} width={158 * (1 - pintuDepan)} height={KAKI_DINDING - 306} fill="#180a08" /> : null}
+      {jam ? <g><circle cx={900} cy={300} r={30} fill="#140a08" stroke="#3a2214" strokeWidth={4} /><text x={900} y={307} textAnchor="middle" fontFamily="monospace" fontSize={17} fill="#c8a070">{jam}</text></g> : null}
       {/* lantai: tegel besar dengan garis perspektif ke titik hilang */}
       <rect x={0} y={KAKI_DINDING} width={DW} height={DH - KAKI_DINDING} fill="url(#rt-lantai)" />
       {Array.from({ length: 23 }, (_, i) => {

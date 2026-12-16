@@ -15,7 +15,7 @@ export const SEKAR_DINGKLIK: Pemain = { id: "sekar", c: C.sekar, x: DINGKLIK.x, 
 export const WULAN_K13: Pemain = { id: "wulan", c: C.wulan, x: KURSI13.x + KURSI13.arah * 4, y: KURSI13.y, arah: KURSI13.arah, p: W.dudukMenunduk, hantu: true };
 
 // isi ruang: kursi, meja-gelas, pemain; lampu 0..1 (padam: hanya hantu yang tampak)
-export const Ruang: React.FC<{ t: number; pemain: Pemain[]; kocok?: number; lampu?: number; benda?: React.ReactNode }> = ({ t, pemain, kocok = 0, lampu = 1, benda }) => {
+export const Ruang: React.FC<{ t: number; pemain: Pemain[]; kocok?: number; lampu?: number; benda?: React.ReactNode; pintuDepan?: number; jam?: string }> = ({ t, pemain, kocok = 0, lampu = 1, benda, pintuDepan, jam }) => {
   const manusia = pemain.filter((d) => !d.hantu);
   const hantu = pemain.filter((d) => d.hantu);
   const isi: { y: number; el: React.ReactNode }[] = [
@@ -26,7 +26,7 @@ export const Ruang: React.FC<{ t: number; pemain: Pemain[]; kocok?: number; lamp
   ].sort((a, b) => a.y - b.y);
   return (
     <g>
-      <RuangTamu t={t} siluet lampu={lampu} />
+      <RuangTamu t={t} siluet lampu={lampu} pintuDepan={pintuDepan} jam={jam} />
       {isi.map((o) => o.el)}
       {benda}
       {lampu < 1 ? <rect x={-200} y={-200} width={3000} height={1500} fill="#020102" opacity={0.9 * (1 - lampu)} /> : null}

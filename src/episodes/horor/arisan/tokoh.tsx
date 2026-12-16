@@ -6,6 +6,8 @@ import { bentukKepala, CiriWajah, Mimik, Wajah } from "./wajah";
 // Si Kecil (siluet) ada di SiKecil.tsx. Hijau kelereng hanya untuk kelereng.
 
 export type Titik = [number, number];
+// sudut tunduk kepala Wulan (pose.kepala); rambutnya dihitung jatuh lurus ke bawah dari sudut ini
+export const WULAN_TUNDUK = 28;
 export type Nama = "karti" | "rani" | "suryo" | "haji" | "dirman" | "yem" | "hartono" | "joyo" | "warga1" | "warga2"
   | "sekar" | "bagas" | "ratmi" | "darsih" | "endang" | "yati" | "wulan" | "ibu";
 type Bawahan = "jarik" | "rok" | "celana" | "pendek" | "sarung";
@@ -196,14 +198,13 @@ const Rambut: React.FC<{ n: Nama; w: Warna; rambut: string }> = ({ n, w, rambut 
         <path d="M -26 -2 C -30 -34 8 -42 22 -30 C 26 -26 28 -18 26 -12 C 10 -20 -6 -16 -14 0 Z" fill={r} />
         {/* helai tumbuh dari lengkung kulit kepala, arahnya = bawah dunia dalam koordinat kepala (kepala diputar ±105°) */}
         {/* bayangan rambut di wajah: wajah terbaca samar, tidak kartun */}
-        <ellipse cx={14} cy={4} rx={17} ry={24} fill="#000" opacity={0.42} />
         {[-168, -150, -132, -114, -96, -78, -60, -42, -26, -12, 4, 20, 34].map((sd, k) => {
           const a = (sd * Math.PI) / 180;
           const px = 25 * Math.cos(a), py = 25 * Math.sin(a) - 4;
-          const th = (105 * Math.PI) / 180;
+          const th = (WULAN_TUNDUK * Math.PI) / 180;
           const dx = Math.sin(th), dy = Math.cos(th);
           if (sd === 4) return null; // celah: satu mata mengintip
-          const L = (sd > -20 ? 95 : 70) + ((k * 37) % 5) * 14;
+          const L = (sd > -20 ? 150 : 120) + ((k * 37) % 5) * 16;
           const l = sd > -20 ? 5.5 : 4.5 - (k % 3);
           const nx = -dy, ny = dx; // tegak lurus arah jatuh
           const ex = px + dx * L, ey = py + dy * L;

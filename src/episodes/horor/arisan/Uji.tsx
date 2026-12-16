@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Composition, useCurrentFrame } from "remotion";
-import { Orang } from "./tokoh";
+import { Orang, WULAN_TUNDUK } from "./tokoh";
 import type { Pose, Spek } from "./tokoh";
 import { M } from "./wajah";
 import { Wulan, WulanLembarCompositions } from "./wulan";
@@ -23,6 +23,9 @@ const RIM = "#ffb870";
 const GELAP = "#1a0e0c";
 const DUDUK: Pose = { duduk: 1, tangan: [44, -40], tangan2: [36, -36] };
 
+// gaya ramping (keputusan user 16 Des: "terlalu gemuk ... kita rampingkan semua")
+const ramping = (sp: Spek): Spek => ({ ...sp, badan: sp.badan * 0.7, kepala: sp.kepala * 0.88, tinggi: sp.tinggi * 1.05, perut: undefined });
+
 type Tok = { spek: Spek; x: number; y: number; arah: 1 | -1; pose?: Pose; mimik?: any; hantu?: boolean };
 
 const Tokoh: React.FC<{ d: Tok; t: number; siluet?: boolean }> = ({ d, t, siluet }) => {
@@ -39,9 +42,10 @@ const Tokoh: React.FC<{ d: Tok; t: number; siluet?: boolean }> = ({ d, t, siluet
               <stop offset="1" stopColor="#9fd8bc" stopOpacity={0} />
             </radialGradient>
           </defs>
-          <ellipse cx={d.x} cy={d.y - 150 * s} rx={150 * s} ry={210 * s} fill="url(#wulan-dingin)" />
+          <ellipse cx={d.x} cy={d.y - 170 * s} rx={130 * s} ry={230 * s} fill="url(#wulan-dingin)" />
+          <ellipse cx={d.x + d.arah * 10 * s} cy={d.y - 250 * s} rx={60 * s} ry={70 * s} fill="url(#wulan-dingin)" />
           <ellipse cx={d.x + 8} cy={d.y + 4} rx={70 * s} ry={10 * s} fill="#000" opacity={0.55} />
-          <Orang spek={WULAN_SIL} pose={{ duduk: 1, kepala: 105, tangan: [30, 34], tangan2: [22, 38] }} mimik={{ mata: 1.5, alis: 0.4, buka: 0.6, senyum: -1 }} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh="#cfe3d9" redup={0.9} rim="#f2fff8" rimDari={(d.x < LAMPU.x ? 1 : -1) as 1 | -1} rimTebal={1.4} volume={0} />
+          <Orang spek={ramping(WULAN_SIL)} pose={{ duduk: 1, kepala: WULAN_TUNDUK, tangan: [40, -10], tangan2: [32, -6] }} mimik={{ mata: 1.5, alis: 0.4, buka: 0.6, senyum: -1 }} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh="#e4efe9" redup={0.95} rim="#ffffff" rimDari={(d.x < LAMPU.x ? 1 : -1) as 1 | -1} rimTebal={1.4} volume={0} />
         </g>
       );
     }
@@ -51,7 +55,7 @@ const Tokoh: React.FC<{ d: Tok; t: number; siluet?: boolean }> = ({ d, t, siluet
   return (
     <g>
       <ellipse cx={d.x + 8} cy={d.y + 4} rx={70 * s} ry={10 * s} fill="#000" opacity={0.55} />
-      <Orang spek={d.spek} pose={d.pose} mimik={d.mimik} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh={siluet ? "#0a0405" : GELAP} redup={siluet ? 0.93 : 0.55} rim={siluet ? "#ff9a48" : RIM} rimDari={rimDari} rimTebal={siluet ? 1.8 : 3.4} volume={siluet ? 0 : 1} />
+      <Orang spek={siluet ? ramping(d.spek) : d.spek} pose={d.pose} mimik={d.mimik} x={d.x} y={d.y} s={s} arah={d.arah} t={t} isiTokoh={siluet ? "#0a0405" : GELAP} redup={siluet ? 0.93 : 0.55} rim={siluet ? "#ff9a48" : RIM} rimDari={rimDari} rimTebal={siluet ? 1.8 : 3.4} volume={siluet ? 0 : 1} />
     </g>
   );
 };

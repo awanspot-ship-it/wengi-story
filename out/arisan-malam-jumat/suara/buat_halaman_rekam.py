@@ -45,8 +45,8 @@ def logat(x):
 def style(identitas, aksen):
     return identitas + " " + aksen + ATURAN + TANPA_BISIK
 
-NAR = ("A male narrator in his 40s telling a horror story about a deadly neighbourhood arisan. VOICE IDENTITY: a medium-low, warm, clear male voice, "
-       "like a storyteller telling a ghost story to friends at night; calm, knowing, quietly ominous. Not a news reader and not a movie trailer. "
+NAR = ("A young male narrator in his late 20s telling a horror story about a deadly neighbourhood arisan. VOICE IDENTITY: a young, clear, warm male voice with a medium pitch, "
+       "like a young storyteller telling a ghost story to friends at night; calm, knowing, quietly ominous. Not a news reader and not a movie trailer. "
        "PACE: a steady, engaging storytelling pace of about 125 words per minute; keep moving, short natural pauses at full stops, a longer pause only where <long pause> is written. "
        "Read the opening rules ('Kalau kamu... jangan...') directly to the listener, low and pressing.")
 NAR_AKSEN = "Speak standard Indonesian with a neutral accent. "
@@ -56,31 +56,29 @@ BAGIAN = [(1, 63), (64, 118), (119, 165), (166, 233)]
 # (kunci, tokoh di naskah, nomor baris, voice, cadangan, keterangan, style)
 BLOK = []
 for i, (a, b) in enumerate(BAGIAN, 1):
-    BLOK.append((f"NARATOR_{i}", "NARATOR", [n for n in range(a, b + 1) if baris[n][0] == "NARATOR"], "Charon", "Sadaltager",
-                 f"Narator bagian {i} (baris {a}-{b}). Rekam berurutan dengan voice dan style yang sama persis.", style(NAR, NAR_AKSEN)))
+    BLOK.append((f"NARATOR_{i}", "NARATOR", [n for n in range(a, b + 1) if baris[n][0] == "NARATOR"], "Puck", "Achird",
+                 f"Narator laki-laki muda (akhir 20-an), bagian {i} (baris {a}-{b}). Rekam berurutan dengan voice dan style yang sama persis.", style(NAR, NAR_AKSEN)))
 def tokoh(k, voice, cadang, ket, identitas, aksen):
     BLOK.append((k, k, [n for n in range(1, N + 1) if baris[n][0] == k], voice, cadang, ket, style(identitas, aksen)))
-tokoh("SEKAR", "Kore", "Despina", "Menantu baru 27 th. Hangat, sopan; tegang dan cepat saat takut.",
-      "Sekar, a 27-year-old young wife living with her mother-in-law. VOICE IDENTITY: a warm, clear young female voice, polite and gentle, tighter and quicker when frightened.",
-      logat("a soft Central Javanese accent"))
 tokoh("BAGAS", "Orus", "Iapetus", "Suami Sekar 30 th, baru di-PHK. Berat, lelah, kalimat pendek.",
       "Bagas, a 30-year-old man who just lost his factory job. VOICE IDENTITY: a heavy, tired male baritone, short sentences, avoiding; cold and firm when he finally confronts his mother.",
       logat("a light Central Javanese accent"))
-tokoh("BU_RATMI", "Sulafat", "Vindemiatrix", "Mertua 58 th, ketua arisan. Manis, lembut, terlalu tenang; dingin saat terbongkar.",
-      "Bu Ratmi, a 58-year-old wealthy widow and head of the neighbourhood arisan. VOICE IDENTITY: a sweet, soft, motherly older female voice that is far too calm; underneath it is ice. On <panicked> she loses all composure.",
-      logat("a refined, polite Central Javanese accent"))
-tokoh("BU_DARSIH", "Pulcherrima", "Laomedeia", "Bendahara arisan 50 th. Ketus, datar, tajam.",
-      "Bu Darsih, a 50-year-old arisan treasurer. VOICE IDENTITY: a sharp, flat, slightly nasal female voice, curt and emotionless, every word clipped.",
-      logat("an everyday urban Javanese accent"))
-tokoh("BU_ENDANG", "Autonoe", "Callirrhoe", "Anggota 45 th, baru kehilangan suami. Paruh baya, gemetar, napas pendek. HARUS beda jelas dari Bu Yati.",
-      "Bu Endang, a 45-year-old widow wracked with guilt. VOICE IDENTITY: a middle-aged female voice, soft-bodied and trembling, short breaths, words breaking; NOT old, NOT hoarse.",
-      logat("a soft Central Javanese accent"))
-tokoh("BU_YATI", "Gacrux", "Erinome", "Pemilik warung 60 th, mantan anggota. Tua, serak, lugas, logat desa kental. HARUS beda jelas dari Bu Endang.",
-      "Bu Yati, a 60-year-old village stall owner who lost her son. VOICE IDENTITY: an old, hoarse, gravelly female voice, blunt and plain-spoken, slow and heavy; it cracks once on her son's name.",
-      logat("a thick village Central Javanese accent"))
-tokoh("WULAN", "Achernar", "Aoede", "Hantu, perempuan muda 26 th. Hanya 3 kalimat. Pelan, berat, kosong. Rekam kering, gema saya tambahkan.",
-      "Wulan, the ghost of a young woman who died with a broken neck. VOICE IDENTITY: a young female voice, slow, heavy and hollow, each word low and drawn out, sad rather than angry. Not whispered, not theatrical. Dry recording with no echo.",
-      logat("a soft Central Javanese accent"))
+# semua tokoh perempuan satu blok (keputusan user 16 Des: "cewek dibuat 1 blok aja gapapa"); tiap baris diberi penanda tokoh
+PERSONA = {
+ "SEKAR": "Sekar, young wife 27, warm and polite",
+ "BU_RATMI": "Bu Ratmi, mother-in-law 58, sweet, soft and far too calm",
+ "BU_DARSIH": "Bu Darsih, treasurer 50, sharp, flat and curt",
+ "BU_ENDANG": "Bu Endang, widow 45, trembling, short breaths, not old",
+ "BU_YATI": "Bu Yati, old village woman 60, hoarse, gravelly, blunt",
+ "WULAN": "Wulan, a ghost, young woman, slow, heavy and hollow",
+}
+CEWEK = [n for n in range(1, N + 1) if baris[n][0] in PERSONA]
+BLOK.append(("CEWEK", "CEWEK", CEWEK, "Kore", "Despina",
+  "SEMUA tokoh perempuan dalam satu rekaman (Sekar, Bu Ratmi, Bu Darsih, Bu Endang, Bu Yati, Wulan). Satu voice; nada tiap tokoh dibedakan lewat penanda di depan baris. Saya yang memotong per baris.",
+  style("One female voice actor performing six different women in an Indonesian horror story. Before each line the tag names the CHARACTER and the emotion; change age, pitch, texture and pace for each character so they sound like different people: "
+        "Sekar = young, warm, polite; Bu Ratmi = older, sweet and soft but far too calm; Bu Darsih = sharp, flat, nasal and curt; Bu Endang = middle-aged, trembling with short breaths, not old; "
+        "Bu Yati = old, hoarse, gravelly and blunt, slow; Wulan = a ghost, young, slow, heavy, hollow and low, dry with no echo. Never say the character name or the tag aloud.",
+        logat("a soft Central Javanese accent; Bu Yati with a thicker village accent"))))
 
 e = html.escape
 kartu, ringkas, semua = [], [], []
@@ -92,6 +90,8 @@ for i, (kunci, nama, nomor, voice, cadang, ket, gaya) in enumerate(BLOK, 1):
         # narator: baris berurutan; jeda panjang hanya di pergantian adegan
         potong = {36, 64, 74, 83, 97, 119, 130, 140, 157, 166, 175, 188, 209, 217}
         teks = "\n".join(("<long pause>\n" if n in potong and n != nomor[0] else "") + f"<{tag(n)}> {ucap(n)}" for n in nomor)
+    elif nama == "CEWEK":
+        teks = "\n<long pause>\n".join(f"<{PERSONA[baris[n][0]]}; {tag(n)}> {ucap(n)}" for n in nomor)
     else:
         teks = "\n<long pause>\n".join(f"<{tag(n)}> {ucap(n)}" for n in nomor)
     (D / f"naskah-ai-studio-bersih-{kunci.lower()}.txt").write_text(
@@ -131,7 +131,7 @@ c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(_){}}});"""
 <title>Suara Arisan Malam Jumat</title><style>{CSS}</style></head><body><main>
 <h1>Arisan Malam Jumat &middot; halaman rekam ({len(semua)} baris, {len(BLOK)} suara)</h1>
 <ol>
-<li>Google AI Studio, model Gemini TTS, mode satu pembicara. Satu blok = satu kali buat. Narator dipecah 4 bagian (rekam berurutan); tiap tokoh lain satu blok untuk seluruh film.</li>
+<li>Google AI Studio, model Gemini TTS, mode satu pembicara. Satu blok = satu kali buat. Narator dipecah 4 bagian (rekam berurutan); Bagas satu blok; semua tokoh perempuan satu blok.</li>
 <li>Tempel <b>Style</b> ke kolom gaya, <b>Teks</b> ke kolom teks (tag &lt; &gt; ikut).</li>
 <li>Simpan dengan nama di tabel (berawalan <code>AM_</code>), lalu lampirkan di chat sesi Suara. Boleh bertahap.</li>
 <li>Sebelum lanjut, dengarkan: tidak ada kata atau tawa tambahan, tag tidak terbaca, baris terakhir ikut terbaca, suaranya jelas beda dari tokoh sebelumnya.</li>

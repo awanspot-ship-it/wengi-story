@@ -6,9 +6,9 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 **16 Des, Suara: halaman rekam jadi.** Untuk: user.
 - **Berkas:** `out/arisan-malam-jumat/suara/rekam.html` (11 blok) + `naskah-ai-studio-bersih-<blok>.txt`, dibuat `suara/buat_halaman_rekam.py` dari naskah beku.
-- **Blok:** NARATOR dipecah 4 bagian (baris 1-63, 64-118, 119-165, 166-233; 381-538 kata, target ±125 kata/menit), SEKAR, BAGAS, BU_RATMI, BU_DARSIH, BU_ENDANG, BU_YATI, WULAN. Berkas bernama `AM_<BLOK>.wav`.
+- **Blok (diubah 16 Des atas permintaan user: "narator ganti yang lebih muda", "cewek dibuat 1 blok aja gapapa"):** NARATOR_1-4 (laki-laki muda akhir 20-an, voice Puck; baris 1-63, 64-118, 119-165, 166-233), BAGAS, CEWEK (semua tokoh perempuan, 34 baris, satu voice Kore, tiap baris diberi penanda tokoh). Berkas `AM_<BLOK>.wav`, 6 blok.
 - **Sudah dicek:** skrip memastikan baris 1-233 masing-masing masuk tepat satu blok.
-- **BELUM dicek:** nama voice AI Studio belum didengar; Bu Endang vs Bu Yati dibuat sangat beda di style, tetap perlu didengar user. Narasi Wulan dibiarkan sesuai naskah beku (user: "iya").
+- **BELUM dicek:** nama voice AI Studio belum didengar; karena satu voice untuk semua perempuan, beda Bu Endang vs Bu Yati hanya dari penanda nada; perlu didengar user. Narasi Wulan dibiarkan sesuai naskah beku (user: "iya").
 - **Berikutnya:** user merekam dan melampirkan wav; daftar bunyi (`shot.md`) menyusul: cek `public/audio/` lalu satu kali minta izin unduh.
 
 ## Visual

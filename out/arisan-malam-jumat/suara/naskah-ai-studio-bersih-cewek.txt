@@ -1,0 +1,74 @@
+Arisan Malam Jumat: CEWEK
+Voice: Kore (cadangan: Despina). Satu pembicara. Simpan sebagai AM_CEWEK.wav
+
+=== GAYA ===
+One female voice actor performing six different women in an Indonesian horror story. Before each line the tag names the CHARACTER and the emotion; change age, pitch, texture and pace for each character so they sound like different people: Sekar = young, warm, polite; Bu Ratmi = older, sweet and soft but far too calm; Bu Darsih = sharp, flat, nasal and curt; Bu Endang = middle-aged, trembling with short breaths, not old; Bu Yati = old, hoarse, gravelly and blunt, slow; Wulan = a ghost, young, slow, heavy, hollow and low, dry with no echo. Never say the character name or the tag aloud. Speak Indonesian with a soft Central Javanese accent; Bu Yati with a thicker village accent. Not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Sekar = SE-kar; Bagas = BA-gas; Ratmi = RAT-mi; Wulan = WU-lan; Haryo = HAR-yo; Rio = RI-o; Kliwon = KLI-won; Pon = 'pon' (one syllable); Nduk = 'nduk' (one syllable).
+
+=== TEKS ===
+<Sekar, young wife 27, warm and polite; puzzled> Mas kok banyak bendera kuning?
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; sweet> Nduk anggap rumah sendiri ya.
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; sweet> Hati-hati Nduk. Tangga itu suka licin.
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; light> Nduk wetonmu apa? Ibu mau bikin selamatan rumah.
+<long pause>
+<Sekar, young wife 27, warm and polite; innocent> Rabu Pon Bu.
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; sweet> Duduk sini Nduk. Temani Ibu.
+<long pause>
+<Bu Darsih, treasurer 50, sharp, flat and curt; curt> Jangan dihitung.
+<long pause>
+<Bu Darsih, treasurer 50, sharp, flat and curt; flat> Pak Haryo. Selasa Kliwon.
+<long pause>
+<Sekar, young wife 27, warm and polite; tense> Mas. Mas dengar nggak?
+<long pause>
+<Sekar, young wife 27, warm and polite; trembling> Mas. Ini siapa?
+<long pause>
+<Sekar, young wife 27, warm and polite; quiet> Tangga yang mana Mas?
+<long pause>
+<Bu Yati, old village woman 60, hoarse, gravelly, blunt; suspicious> Kamu mantunya Ratmi to?
+<long pause>
+<Bu Yati, old village woman 60, hoarse, gravelly, blunt; serious> Pas arisan kemarin kamu didudukkan di mana?
+<long pause>
+<Sekar, young wife 27, warm and polite; confused> Di sebelah kursi kosong Bu.
+<long pause>
+<Bu Yati, old village woman 60, hoarse, gravelly, blunt; breaking> Anakku Rio. Empat tahun lalu. Aku sendiri yang nulis namanya.
+<long pause>
+<Sekar, young wife 27, warm and polite; scared> Kursi yang kosong itu punya siapa Bu?
+<long pause>
+<Bu Yati, old village woman 60, hoarse, gravelly, blunt; heavy> Punya penjemput. Orang terakhir yang dijemput dari keluarga itu.
+<long pause>
+<Bu Yati, old village woman 60, hoarse, gravelly, blunt; low, firm> Isinya cuma kelihatan kalau namamu sudah di gelas.
+<long pause>
+<Bu Yati, old village woman 60, hoarse, gravelly, blunt; low, firm> Atau kalau dia manggil namamu.
+<long pause>
+<Bu Endang, widow 45, trembling, short breaths, not old; trembling> Ibu mertuamu sudah tanya wetonmu to?
+<long pause>
+<Sekar, young wife 27, warm and polite; pleading> Kita ngontrak aja Mas. Di mana aja.
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; sweet, pressing> Sebentar saja Nduk. Nggak enak sama ibu-ibu.
+<long pause>
+<Bu Darsih, treasurer 50, sharp, flat and curt; flat> Sekar Ayu. Rabu Pon.
+<long pause>
+<Wulan, a ghost, young woman, slow, heavy and hollow; quiet, heavy> Mas Bagas…
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; calm> Kamu mau kita miskin lagi Gas?
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; calm, cold> Wulan juga begitu. Sebentar saja habis itu semuanya enak.
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; flat> Nggak bisa sebelum hari kedelapan. Kamu tahu itu.
+<long pause>
+<Bu Endang, widow 45, trembling, short breaths, not old; breaking> Aku tahu sejak suamiku keluar. Tapi itu tulisanku sendiri.
+<long pause>
+<Sekar, young wife 27, warm and polite; tense> Ibu harus keluar dari kamarnya Mas.
+<long pause>
+<Wulan, a ghost, young woman, slow, heavy and hollow; quiet, heavy> Bukan aku yang milih Mbak.
+<long pause>
+<Bu Ratmi, mother-in-law 58, sweet, soft and far too calm; panicked> Gas! Bagas!
+<long pause>
+<Wulan, a ghost, young woman, slow, heavy and hollow; quiet, heavy> Ibu yang nulis namaku.
+<long pause>
+<Bu Darsih, treasurer 50, sharp, flat and curt; flat> Arisannya tetap jalan Mas Bagas.
+<long pause>
+<Bu Darsih, treasurer 50, sharp, flat and curt; flat> Kursi Bu Ratmi harus diisi.

@@ -4,6 +4,12 @@ Paling baru di ATAS. Format: Untuk / Butuh / Berkas / Kapan dibutuhkan / Sudah d
 
 ## Visual
 
+**16 Des, Visual: gaya Visual dikunci.** Untuk: user, Penulis, Suara.
+- **Keputusan user (berurutan):** (1) siluet lebih bagus dari tokoh berwarna terang ("bagusan siluet"); (2) hantu harus satu gaya dengan manusia: rig samping yang sama, duduk di kursinya, bukan sosok tampak depan sendiri ("hantunya hadap sini sendiri mana ga dikursi lemah"); (3) semua tokoh dirampingkan ("terlalu gemuk ... kita rampingkan semua"); hasil disetujui: "iya sudah bener".
+- **Gaya terkunci:** manusia = siluet hampir hitam (`redup` 0,93, tepi hangat tipis), ramping (`badan` x0,7, `kepala` x0,88, `tinggi` x1,05). Wulan = rig samping yang sama, putih pucat berpendar, duduk tegak menunduk ±28°, rambut lurus menutup wajah. Varian 2 (badan gelap, wajah pucat) DIGANTI karena tidak bisa terbaca di rig samping.
+- **Komposisi acuan:** `UjiAMJ-LingkaranSiluet`, `UjiAMJ-WulanSiluet`. Rig tampak depan (`wulan.tsx`) tidak dipakai.
+- **BELUM:** rambut Wulan masih bergaris, mata/alis ibu-ibu masih tampak, shot lebar masih ramai; gerak belum ada.
+
 **16 Des, Visual: latar ruang tamu (Mode 2) + rig, hantu Wulan disetujui.** Untuk: user, Penulis.
 - **Keputusan user:** wujud Wulan = **varian 2** (badan gelap, wajah dan tangan pucat; user: "Varian 2"). Rig manusia profil untuk Wulan ditolak ("wujud wulan kaya gitu kamu tanya lanjut?"): hantu memakai rig khusus tampak depan (`src/episodes/horor/arisan/wulan.tsx`, varian bawaan `gelap`).
 - **Berkas:** `src/episodes/horor/arisan/` (`latar.tsx` ruang tamu panorama 2546x1080, `tokoh.tsx`/`wajah.tsx` salinan rig Penglaris + rambut tokoh baru, `wulan.tsx`, `Uji.tsx` komposisi `UjiAMJ-*`).

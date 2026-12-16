@@ -1,0 +1,50 @@
+Arisan Malam Jumat: NARATOR_2
+Voice: Charon (cadangan: Sadaltager). Satu pembicara. Simpan sebagai AM_NARATOR_2.wav
+
+=== GAYA ===
+A male narrator in his 40s telling a horror story about a deadly neighbourhood arisan. VOICE IDENTITY: a medium-low, warm, clear male voice, like a storyteller telling a ghost story to friends at night; calm, knowing, quietly ominous. Not a news reader and not a movie trailer. PACE: a steady, engaging storytelling pace of about 125 words per minute; keep moving, short natural pauses at full stops, a longer pause only where <long pause> is written. Read the opening rules ('Kalau kamu... jangan...') directly to the listener, low and pressing. Speak standard Indonesian with a neutral accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Sekar = SE-kar; Bagas = BA-gas; Ratmi = RAT-mi; Endang = EN-dang; Yati = YA-ti; Haryo = HAR-yo; weton = WE-ton; selapan = se-LA-pan; Kenanga = ke-NA-nga.
+
+=== TEKS ===
+<quiet> Malam berikutnya tepat pukul dua belas Sekar terbangun.
+<quiet> Dari lantai bawah dari kamar Bu Ratmi terdengar bunyi yang ia kenal.
+<low> Kertas bergemerisik di dalam kaca. Seperti gelas kocokan yang sedang diguncang.
+<storytelling> Bunyi itu datang lagi malam berikutnya. Dan malam berikutnya lagi.
+<quiet> Selalu pukul dua belas. Selalu dari kamar yang sama.
+<low> Padahal gelas itu dikunci Bu Ratmi di dalam lemari.
+<tense> Pada malam ketujuh bunyinya paling keras. Lalu berhenti begitu saja.
+<quiet> Di kejauhan sebuah sirene meraung.
+<long pause>
+<flat> Pak Haryo meninggal malam itu. Motornya menabrak tiang listrik di jalan yang lurus dan kosong.
+<storytelling> Pagi harinya ia dimakamkan di makam kompleks di balik rumpun bambu.
+<quiet> Sekar berdiri di belakang para pelayat. Matanya membaca nisan-nisan di sekitarnya.
+<quiet> Nisan-nisan baru. Berderet rapi seperti ditanam berurutan.
+<counting> Ia memotret tanggal-tanggalnya lalu menghitung selisihnya di ponsel.
+<low> Selisihnya selalu kelipatan tiga puluh lima hari. Selapan.
+<quiet> Di seberang liang Bu Endang menatap Sekar. Lama. Terlalu lama.
+<cold> Bu Ratmi merangkul Bu Endang dan mengelus punggungnya. Gelangnya berdenting.
+<low> Sore itu dari bawah pintu kamar Bu Ratmi tercium bau kertas terbakar.
+<long pause>
+<storytelling> Malam itu Sekar mencari mukena di laci lemari kamar mereka.
+<quiet> Di bawah tumpukan kain tangannya menyentuh sebuah bingkai foto.
+<quiet> Foto pernikahan. Ukurannya pas dengan bekas di dinding ruang tamu. Mempelai prianya Bagas.
+<low> Mempelai wanitanya bukan Sekar. Perempuan itu memakai kebaya hijau pucat.
+<tense> Sekar mengenali kebaya itu. Ia pernah melihatnya di kursi ketiga belas.
+<quiet> Bagas diam lama sebelum menjawab.
+<quiet> Bagas tidak menjawab. Ia hanya menoleh ke pintu ke arah tangga di baliknya.
+<low> Sekar teringat kayu yang lebih muda itu. Teringat kakinya yang tersandung.
+<quiet> Malam itu ia tidak berani turun untuk minum.
+<long pause>
+<storytelling> Di depan gerbang kompleks ada warung kecil yang selalu sepi.
+<storytelling> Pemiliknya Bu Yati. Kata orang dulu ia juga pernah kaya.
+<quiet> Sekar membeli gula. Bu Yati tidak langsung memberikan kembaliannya.
+<quiet> Bu Yati memejamkan mata. Lalu ia bercerita.
+<storytelling> Lima tahun lalu ia ikut mendirikan Arisan Kenanga.
+<storytelling> Setiap selapan setiap anggota memasukkan satu gulungan ke dalam gelas.
+<storytelling> Benang putih berarti kosong. Arisan uang biasa.
+<low> Benang merah berisi nama dan weton satu anggota keluarga.
+<low> Kalau yang keluar benang merah pemilik nama itu dijemput dalam tujuh malam.
+<cold> Dan semua anggota kebagian rezeki. Tidak ada yang tahu bagaimana gelas itu memilih.
+<quiet> Sesudah itu Bu Yati keluar dari arisan. Toko kainnya bangkrut dalam setahun.
+<quiet> Sekar menceritakan perempuan berkebaya hijau itu.
+<quiet> Wajah Bu Yati berubah.
+<low> Bungkusan gula di tangan Sekar terjatuh ke tanah.

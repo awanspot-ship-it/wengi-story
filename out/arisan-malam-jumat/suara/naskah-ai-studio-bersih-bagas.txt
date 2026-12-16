@@ -1,0 +1,28 @@
+Arisan Malam Jumat: BAGAS
+Voice: Orus (cadangan: Iapetus). Satu pembicara. Simpan sebagai AM_BAGAS.wav
+
+=== GAYA ===
+Bagas, a 30-year-old man who just lost his factory job. VOICE IDENTITY: a heavy, tired male baritone, short sentences, avoiding; cold and firm when he finally confronts his mother. Speak Indonesian with a light Central Javanese accent. Not the Banyumasan 'ngapak' accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Wulan = WU-lan.
+
+=== TEKS ===
+<indifferent> Udah lama itu. Orang sini males nyopot.
+<long pause>
+<sleepy> Ibu emang suka beres-beres malam. Tidur Kar.
+<long pause>
+<heavy> Wulan. Istriku dulu.
+<long pause>
+<heavy> Tiga tahun lalu. Jatuh dari tangga.
+<long pause>
+<soft, clear> Anak tangga yang ketujuh. Ibu yang nemuin.
+<long pause>
+<tired> Pakai uang apa Kar?
+<long pause>
+<choked> Wulan…
+<long pause>
+<cold> Ini tulisan Ibu.
+<long pause>
+<pressing> Bakar gulungannya Bu.
+<long pause>
+<heavy> Kuncinya di leher Ibu. Biar aku.
+<long pause>
+<soft, clear> Utang kita masih banyak Kar.

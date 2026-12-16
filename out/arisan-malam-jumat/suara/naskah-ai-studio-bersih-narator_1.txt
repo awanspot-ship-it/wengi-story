@@ -1,0 +1,62 @@
+Arisan Malam Jumat: NARATOR_1
+Voice: Charon (cadangan: Sadaltager). Satu pembicara. Simpan sebagai AM_NARATOR_1.wav
+
+=== GAYA ===
+A male narrator in his 40s telling a horror story about a deadly neighbourhood arisan. VOICE IDENTITY: a medium-low, warm, clear male voice, like a storyteller telling a ghost story to friends at night; calm, knowing, quietly ominous. Not a news reader and not a movie trailer. PACE: a steady, engaging storytelling pace of about 125 words per minute; keep moving, short natural pauses at full stops, a longer pause only where <long pause> is written. Read the opening rules ('Kalau kamu... jangan...') directly to the listener, low and pressing. Speak standard Indonesian with a neutral accent. Emotion follows the <tag> before each line; never read the tags aloud and never say the tag as a word. <long pause> means a long silence. '...' is a short natural hesitation, never read aloud. Do not add words, fillers, laughs, sighs, grunts or any sound that is not written. Read every line once, in order. Clearly audible, never whispering. Always a full, normal speaking voice: never whisper, never breathy, not even on quiet or scared lines. Show tension with slower pace and lower pitch. Pronounce these the same way every time: Sekar = SE-kar; Bagas = BA-gas; Ratmi = RAT-mi; Darsih = DAR-sih; Endang = EN-dang; Kliwon = KLI-won; dingklik = DING-klik; Kenanga = ke-NA-nga.
+
+=== TEKS ===
+<calm, pressing> Kalau kamu diajak arisan oleh ibu-ibu yang semuanya mendadak kaya jangan pernah menyerahkan wetonmu.
+<calm, pressing> Kalau di lingkaran arisan itu ada satu kursi kosong jangan duduk di sebelahnya.
+<low> Dan kalau gelas kocokan sudah berbunyi jangan hitung kursinya.
+<low, slow> Karena di arisan itu yang dikocok bukan uang.
+<flat, cold> Dua belas ibu ikut arisan itu.
+<flat, cold> Dalam lima tahun dua belas orang dari keluarga mereka dikubur.
+<quiet> Ini cerita tentang orang yang ketiga belas.
+<storytelling> Sekar Ayu berumur dua puluh tujuh tahun ketika ia pindah ke kompleks Griya Kenanga.
+<storytelling> Bukan karena ingin. Suaminya Bagas baru saja kehilangan pekerjaan di pabrik.
+<storytelling> Utang resepsi pernikahan mereka masih tiga puluh juta atas nama Sekar.
+<storytelling> Satu-satunya tempat yang tersisa adalah rumah ibu Bagas.
+<storytelling> Motor mereka melaju pelan di jalan kompleks yang terlalu rapi.
+<storytelling> Rumah-rumahnya baru dicat. Jok mobil di garasi masih terbungkus plastik.
+<lower> Tetapi di banyak pagar terikat bendera kuning yang sudah pudar.
+<quiet> Sekar menghitungnya tanpa sadar. Satu dua empat tujuh.
+<quiet> Hampir semuanya di rumah yang paling mewah.
+<storytelling> Di ujung jalan berdiri rumah yang paling besar. Rumah Bu Ratmi.
+<warm> Bu Ratmi menyambut mereka dengan kebaya marun pelukan dan bau minyak cendana.
+<storytelling> Gelang emas di tangannya berdenting setiap kali ia menepuk punggung Sekar.
+<storytelling> Ruang tamunya luas. Kursi-kursi kayu berjajar melingkar rapi seperti menunggu tamu.
+<quiet> Di dinding ada satu paku yang kosong.
+<quiet> Bekas bingkai foto masih tercetak lebih terang di catnya.
+<storytelling> Malam itu Sekar membawa tas ke kamar di lantai atas.
+<quicker> Di anak tangga ketujuh kakinya tersandung.
+<quiet> Kayunya lebih muda dari anak tangga yang lain. Seperti baru diganti.
+<storytelling> Sebelum tidur Bu Ratmi mengetuk pintu kamar mereka.
+<storytelling> Sekar tidak berpikir dua kali.
+<quiet> Bu Ratmi tersenyum lalu mencatatnya di buku kecil bersampul batik.
+<low> Itulah pantangan pertama yang Sekar langgar.
+<long pause>
+<storytelling> Tiga hari kemudian malam Jumat Kliwon rumah itu penuh.
+<storytelling> Dua belas ibu datang dengan kebaya terbaik dan gelang emas bertumpuk.
+<storytelling> Arisan Kenanga. Arisan yang didirikan Bu Ratmi lima tahun lalu.
+<storytelling> Sekar membantu menyajikan teh sampai Bu Ratmi menarik tangannya.
+<quiet> Sekar disuruh duduk di dingklik kecil di antara kursi Bu Ratmi dan satu kursi yang kosong.
+<low> Sekar duduk. Pantangan kedua.
+<storytelling> Di tengah lingkaran ada sebuah gelas kaca bertutup kain hijau.
+<quiet> Di dalamnya gulungan kertas cokelat. Sebagian diikat benang putih. Sebagian diikat benang merah.
+<tense> Bu Ratmi mengangkat gelas itu dan mengocoknya. Kertas-kertas di dalamnya bergemerisik di kaca.
+<slow> Sambil menunggu Sekar menghitung kursi tanpa sadar. Sebelas. Dua belas.
+<low> Dua belas ibu. Tetapi kursinya tiga belas.
+<low> Bu Darsih bendahara arisan menatapnya dari balik kacamata. Pantangan ketiga.
+<tense> Gelas itu terus berguncang.
+<tense> Satu gulungan jatuh ke pangkuan Bu Darsih. Benangnya merah.
+<quiet> Ruangan mendadak sunyi.
+<low> Itu nama suami Bu Endang.
+<tense> Wajah Bu Endang pucat. Tangannya mencengkeram tas di pangkuannya.
+<cold> Lalu satu per satu ibu-ibu yang lain bertepuk tangan.
+<cold> Pelan. Rapi. Seperti merayakan sesuatu.
+<quicker> Lampu ruang tamu berkedip.
+<tense> Dalam sekejap gelap itu mata Sekar jatuh pada kursi ketiga belas. Kursi di sebelahnya.
+<low, slow> Seorang perempuan berkebaya hijau pucat duduk di sana.
+<low, slow> Kepalanya rebah ke bahu kanan seperti lehernya tidak lagi menopang apa pun.
+<quicker> Lampu menyala. Kursi itu kosong lagi.
+<quiet> Tidak ada satu ibu pun yang menoleh ke sana.

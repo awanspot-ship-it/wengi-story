@@ -7,6 +7,7 @@ import { BAGAS, DARSIH, ENDANG, RATMI, SEKAR, WULAN, WULAN_SIL } from "./pemeran
 export { BAGAS, DARSIH, ENDANG, RATMI, SEKAR, WULAN, WULAN_SIL };
 import { Wulan, WulanLembarCompositions } from "./wulan";
 import { Adegan3Composition } from "./film/Adegan3";
+import { LembarRigCompositions } from "./Lembar";
 import { DepanRuang, DH, DINGKLIK, DW, GarisBantu, Kursi, KURSI, KURSI13, LAMPU, LINGKAR, MejaGelas, RuangTamu, skalaDi } from "./latar";
 
 // Uji Visual Arisan Malam Jumat (Mode 2): latar ruang tamu panorama + rig, sebelum ada shot.md dan rekaman.
@@ -105,6 +106,7 @@ export const RootUjiArisan: React.FC = () => (
   <>
     <WulanLembarCompositions />
     <Adegan3Composition />
+    <LembarRigCompositions />
     <Composition id="UjiAMJ-Panorama" component={() => <Layar cx={0} cy={0} z={1} utuh />} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="UjiAMJ-PanoramaGaris" component={() => <Layar cx={0} cy={0} z={1} utuh garis />} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="UjiAMJ-Lingkaran" component={() => <Layar cx={1180} cy={600} z={1.15} kocok={1} />} durationInFrames={90} fps={30} width={1920} height={1080} />
